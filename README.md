@@ -38,9 +38,11 @@ python validate.py                                                  # properties
 - [`incidents/docs/REGISTRO.md`](incidents/docs/REGISTRO.md) records the SHA-256 of the 18 files of
   the series protocol (scenario, channel, transports and analysis tools). These files are kept
   byte for byte.
-- Evidence: `incidents/docs/evidence/` (series of ten full runs, its pilots, MASPY integrity check,
-  validation of the properties) and `intersection/evidence/` (validation of the intersection
-  scenario). In the archived evidence, the Windows account name in local paths was replaced by
+- Revision 1 of the series protocol, its registration and the files revision 2 changed are kept
+  unchanged in `incidents/docs/historico/`.
+- Evidence: `incidents/docs/evidence/` (series of ten full runs, the earlier series of revision 1,
+  its pilots, MASPY integrity check, validation of the properties) and `intersection/evidence/`
+  (validation of the intersection scenario). In the archived evidence, the Windows account name in local paths was replaced by
   `user`; nothing else was changed.
 
 ## Folder names in the registered files

@@ -1,0 +1,972 @@
+﻿====================================================================================================
+EXTERNALCHANNEL — BOUNDARY REPORT
+====================================================================================================
+Generated  : 2026-11-12 08:43:13
+Logs       : boundary_log.jsonl
+Level      : detailed
+Run        : 2026-11-12 08:29:11 -> 2026-11-12 08:42:48 (local time)
+Channels   : coordinator_channel
+
+Messages in :   54  (54 delivered to an agent)
+Messages out:   26  (10 answered 2xx, 16 failed or refused by the destination)
+Refused at the boundary: 0
+
+How to read each entry
+  IN  — a message from outside
+    [1] RECEIVED    what reached the ExternalChannel, exactly as it arrived
+    [2] INTO MASPY  the Belief/Goal the boundary built from it, and the agent it went to
+  OUT — a message from a MASPY agent
+    [3] FROM MASPY  what the agent sent, through MASPY's native send()
+    [4] SENT        what the ExternalChannel put on the wire, and where it went
+  The agent's code only ever sees [2] and writes [3]; [1] and [4] exist only at the
+  boundary.
+
+----------------------------------------------------------------------------------------------------
+CONFIGURATION of coordinator_channel
+  route        POST /call -> Belief call_text for agent coordinator
+  route        POST /incident -> Belief incident_received for agent coordinator
+  route        POST /jacamo/ticket -> Belief ticket_confirmed for agent coordinator
+  route        POST /jade/proposal -> Belief jade_proposal for agent coordinator
+  route        POST /jade/completed -> Belief service_completed_jade for agent coordinator
+  route        POST /jade/failure -> Belief service_failed_jade for agent coordinator
+  route        POST /spade/available -> Belief provider_available for agent coordinator
+  route        POST /spade/refusal -> Belief service_refused_spade for agent coordinator
+  route        POST /jade/not_understood -> Belief service_failed_jade for agent coordinator
+  route        POST /spade/not_understood -> Belief service_refused_spade for agent coordinator
+  route        POST /spade/completed -> Belief service_completed_spade for agent coordinator
+  destination  jade_provider -> fipa+https://127.0.0.1:7778/acc [fipa]
+  destination  work_order_system -> http://172.16.1.140:8080/agents/work_order_agent/inbox [jacamo-rest]
+  destination  jade_award -> fipa+https://127.0.0.1:7778/acc [fipa]
+  destination  jade_decline -> fipa+https://127.0.0.1:7778/acc [fipa]
+  destination  field_team -> xmpp://team@localhost [fipa]
+
+----------------------------------------------------------------------------------------------------
+MESSAGES, in time order
+----------------------------------------------------------------------------------------------------
+#1    IN  I1    08:29:17.812
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.15 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#2    IN  I2    08:29:21.301
+[1] RECEIVED    POST /call   from operator
+                {"text": "There is a branch touching the wiring in the central square."}
+[2] INTO MASPY  Belief call_text("There is a branch touching the wiring in the central square.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.12 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#3    OUT O3    08:29:23.104
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0001", {"is_incident": true, "type": "branch_on_wire", "location":
+                "central square", "description": "There is a branch touching the wiring in the
+                central square.", "urgency": "medium"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0001\",\"branch_on_wire\",\"central square\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#4    IN  I4    08:29:23.540
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0001\",denied_no_qualified_electrician)", "msgId": "mid1"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0001", "denied_no_qualified_electrician")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0001
+                delivered to agent coordinator_1 after 0.18 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#5    IN  I5    08:29:25.013
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0001\",authorized)", "msgId": "mid2"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0001", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0001
+                delivered to agent coordinator_1 after 0.17 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#6    OUT O6    08:29:25.046
+[3] FROM MASPY  coordinator_1 -> jade_provider   send(achieve, Goal)
+                handle_incident("INC-0001", "medium", {"is_incident": true, "type":
+                "branch_on_wire", "location": "central square", "description": "There is a branch
+                touching the wiring in the central square.", "urgency": "medium"})
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "cfp", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content":
+                "incident_id=INC-0001;is_incident=True;type=branch_on_wire;location=central
+                square;description=There is a branch touching the wiring in the central
+                square.;urgency=medium", "priority": 0, "language": "kv-pairs", "conversation_id":
+                "INC-0001", "timestamp": "2026-11-12T11:29:25.056010+00:00", "ontology":
+                "power_grid", "reply_by": "2026-11-12T11:29:45.055963+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#7    IN  I7    08:29:25.302
+[1] RECEIVED    POST /jade/proposal   from provider@jade
+                {"performative": "propose", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0001;team=single_team;cost=222.76;eta_min=47", "language":
+                "kv-pairs", "ontology": "power_grid", "conversation_id": "INC-0001", "in_reply_to":
+                "maspy-8ed443fc06b8"}
+[2] INTO MASPY  Belief jade_proposal("INC-0001", "single_team", 222.76, 47)
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0001
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#8    OUT O8    08:29:25.327
+[3] FROM MASPY  coordinator_1 -> jade_award   send(tell, Belief)
+                proposal_accepted("INC-0001", "single_team")
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "accept-proposal", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content": "incident_id=INC-0001;team=single_team", "priority": 0,
+                "language": "kv-pairs", "conversation_id": "INC-0001", "timestamp":
+                "2026-11-12T11:29:25.341875+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:29:45.341838+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#9    IN  I9    08:29:26.890
+[1] RECEIVED    POST /jade/completed   from provider@jade
+                {"performative": "inform", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0001;team=single_team;status=completed", "language": "kv-pairs",
+                "ontology": "power_grid", "conversation_id": "INC-0001", "in_reply_to":
+                "maspy-c476ba0a033b"}
+[2] INTO MASPY  Belief service_completed_jade("INC-0001", "single_team")
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0001
+                delivered to agent coordinator_1 after 0.15 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#10   IN  I10   08:29:29.430
+[1] RECEIVED    POST /call   from operator
+                {"text": "good morning, what are your opening hours?"}
+[2] INTO MASPY  Belief call_text("good morning, what are your opening hours?")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.10 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#11   IN  I11   08:29:47.825
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.11 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#12   IN  I12   08:30:01.166
+[1] RECEIVED    POST /call   from operator
+                {"text": "There is a fallen pole blocking the main street of the city."}
+[2] INTO MASPY  Belief call_text("There is a fallen pole blocking the main street of the city.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.28 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#13   OUT O13   08:30:03.775
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0003", {"is_incident": true, "type": "damaged_pole", "location":
+                "main street of the city", "description": "There is a fallen pole blocking the main
+                street of the city.", "urgency": "high"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0003\",\"damaged_pole\",\"main street of the city\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#14   IN  I14   08:30:04.088
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0003\",authorized)", "msgId": "mid3"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0003", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0003
+                delivered to agent coordinator_1 after 0.26 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#15   OUT O15   08:30:04.157
+[3] FROM MASPY  coordinator_1 -> field_team   send(achieve, Goal)
+                handle_incident("INC-0003", "high", {"is_incident": true, "type": "damaged_pole",
+                "location": "main street of the city", "description": "There is a fallen pole
+                blocking the main street of the city.", "urgency": "high"})
+[4] SENT        fipa via xmpp -> xmpp://team@localhost
+                {"performative": "request", "sender": "coordinator_1@maspy", "receiver":
+                "team@spade", "content":
+                "incident_id=INC-0003;is_incident=True;type=damaged_pole;location=main street of the
+                city;description=There is a fallen pole blocking the main street of the
+                city.;urgency=high", "priority": 0, "language": "kv-pairs", "conversation_id":
+                "INC-0003", "timestamp": "2026-11-12T11:30:04.178829+00:00", "ontology":
+                "power_grid", "reply_by": "2026-11-12T11:34:04.178757+00:00"}
+    result      sent to xmpp server
+
+#16   IN  I16   08:30:06.312
+[1] RECEIVED    POST /call   from operator
+                {"text": "There is exposed wiring near the school, very dangerous."}
+[2] INTO MASPY  Belief call_text("There is exposed wiring near the school, very dangerous.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.13 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#17   OUT O17   08:30:07.662
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0004", {"is_incident": true, "type": "exposed_wiring", "location":
+                "near the school", "description": "There is exposed wiring near the school, very
+                dangerous.", "urgency": "medium"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0004\",\"exposed_wiring\",\"near the school\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#18   IN  I18   08:30:07.789
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0004\",authorized)", "msgId": "mid4"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0004", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0004
+                delivered to agent coordinator_1 after 0.19 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#19   OUT O19   08:30:07.835
+[3] FROM MASPY  coordinator_1 -> jade_provider   send(achieve, Goal)
+                handle_incident("INC-0004", "medium", {"is_incident": true, "type":
+                "exposed_wiring", "location": "near the school", "description": "There is exposed
+                wiring near the school, very dangerous.", "urgency": "medium"})
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "cfp", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content":
+                "incident_id=INC-0004;is_incident=True;type=exposed_wiring;location=near the
+                school;description=There is exposed wiring near the school, very
+                dangerous.;urgency=medium", "priority": 0, "language": "kv-pairs",
+                "conversation_id": "INC-0004", "timestamp": "2026-11-12T11:30:07.853195+00:00",
+                "ontology": "power_grid", "reply_by": "2026-11-12T11:30:27.853150+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#20   IN  I20   08:30:07.921
+[1] RECEIVED    POST /jade/proposal   from provider@jade
+                {"performative": "propose", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0004;team=single_team;cost=188.65;eta_min=36", "language":
+                "kv-pairs", "ontology": "power_grid", "conversation_id": "INC-0004", "in_reply_to":
+                "maspy-8b9dad91c08b"}
+[2] INTO MASPY  Belief jade_proposal("INC-0004", "single_team", 188.65, 36)
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0004
+                delivered to agent coordinator_1 after 0.17 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#21   OUT O21   08:30:07.954
+[3] FROM MASPY  coordinator_1 -> jade_award   send(tell, Belief)
+                proposal_accepted("INC-0004", "single_team")
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "accept-proposal", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content": "incident_id=INC-0004;team=single_team", "priority": 0,
+                "language": "kv-pairs", "conversation_id": "INC-0004", "timestamp":
+                "2026-11-12T11:30:07.977961+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:30:27.977921+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#22   IN  I22   08:30:09.518
+[1] RECEIVED    POST /jade/completed   from provider@jade
+                {"performative": "inform", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0004;team=single_team;status=completed", "language": "kv-pairs",
+                "ontology": "power_grid", "conversation_id": "INC-0004", "in_reply_to":
+                "maspy-ea46074a8c47"}
+[2] INTO MASPY  Belief service_completed_jade("INC-0004", "single_team")
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0004
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#23   IN  I23   08:32:04.239
+[1] RECEIVED    POST /spade/completed   from team_alpha@spade
+                {"performative": "inform", "priority": 0, "language": "kv-pairs", "timestamp":
+                "2026-11-12T11:30:04.178829+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:34:04.178757+00:00", "sender": "team@localhost", "receiver":
+                "maspy@localhost", "content":
+                "incident_id=INC-0003;team=team_alpha;status=completed", "conversation_id":
+                "INC-0003"}
+[2] INTO MASPY  Belief service_completed_spade("INC-0003", "team_alpha")
+                profile fipa · source team_alpha@spade (self_declared) · key INC-0003
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 0}
+
+#24   IN  I24   08:32:04.266
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#25   IN  I25   08:32:17.864
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#26   IN  I26   08:32:47.870
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.12 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#27   IN  I27   08:33:17.873
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.13 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#28   IN  I28   08:33:47.884
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.12 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#29   IN  I29   08:34:09.873
+[1] RECEIVED    POST /call   from operator
+                {"text": "The city center has no power supply."}
+[2] INTO MASPY  Belief call_text("The city center has no power supply.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#30   OUT O30   08:34:11.760
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0005", {"is_incident": true, "type": "power_outage", "location":
+                "city center", "description": "The city center has no power supply.", "urgency":
+                "high"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0005\",\"power_outage\",\"city center\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#31   IN  I31   08:34:11.909
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0005\",authorized)", "msgId": "mid5"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0005", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0005
+                delivered to agent coordinator_1 after 0.22 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#32   OUT O32   08:34:11.964
+[3] FROM MASPY  coordinator_1 -> field_team   send(achieve, Goal)
+                handle_incident("INC-0005", "high", {"is_incident": true, "type": "power_outage",
+                "location": "city center", "description": "The city center has no power supply.",
+                "urgency": "high"})
+[4] SENT        fipa via xmpp -> xmpp://team@localhost
+                {"performative": "request", "sender": "coordinator_1@maspy", "receiver":
+                "team@spade", "content":
+                "incident_id=INC-0005;is_incident=True;type=power_outage;location=city
+                center;description=The city center has no power supply.;urgency=high", "priority":
+                0, "language": "kv-pairs", "conversation_id": "INC-0005", "timestamp":
+                "2026-11-12T11:34:11.991171+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:38:11.991116+00:00"}
+    result      sent to xmpp server
+
+#33   IN  I33   08:34:14.476
+[1] RECEIVED    POST /call   from operator
+                {"text": "thank you for yesterday's service, you were very quick"}
+[2] INTO MASPY  Belief call_text("thank you for yesterday's service, you were very quick")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.27 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#34   IN  I34   08:34:19.336
+[1] RECEIVED    POST /call   from operator
+                {"text": "The street lights on the main avenue are flickering."}
+[2] INTO MASPY  Belief call_text("The street lights on the main avenue are flickering.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.11 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#35   OUT O35   08:34:20.690
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0007", {"is_incident": true, "type": "street_lighting", "location":
+                "main avenue", "description": "The street lights on the main avenue are
+                flickering.", "urgency": "low"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0007\",\"street_lighting\",\"main avenue\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#36   IN  I36   08:34:20.792
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0007\",authorized)", "msgId": "mid6"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0007", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0007
+                delivered to agent coordinator_1 after 0.18 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#37   OUT O37   08:34:20.828
+[3] FROM MASPY  coordinator_1 -> jade_provider   send(achieve, Goal)
+                handle_incident("INC-0007", "low", {"is_incident": true, "type": "street_lighting",
+                "location": "main avenue", "description": "The street lights on the main avenue are
+                flickering.", "urgency": "low"})
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "cfp", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content":
+                "incident_id=INC-0007;is_incident=True;type=street_lighting;location=main
+                avenue;description=The street lights on the main avenue are
+                flickering.;urgency=low", "priority": 0, "language": "kv-pairs", "conversation_id":
+                "INC-0007", "timestamp": "2026-11-12T11:34:20.842598+00:00", "ontology":
+                "power_grid", "reply_by": "2026-11-12T11:34:40.842563+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#38   IN  I38   08:34:20.875
+[1] RECEIVED    POST /jade/proposal   from provider@jade
+                {"performative": "propose", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0007;team=single_team;cost=176.63;eta_min=39", "language":
+                "kv-pairs", "ontology": "power_grid", "conversation_id": "INC-0007", "in_reply_to":
+                "maspy-ba2262f1541e"}
+[2] INTO MASPY  Belief jade_proposal("INC-0007", "single_team", 176.63, 39)
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0007
+                delivered to agent coordinator_1 after 0.13 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#39   OUT O39   08:34:20.900
+[3] FROM MASPY  coordinator_1 -> jade_award   send(tell, Belief)
+                proposal_accepted("INC-0007", "single_team")
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "accept-proposal", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content": "incident_id=INC-0007;team=single_team", "priority": 0,
+                "language": "kv-pairs", "conversation_id": "INC-0007", "timestamp":
+                "2026-11-12T11:34:20.920517+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:34:40.920478+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#40   IN  I40   08:34:22.457
+[1] RECEIVED    POST /jade/completed   from provider@jade
+                {"performative": "inform", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0007;team=single_team;status=completed", "language": "kv-pairs",
+                "ontology": "power_grid", "conversation_id": "INC-0007", "in_reply_to":
+                "maspy-51c1ce0ed977"}
+[2] INTO MASPY  Belief service_completed_jade("INC-0007", "single_team")
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0007
+                delivered to agent coordinator_1 after 0.12 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#41   IN  I41   08:36:12.052
+[1] RECEIVED    POST /spade/completed   from team_alpha@spade
+                {"performative": "inform", "priority": 0, "language": "kv-pairs", "timestamp":
+                "2026-11-12T11:34:11.991171+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:38:11.991116+00:00", "sender": "team@localhost", "receiver":
+                "maspy@localhost", "content":
+                "incident_id=INC-0005;team=team_alpha;status=completed", "conversation_id":
+                "INC-0005"}
+[2] INTO MASPY  Belief service_completed_spade("INC-0005", "team_alpha")
+                profile fipa · source team_alpha@spade (self_declared) · key INC-0005
+                delivered to agent coordinator_1 after 0.12 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 0}
+
+#42   IN  I42   08:36:12.076
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.17 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#43   IN  I43   08:36:14.534
+[1] RECEIVED    POST /call   from operator
+                {"text": "A car hit a pole and it fell onto the avenue."}
+[2] INTO MASPY  Belief call_text("A car hit a pole and it fell onto the avenue.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#44   OUT O44   08:36:15.915
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0008", {"is_incident": true, "type": "damaged_pole", "location":
+                "avenue", "description": "A car hit a pole and it fell onto the avenue.", "urgency":
+                "high"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0008\",\"damaged_pole\",\"avenue\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#45   IN  I45   08:36:16.036
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0008\",authorized)", "msgId": "mid7"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0008", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0008
+                delivered to agent coordinator_1 after 0.18 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#46   OUT O46   08:36:16.077
+[3] FROM MASPY  coordinator_1 -> field_team   send(achieve, Goal)
+                handle_incident("INC-0008", "high", {"is_incident": true, "type": "damaged_pole",
+                "location": "avenue", "description": "A car hit a pole and it fell onto the
+                avenue.", "urgency": "high"})
+[4] SENT        fipa via xmpp -> xmpp://team@localhost
+                {"performative": "request", "sender": "coordinator_1@maspy", "receiver":
+                "team@spade", "content": "incident_id=INC-0008;is_incident=True;type=damaged_pole;lo
+                cation=avenue;description=A car hit a pole and it fell onto the
+                avenue.;urgency=high", "priority": 0, "language": "kv-pairs", "conversation_id":
+                "INC-0008", "timestamp": "2026-11-12T11:36:16.098250+00:00", "ontology":
+                "power_grid", "reply_by": "2026-11-12T11:40:16.098206+00:00"}
+    result      sent to xmpp server
+
+#47   IN  I47   08:38:16.133
+[1] RECEIVED    POST /spade/completed   from team_alpha@spade
+                {"performative": "inform", "priority": 0, "language": "kv-pairs", "timestamp":
+                "2026-11-12T11:36:16.098250+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:40:16.098206+00:00", "sender": "team@localhost", "receiver":
+                "maspy@localhost", "content":
+                "incident_id=INC-0008;team=team_alpha;status=completed", "conversation_id":
+                "INC-0008"}
+[2] INTO MASPY  Belief service_completed_spade("INC-0008", "team_alpha")
+                profile fipa · source team_alpha@spade (self_declared) · key INC-0008
+                delivered to agent coordinator_1 after 0.08 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 0}
+
+#48   IN  I48   08:38:16.154
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.15 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#49   IN  I49   08:38:17.979
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.11 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#50   IN  I50   08:38:18.282
+[1] RECEIVED    POST /call   from operator
+                {"text": "A transformer is on fire."}
+[2] INTO MASPY  Belief call_text("A transformer is on fire.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.29 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#51   OUT O51   08:38:19.867
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0009", {"is_incident": true, "type": "power_outage", "location": "",
+                "description": "A transformer is on fire.", "urgency": "high"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0009\",\"power_outage\",\"\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#52   IN  I52   08:38:19.983
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0009\",authorized)", "msgId": "mid8"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0009", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0009
+                delivered to agent coordinator_1 after 0.16 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#53   OUT O53   08:38:20.016
+[3] FROM MASPY  coordinator_1 -> field_team   send(achieve, Goal)
+                handle_incident("INC-0009", "high", {"is_incident": true, "type": "power_outage",
+                "location": "", "description": "A transformer is on fire.", "urgency": "high"})
+[4] SENT        fipa via xmpp -> xmpp://team@localhost
+                {"performative": "request", "sender": "coordinator_1@maspy", "receiver":
+                "team@spade", "content":
+                "incident_id=INC-0009;is_incident=True;type=power_outage;location=;description=A
+                transformer is on fire.;urgency=high", "priority": 0, "language": "kv-pairs",
+                "conversation_id": "INC-0009", "timestamp": "2026-11-12T11:38:20.029699+00:00",
+                "ontology": "power_grid", "reply_by": "2026-11-12T11:42:20.029664+00:00"}
+    result      sent to xmpp server
+
+#54   IN  I54   08:38:22.359
+[1] RECEIVED    POST /call   from operator
+                {"text": "The city hospital has no power supply."}
+[2] INTO MASPY  Belief call_text("The city hospital has no power supply.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.11 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#55   OUT O55   08:38:23.723
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0010", {"is_incident": true, "type": "power_outage", "location":
+                "city hospital", "description": "The city hospital has no power supply.", "urgency":
+                "high"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0010\",\"power_outage\",\"city hospital\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#56   IN  I56   08:38:23.840
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0010\",authorized)", "msgId": "mid9"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0010", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0010
+                delivered to agent coordinator_1 after 0.15 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#57   OUT O57   08:38:23.876
+[3] FROM MASPY  coordinator_1 -> field_team   send(achieve, Goal)
+                handle_incident("INC-0010", "high", {"is_incident": true, "type": "power_outage",
+                "location": "city hospital", "description": "The city hospital has no power
+                supply.", "urgency": "high"})
+[4] SENT        fipa via xmpp -> xmpp://team@localhost
+                {"performative": "request", "sender": "coordinator_1@maspy", "receiver":
+                "team@spade", "content":
+                "incident_id=INC-0010;is_incident=True;type=power_outage;location=city
+                hospital;description=The city hospital has no power supply.;urgency=high",
+                "priority": 0, "language": "kv-pairs", "conversation_id": "INC-0010", "timestamp":
+                "2026-11-12T11:38:23.892841+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:42:23.892797+00:00"}
+    result      sent to xmpp server
+
+#58   IN  I58   08:38:23.916
+[1] RECEIVED    POST /spade/refusal   from team_alpha@spade
+                {"performative": "refuse", "priority": 0, "language": "kv-pairs", "timestamp":
+                "2026-11-12T11:38:23.892841+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:42:23.892797+00:00", "sender": "team@localhost", "receiver":
+                "maspy@localhost", "content":
+                "incident_id=INC-0010;team=team_alpha;reason=busy_with_INC-0009", "conversation_id":
+                "INC-0010"}
+[2] INTO MASPY  Belief service_refused_spade("INC-0010", "busy_with_INC-0009")
+                profile fipa · source team_alpha@spade (self_declared) · key INC-0010
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 0}
+
+#59   OUT O59   08:38:23.948
+[3] FROM MASPY  coordinator_1 -> jade_provider   send(achieve, Goal)
+                handle_incident("INC-0010", "high", {"is_incident": true, "type": "power_outage",
+                "location": "city hospital", "description": "The city hospital has no power
+                supply.", "urgency": "high"})
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "cfp", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content":
+                "incident_id=INC-0010;is_incident=True;type=power_outage;location=city
+                hospital;description=The city hospital has no power supply.;urgency=high",
+                "priority": 0, "language": "kv-pairs", "conversation_id": "INC-0010", "timestamp":
+                "2026-11-12T11:38:23.962540+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:38:43.962499+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#60   IN  I60   08:38:23.999
+[1] RECEIVED    POST /jade/proposal   from provider@jade
+                {"performative": "propose", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0010;team=single_team;cost=200.51;eta_min=32", "language":
+                "kv-pairs", "ontology": "power_grid", "conversation_id": "INC-0010", "in_reply_to":
+                "maspy-bd26aeacb47f"}
+[2] INTO MASPY  Belief jade_proposal("INC-0010", "single_team", 200.51, 32)
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0010
+                delivered to agent coordinator_1 after 0.16 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#61   OUT O61   08:38:24.029
+[3] FROM MASPY  coordinator_1 -> jade_award   send(tell, Belief)
+                proposal_accepted("INC-0010", "single_team")
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "accept-proposal", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content": "incident_id=INC-0010;team=single_team", "priority": 0,
+                "language": "kv-pairs", "conversation_id": "INC-0010", "timestamp":
+                "2026-11-12T11:38:24.051953+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:38:44.051916+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#62   IN  I62   08:38:25.589
+[1] RECEIVED    POST /jade/completed   from provider@jade
+                {"performative": "inform", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0010;team=single_team;status=completed", "language": "kv-pairs",
+                "ontology": "power_grid", "conversation_id": "INC-0010", "in_reply_to":
+                "maspy-de103f5146af"}
+[2] INTO MASPY  Belief service_completed_jade("INC-0010", "single_team")
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0010
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#63   IN  I63   08:38:26.447
+[1] RECEIVED    POST /call   from operator
+                {"text": "The whole city has no power supply."}
+[2] INTO MASPY  Belief call_text("The whole city has no power supply.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.10 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#64   OUT O64   08:38:27.758
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0011", {"is_incident": true, "type": "power_outage", "location":
+                "The whole city", "description": "The whole city has no power supply.", "urgency":
+                "high"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0011\",\"power_outage\",\"The whole city\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#65   IN  I65   08:38:27.900
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0011\",authorized)", "msgId": "mid10"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0011", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0011
+                delivered to agent coordinator_1 after 0.18 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#66   OUT O66   08:38:27.940
+[3] FROM MASPY  coordinator_1 -> jade_provider   send(achieve, Goal)
+                handle_incident("INC-0011", "high", {"is_incident": true, "type": "power_outage",
+                "location": "The whole city", "description": "The whole city has no power supply.",
+                "urgency": "high"})
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "cfp", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content":
+                "incident_id=INC-0011;is_incident=True;type=power_outage;location=The whole
+                city;description=The whole city has no power supply.;urgency=high", "priority": 0,
+                "language": "kv-pairs", "conversation_id": "INC-0011", "timestamp":
+                "2026-11-12T11:38:27.959684+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:38:47.959631+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#67   IN  I67   08:38:27.999
+[1] RECEIVED    POST /jade/proposal   from provider@jade
+                {"performative": "propose", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0011;team=single_team;cost=217.45;eta_min=45", "language":
+                "kv-pairs", "ontology": "power_grid", "conversation_id": "INC-0011", "in_reply_to":
+                "maspy-b7fdd28e1419"}
+[2] INTO MASPY  Belief jade_proposal("INC-0011", "single_team", 217.45, 45)
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0011
+                delivered to agent coordinator_1 after 0.20 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#68   OUT O68   08:38:28.033
+[3] FROM MASPY  coordinator_1 -> jade_award   send(tell, Belief)
+                proposal_accepted("INC-0011", "single_team")
+[4] SENT        fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc
+                {"performative": "accept-proposal", "sender": "coordinator_1@maspy", "receiver":
+                "provider@jade", "content": "incident_id=INC-0011;team=single_team", "priority": 0,
+                "language": "kv-pairs", "conversation_id": "INC-0011", "timestamp":
+                "2026-11-12T11:38:28.060728+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:38:48.060680+00:00"}
+    result      status 200 (remote ACC accepted; not proof the agent understood)
+
+#69   IN  I69   08:38:29.606
+[1] RECEIVED    POST /jade/completed   from provider@jade
+                {"performative": "inform", "sender": "provider@jade", "receiver":
+                "coordinator_1@maspy", "content":
+                "incident_id=INC-0011;team=single_team;status=completed", "language": "kv-pairs",
+                "ontology": "power_grid", "conversation_id": "INC-0011", "in_reply_to":
+                "maspy-1e85736a7daf"}
+[2] INTO MASPY  Belief service_completed_jade("INC-0011", "single_team")
+                profile fipa · source provider@jade (transport_authenticated) · key INC-0011
+                delivered to agent coordinator_1 after 0.12 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#70   IN  I70   08:40:20.062
+[1] RECEIVED    POST /spade/completed   from team_alpha@spade
+                {"performative": "inform", "priority": 0, "language": "kv-pairs", "timestamp":
+                "2026-11-12T11:38:20.029699+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:42:20.029664+00:00", "sender": "team@localhost", "receiver":
+                "maspy@localhost", "content":
+                "incident_id=INC-0009;team=team_alpha;status=completed", "conversation_id":
+                "INC-0009"}
+[2] INTO MASPY  Belief service_completed_spade("INC-0009", "team_alpha")
+                profile fipa · source team_alpha@spade (self_declared) · key INC-0009
+                delivered to agent coordinator_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 0}
+
+#71   IN  I71   08:40:20.085
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.11 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#72   IN  I72   08:40:22.475
+[1] RECEIVED    POST /call   from operator
+                {"text": "my electricity bill came out very expensive this month, I want to dispute
+                it"}
+[2] INTO MASPY  Belief call_text("my electricity bill came out very expensive this month, I want to dispute it")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.09 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#73   IN  I73   08:40:26.062
+[1] RECEIVED    POST /call   from operator
+                {"text": "I want to transfer the account to my name"}
+[2] INTO MASPY  Belief call_text("I want to transfer the account to my name")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.13 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#74   IN  I74   08:40:29.640
+[1] RECEIVED    POST /call   from operator
+                {"text": "A truck tore down the power lines."}
+[2] INTO MASPY  Belief call_text("A truck tore down the power lines.")
+                profile plain · source operator (self_declared)
+                delivered to agent coordinator_1 after 0.15 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "plain", "priority": 1}
+
+#75   OUT O75   08:40:31.319
+[3] FROM MASPY  coordinator_1 -> work_order_system   send(achieve, Goal)
+                new_ticket("INC-0014", {"is_incident": true, "type": "power_outage", "location": "",
+                "description": "A truck tore down the power lines.", "urgency": "high"})
+[4] SENT        jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox
+                {"performative": "tell", "sender": "coordinator_1@maspy", "content":
+                "new_ticket(\"INC-0014\",\"power_outage\",\"\")"}
+    answer      HTTP 200 from the destination
+                ""
+    result      HTTP 200
+
+#76   IN  I76   08:40:31.415
+[1] RECEIVED    POST /jacamo/ticket   from work_order_agent@jacamo
+                {"performative": "tell", "sender": "work_order_agent", "receiver":
+                "http://localhost:9200/jacamo/ticket", "content":
+                "ticket_status(\"INC-0014\",authorized)", "msgId": "mid11"}
+[2] INTO MASPY  Belief ticket_confirmed("INC-0014", "authorized")
+                profile jacamo-rest · source work_order_agent@jacamo (self_declared) · key INC-0014
+                delivered to agent coordinator_1 after 0.13 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "jacamo-rest", "priority": 1}
+
+#77   OUT O77   08:40:31.443
+[3] FROM MASPY  coordinator_1 -> field_team   send(achieve, Goal)
+                handle_incident("INC-0014", "high", {"is_incident": true, "type": "power_outage",
+                "location": "", "description": "A truck tore down the power lines.", "urgency":
+                "high"})
+[4] SENT        fipa via xmpp -> xmpp://team@localhost
+                {"performative": "request", "sender": "coordinator_1@maspy", "receiver":
+                "team@spade", "content":
+                "incident_id=INC-0014;is_incident=True;type=power_outage;location=;description=A
+                truck tore down the power lines.;urgency=high", "priority": 0, "language":
+                "kv-pairs", "conversation_id": "INC-0014", "timestamp":
+                "2026-11-12T11:40:31.456125+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:44:31.456090+00:00"}
+    result      sent to xmpp server
+
+#78   IN  I78   08:42:31.482
+[1] RECEIVED    POST /spade/completed   from team_alpha@spade
+                {"performative": "inform", "priority": 0, "language": "kv-pairs", "timestamp":
+                "2026-11-12T11:40:31.456125+00:00", "ontology": "power_grid", "reply_by":
+                "2026-11-12T11:44:31.456090+00:00", "sender": "team@localhost", "receiver":
+                "maspy@localhost", "content":
+                "incident_id=INC-0014;team=team_alpha;status=completed", "conversation_id":
+                "INC-0014"}
+[2] INTO MASPY  Belief service_completed_spade("INC-0014", "team_alpha")
+                profile fipa · source team_alpha@spade (self_declared) · key INC-0014
+                delivered to agent coordinator_1 after 0.12 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 0}
+
+#79   IN  I79   08:42:31.504
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.10 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#80   IN  I80   08:42:48.040
+[1] RECEIVED    POST /spade/available   from team_alpha@spade
+                {"performative": "inform", "ontology": "availability", "sender": "team@localhost",
+                "receiver": "maspy@localhost", "content": "team_alpha"}
+[2] INTO MASPY  Belief provider_available("team_alpha")
+                profile fipa · source team_alpha@spade (self_declared)
+                delivered to agent coordinator_1 after 0.10 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+

@@ -1,0 +1,21 @@
+[provider] Provider ready (single_team), waiting for a CFP...
+[provider] CFP received from coordinator_1: incident_id=INC-0001;is_incident=True;type=branch_on_wire;location=central square;description=There is a branch touching the wiring in the central square.;urgency=medium
+[provider] -> propose: incident_id=INC-0001;team=single_team;cost=203.39;eta_min=41
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0001;team=single_team;status=completed
+[provider] CFP received from coordinator_1: incident_id=INC-0004;is_incident=True;type=exposed_wiring;location=near the school;description=There is exposed wiring near the school, very dangerous.;urgency=medium
+[provider] -> propose: incident_id=INC-0004;team=single_team;cost=206.51;eta_min=35
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0004;team=single_team;status=completed
+[provider] CFP received from coordinator_1: incident_id=INC-0010;is_incident=True;type=power_outage;location=city hospital;description=The city hospital has no power supply.;urgency=high
+[provider] -> propose: incident_id=INC-0010;team=single_team;cost=194.54;eta_min=41
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0010;team=single_team;status=completed
+[provider] CFP received from coordinator_1: incident_id=INC-0011;is_incident=True;type=power_outage;location=the whole city;description=The whole city has no power supply.;urgency=high
+[provider] -> propose: incident_id=INC-0011;team=single_team;cost=196.98;eta_min=49
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0011;team=single_team;status=completed
+[provider] CFP received from coordinator_1: incident_id=INC-0014;is_incident=True;type=power_outage;location=;description=A truck tore down the power lines.;urgency=medium
+[provider] -> propose: incident_id=INC-0014;team=single_team;cost=175.86;eta_min=38
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0014;team=single_team;status=completed

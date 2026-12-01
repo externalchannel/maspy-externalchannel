@@ -1,0 +1,31 @@
+==========================================================================
+  MEASUREMENTS OF SCENARIO C1
+  Log   : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261112\run-07\boundary_log.jsonl
+  Events: 302
+==========================================================================
+
+1. WAITING TIME IN THE DELIVERY QUEUE
+   n=51  min=0.083  median=0.127  mean=0.136  p95=0.223  max=0.295  (ms)
+   Measures from enqueueing to dequeueing. It does NOT include injection into
+   the agent, the start of the plan, the HTTP transport, nor encoding or
+   decoding by the profile. It is therefore not the boundary cost -- and it is
+   also not WESAAC's 'internal injection latency', which goes from enqueueing
+   to the start of the plan. The two will only be comparable when measured
+   under the same definition.
+
+2. CROSSINGS PER ENCODING PROFILE
+   fipa             inbound   27
+   fipa             outbound  15
+   jacamo-rest      inbound   10
+   jacamo-rest      outbound   9
+   plain            inbound   14
+
+3. TIMELINE PER INCIDENT
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\Maspy\measure_c1.py", line 262, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\Maspy\measure_c1.py", line 220, in main
+    for key in sorted(by_key):
+               ~~~~~~^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'bool'

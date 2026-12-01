@@ -1,0 +1,17 @@
+[provider] Provider ready (single_team), waiting for a CFP...
+[provider] CFP received from coordinator_1: incident_id=INC-0001;is_incident=True;type=branch_on_wire;location=central square;description=There is a branch touching the wiring in the central square.;urgency=medium
+[provider] -> propose: incident_id=INC-0001;team=single_team;cost=211.52;eta_min=48
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0001;team=single_team;status=completed
+[provider] CFP received from coordinator_1: incident_id=INC-0004;is_incident=True;type=exposed_wiring;location=near the school;description=There is exposed wiring near the school, very dangerous.;urgency=high
+[provider] -> propose: incident_id=INC-0004;team=single_team;cost=179.24;eta_min=46
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0004;team=single_team;status=completed
+[provider] CFP received from coordinator_1: incident_id=INC-0005;is_incident=True;type=power_outage;location=city center;description=The city center has no power supply.;urgency=high
+[provider] -> propose: incident_id=INC-0005;team=single_team;cost=183.29;eta_min=37
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0005;team=single_team;status=completed
+[provider] CFP received from coordinator_1: incident_id=INC-0007;is_incident=True;type=street_lighting;location=the main avenue;description=The street lights on the main avenue are flickering.;urgency=low
+[provider] -> propose: incident_id=INC-0007;team=single_team;cost=221.48;eta_min=49
+[provider] Proposal accepted! Executing (simulated)...
+[provider] -> inform: incident_id=INC-0007;team=single_team;status=completed

@@ -1,0 +1,211 @@
+run,attempt,text,key,llm_ok,model,llm_latency_ms,is_incident,type,urgency,location,paths,handled_by,ticket_to_final_s
+1,1,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,1741,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.8
+1,1,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,1279,False,,low,,not an incident,,
+1,1,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1237,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.3
+1,1,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,3391,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,2.0
+1,1,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,1618,True,power_outage,high,city center,Plan B high without standby,JADE,1.9
+1,1,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,1726,False,,low,,not an incident,,
+1,1,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,1901,True,street_lighting,low,main avenue,Plan B low,JADE,2.0
+1,1,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,2970,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+1,1,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,1812,True,power_outage,high,,Plan A,SPADE,120.3
+1,1,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,1457,True,power_outage,high,city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,2.1
+1,1,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,7436,True,power_outage,high,the whole city,Plan B high without standby,JADE,1.9
+1,1,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,1883,False,,low,,not an incident,,
+1,1,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,2186,False,,low,,not an incident,,
+1,1,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,1441,True,power_outage,medium,,Plan B medium,JADE,2.0
+2,2,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,1764,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,4.5
+2,2,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,1172,False,,low,,not an incident,,
+2,2,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1333,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+2,2,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,1496,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.9
+2,2,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,1164,True,power_outage,high,city center,Plan B high without standby,JADE,1.9
+2,2,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,4181,False,,low,,not an incident,,
+2,2,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,5355,True,street_light,low,main avenue,Plan B low,JADE,1.9
+2,2,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,5013,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+2,2,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,9526,True,transformer_fire,high,,Plan A,SPADE,120.3
+2,2,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,5785,True,power_outage,high,city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+2,2,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,10146,True,power_outage,high,the whole city,Plan B high without standby,JADE,1.8
+2,2,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.6-flash,48092,False,,low,,not an incident,,
+2,2,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,8880,False,,low,,not an incident,,
+2,2,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,5041,True,power_outage,medium,,Plan B medium,JADE,2.6
+3,3,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,1767,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.8
+3,3,"good morning, what are your opening hours?",,True,gemini-3.6-flash,29231,False,,low,,not an incident,,
+3,3,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,2518,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.5
+3,3,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,1299,True,exposed_wiring,medium,near the school,Plan B medium,JADE,1.9
+3,3,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,1829,True,power_outage,high,city center,Plan A,SPADE,120.3
+3,3,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,2346,False,,low,,not an incident,,
+3,3,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,1310,True,street_lighting,low,main avenue,Plan B low,JADE,1.8
+3,3,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,1343,True,damaged_pole,high,avenue,Plan A,SPADE,120.2
+3,3,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,1550,True,power_outage,high,,Plan A,SPADE,120.2
+3,3,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,1323,True,power_outage,high,city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.9
+3,3,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,1273,True,power_outage,high,The whole city,Plan B high without standby,JADE,1.9
+3,3,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,1419,False,,low,,not an incident,,
+3,3,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,1146,False,,low,,not an incident,,
+3,3,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,1642,True,power_outage,high,,Plan A,SPADE,120.2
+4,4,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,1568,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.5
+4,4,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,6830,False,,low,,not an incident,,
+4,4,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1129,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+4,4,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,1363,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.9
+4,4,The city center has no power supply.,INC-0005,True,gemini-3.6-flash,78894,True,power_outage,high,city center,Plan B high without standby,JADE,1.8
+4,4,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,1491,False,,low,,not an incident,,
+4,4,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,1271,True,street_lighting,low,the main avenue,Plan B low,JADE,1.8
+4,4,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,2993,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+4,4,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,4726,True,power_outage,high,,Plan A,SPADE,120.2
+4,4,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,8972,True,power_outage,high,the city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+4,4,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,4950,True,power_outage,high,The whole city,Plan B high without standby,JADE,1.8
+4,4,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,1615,False,,low,,not an incident,,
+4,4,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,2083,False,,low,,not an incident,,
+4,4,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,1388,True,power_outage,medium,,Plan B medium,JADE,1.7
+,5,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,2742,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,4.5
+,5,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,1856,False,,low,,not an incident,,
+,5,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1772,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.3
+,5,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,1713,True,exposed_wiring,medium,near the school,Plan B medium,JADE,2.1
+,5,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,2332,True,power_outage,high,city center,Plan A,SPADE,120.2
+,5,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,1449,False,,low,,not an incident,,
+,5,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,2519,True,street_lighting,low,the main avenue,Plan B low,JADE,1.8
+,5,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,2006,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+,5,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,1424,True,equipment_failure,high,,Plan A,SPADE,120.2
+,5,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,1277,True,power_outage,high,the city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+,5,The whole city has no power supply.,,False,,21698,,,,,,,
+,5,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,1823,False,,low,,not an incident,,
+,5,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,1574,False,,low,,not an incident,,
+,5,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,1833,True,power_outage,medium,,Plan B medium,JADE,1.7
+5,6,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,2104,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,5.3
+5,6,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,1641,False,,low,,not an incident,,
+5,6,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1595,True,damaged_pole,high,main street of the city,Plan A,SPADE,121.4
+5,6,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,2218,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,2.1
+5,6,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,1428,True,power_outage,high,city center,Plan B high without standby,JADE,1.8
+5,6,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,1597,False,,low,,not an incident,,
+5,6,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,2248,True,street_lighting,low,main avenue,Plan B low,JADE,1.9
+5,6,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,1383,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+5,6,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,1351,True,power_outage,high,,Plan A,SPADE,120.4
+5,6,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,1196,True,power_outage,high,city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.9
+5,6,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,1839,True,power_outage,high,the whole city,Plan B high without standby,JADE,1.8
+5,6,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,7298,False,,low,,not an incident,,
+5,6,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,2871,False,,low,,not an incident,,
+5,6,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,7465,True,power_outage,medium,,Plan B medium,JADE,1.8
+,7,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,2711,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.9
+,7,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,5017,False,,low,,not an incident,,
+,7,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1408,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+,7,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,2122,True,exposed_wiring,medium,near the school,Plan B medium,JADE,1.9
+,7,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,1508,True,power_outage,high,the city center,Plan A,SPADE,120.2
+,7,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,1244,False,,low,,not an incident,,
+,7,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,1360,True,street_lighting,low,main avenue,Plan B low,JADE,1.9
+,7,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,1892,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+,7,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,1582,True,transformer_fire,high,,Plan A,SPADE,120.3
+,7,The city hospital has no power supply.,,False,,28636,,,,,,,
+,7,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,1506,True,power_outage,high,the whole city,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+,7,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,1483,False,,low,,not an incident,,
+,7,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,1539,False,,low,,not an incident,,
+,7,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,1306,True,power_outage,medium,,Plan B medium,JADE,1.8
+6,8,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,1560,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.4
+6,8,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,1277,False,,low,,not an incident,,
+6,8,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1417,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+6,8,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,1380,True,exposed_wiring,medium,near the school,Plan B medium,JADE,1.9
+6,8,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,1702,True,power_outage,high,the city center,Plan A,SPADE,120.4
+6,8,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,2001,False,,low,,not an incident,,
+6,8,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.6-flash,71278,True,street_lighting,low,main avenue,Plan B low,JADE,2.0
+6,8,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.6-flash,8698,True,damaged_pole,high,avenue,Plan A,SPADE,120.2
+6,8,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,1745,True,transformer_fire,high,,Plan A,SPADE,120.2
+6,8,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,1695,True,power_outage,high,city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+6,8,The whole city has no power supply.,INC-0011,True,gemini-3.6-flash,108074,True,power_outage,high,The whole city,Plan B high without standby,JADE,1.7
+6,8,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,2404,False,,low,,not an incident,,
+6,8,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,1221,False,,low,,not an incident,,
+6,8,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,1235,True,power_outage,medium,,Plan B medium,JADE,1.7
+,9,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,1481,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.5
+,9,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,2840,False,,low,,not an incident,,
+,9,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,3079,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+,9,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,3019,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+,9,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,4744,True,power_outage,high,city center,Plan B high without standby,JADE,1.8
+,9,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,3758,False,,low,,not an incident,,
+,9,The street lights on the main avenue are flickering.,,False,,6499,,,,,,,
+,9,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,1838,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+,9,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,20315,True,power_outage,high,,Plan A,SPADE,120.2
+,9,The city hospital has no power supply.,,False,,2497,,,,,,,
+,9,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,23727,True,power_outage,high,the whole city,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+,9,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,2361,False,,low,,not an incident,,
+,9,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,14500,False,,low,,not an incident,,
+,9,A truck tore down the power lines.,INC-0014,True,gemini-3.6-flash,20580,True,exposed_wiring,high,,Plan A,SPADE,120.2
+7,10,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.6-flash,91890,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.5
+7,10,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,11472,False,,low,,not an incident,,
+7,10,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1319,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+7,10,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,1193,True,exposed_wiring,medium,near the school,Plan B medium,JADE,1.8
+7,10,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,2275,True,power_outage,high,city center,Plan A,SPADE,120.2
+7,10,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,1533,False,,low,,not an incident,,
+7,10,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,1382,True,street_lighting,low,main avenue,Plan B low,JADE,1.7
+7,10,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,1698,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+7,10,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,3078,True,equipment_fire,high,,Plan A,SPADE,120.2
+7,10,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,4727,True,power_outage,high,city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+7,10,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,1160,True,power_outage,high,The whole city,Plan B high without standby,JADE,1.7
+7,10,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,2408,False,,low,,not an incident,,
+7,10,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,3157,False,,low,,not an incident,,
+7,10,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,1276,True,power_outage,medium,,Plan B medium,JADE,1.7
+,11,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,9591,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.4
+,11,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,1145,False,,low,,not an incident,,
+,11,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,2032,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+,11,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,1403,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+,11,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,1435,True,power_outage,high,city center,Plan B high without standby,JADE,1.8
+,11,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,6902,False,,low,,not an incident,,
+,11,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,1273,True,street_lighting,low,the main avenue,Plan B low,JADE,1.8
+,11,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,7515,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+,11,A transformer is on fire.,,False,,4937,,,,,,,
+,11,The city hospital has no power supply.,,False,,7174,,,,,,,
+,11,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,2059,True,power_outage,high,The whole city,Plan A,SPADE,120.2
+,11,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,1584,False,,low,,not an incident,,
+,11,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,8751,False,,low,,not an incident,,
+,11,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,9613,True,power_outage,high,,Plan A,SPADE,120.2
+,12,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,6542,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.5
+,12,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,9676,False,,low,,not an incident,,
+,12,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,5161,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+,12,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,4911,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,2.0
+,12,The city center has no power supply.,INC-0005,True,gemini-3.6-flash,70403,True,power_outage,high,city center,Plan B high without standby,JADE,1.8
+,12,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,4200,False,,low,,not an incident,,
+,12,The street lights on the main avenue are flickering.,,False,,10222,,,,,,,
+,12,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,2422,True,damaged_pole,high,the avenue,Plan A,SPADE,120.3
+,12,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,1906,True,transformer_fire,high,,Plan A,SPADE,120.2
+,12,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,6546,True,power_outage,high,the city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+,12,The whole city has no power supply.,INC-0011,True,gemini-3.6-flash,8669,True,power_outage,high,The whole city,Plan B high without standby,JADE,1.8
+,12,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,2413,False,,low,,not an incident,,
+,12,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,8265,False,,low,,not an incident,,
+,12,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,2823,True,power_outage,high,,Plan A,SPADE,120.4
+,13,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,8075,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.4
+,13,"good morning, what are your opening hours?",,False,,9521,,,,,,,
+,13,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,7313,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.2
+,13,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,9097,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.8
+,13,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,7816,True,power_outage,high,city center,Plan B high without standby,JADE,1.7
+,13,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,9890,False,,low,,not an incident,,
+,13,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,9731,True,street_lighting,low,the main avenue,Plan B low,JADE,1.8
+,13,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,8393,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+,13,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,10049,True,transformer_fire,high,,Plan A,SPADE,120.4
+,13,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,10315,True,power_outage,high,the city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.9
+,13,The whole city has no power supply.,,False,,1348,,,,,,,
+,13,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,7900,False,,low,,not an incident,,
+,13,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,9545,False,,low,,not an incident,,
+,13,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,12494,True,power_outage,medium,,Plan B medium,JADE,1.8
+8,14,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,14323,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.8
+8,14,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,9564,False,,low,,not an incident,,
+8,14,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,10230,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.3
+8,14,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,8066,True,exposed_wiring,high,near the school,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.9
+8,14,The city center has no power supply.,INC-0005,True,gemini-3.6-flash,16685,True,power_outage,high,city center,Plan B high without standby,JADE,1.8
+8,14,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,9243,False,,low,,not an incident,,
+8,14,The street lights on the main avenue are flickering.,INC-0007,True,gemini-3.5-flash-lite,9560,True,street_lighting,low,the main avenue,Plan B low,JADE,1.8
+8,14,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,5109,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+8,14,A transformer is on fire.,INC-0009,True,gemini-3.6-flash,20470,True,transformer_fire,high,,Plan A,SPADE,120.2
+8,14,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,21800,True,power_outage,high,the city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,1.9
+8,14,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,8339,True,power_outage,high,The whole city,Plan B high without standby,JADE,1.8
+8,14,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,9050,False,,low,,not an incident,,
+8,14,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,27811,False,,low,,not an incident,,
+8,14,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,29574,True,power_outage,medium,,Plan B medium,JADE,1.8
+,15,There is a branch touching the wiring in the central square.,INC-0001,True,gemini-3.5-flash-lite,8956,True,branch_on_wire,medium,central square,"denial, held (D6) > Plan B medium",JADE,3.7
+,15,"good morning, what are your opening hours?",,True,gemini-3.5-flash-lite,8788,False,,low,,not an incident,,
+,15,There is a fallen pole blocking the main street of the city.,INC-0003,True,gemini-3.5-flash-lite,1387,True,damaged_pole,high,main street of the city,Plan A,SPADE,120.4
+,15,"There is exposed wiring near the school, very dangerous.",INC-0004,True,gemini-3.5-flash-lite,5466,True,exposed_wiring,medium,near the school,Plan B medium,JADE,2.5
+,15,The city center has no power supply.,INC-0005,True,gemini-3.5-flash-lite,9137,True,power_outage,high,city center,Plan A,SPADE,120.2
+,15,"thank you for yesterday's service, you were very quick",,True,gemini-3.5-flash-lite,8263,False,,low,,not an incident,,
+,15,The street lights on the main avenue are flickering.,,False,,106509,,,,,,,
+,15,A car hit a pole and it fell onto the avenue.,INC-0008,True,gemini-3.5-flash-lite,5318,True,damaged_pole,high,the avenue,Plan A,SPADE,120.2
+,15,A transformer is on fire.,INC-0009,True,gemini-3.5-flash-lite,9068,True,equipment_failure,high,,Plan A,SPADE,120.2
+,15,The city hospital has no power supply.,INC-0010,True,gemini-3.5-flash-lite,4718,True,power_outage,high,city hospital,Plan A > refusal + re-deliberation (D5) > Plan B high without standby,JADE,2.0
+,15,The whole city has no power supply.,INC-0011,True,gemini-3.5-flash-lite,7947,True,power_outage,high,the whole city,Plan B high without standby,JADE,1.8
+,15,"my electricity bill came out very expensive this month, I want to dispute it",,True,gemini-3.5-flash-lite,24958,False,,low,,not an incident,,
+,15,I want to transfer the account to my name,,True,gemini-3.5-flash-lite,1306,False,,low,,not an incident,,
+,15,A truck tore down the power lines.,INC-0014,True,gemini-3.5-flash-lite,1594,True,power_outage,medium,,Plan B medium,JADE,1.7

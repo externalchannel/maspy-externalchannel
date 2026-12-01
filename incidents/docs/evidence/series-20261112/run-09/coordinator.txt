@@ -1,0 +1,682 @@
+=======================================================
+  Incident Coordinator - Urban Power Grid
+  Call endpoint       : POST http://localhost:9200/call  (free text)
+  Incident endpoint   : POST http://localhost:9200/incident  (structured JSON)
+  JADE callbacks      : POST http://localhost:9200/jade/*
+  SPADE callbacks     : POST http://localhost:9200/spade/*
+=======================================================
+[38;5;220m# Admin #> Starting MASPY Program - ver.2026.05.13[0m
+[34mExternalChannel:coordinator_channel> Channel coordinator_channel created[0m
+[34mExternalChannel:coordinator_channel> HTTP server started at http://127.0.0.1:9200[0m
+[34mExternalChannel:coordinator_channel> [fipa-mtp] ACC listening at https://127.0.0.1:9201/acc[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] transport_attached | {'transport': 'fipa-mtp'}[0m
+[34mExternalChannel:coordinator_channel> Transport attached: fipa-mtp[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] transport_attached | {'transport': 'xmpp'}[0m
+[34mExternalChannel:coordinator_channel> Transport attached: xmpp[0m
+[34mExternalChannel:coordinator_channel> ExternalChannel 'coordinator_channel' active at http://127.0.0.1:9200[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] transport_identity | {'identity': 'jade', 'senders': ['provider@jade']}[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] alias | {'wire': 'work_order_agent', 'logical': 'work_order_agent@jacamo'}[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] alias | {'wire': 'team@localhost', 'logical': 'team_alpha@spade'}[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] configuration | {'system': 'maspy', 'transport': 'http', 'port': 9200, 'channel_token': False, 'queue_max': 1000,...[0m
+[34mExternalChannel:coordinator_channel> External destination registered: 'jade_provider' -> fipa+https://127.0.0.1:7778/acc [fipa, content=kv-pairs][0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] destination | {'destination': 'jade_provider', 'url': 'fipa+https://127.0.0.1:7778/acc', 'profile': 'fipa', 'la...[0m
+[34mExternalChannel:coordinator_channel> External destination registered: 'work_order_system' -> http://172.16.1.140:8080/agents/work_order_agent/inbox [jacamo-rest, content=jason-term][0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] destination | {'destination': 'work_order_system', 'url': 'http://172.16.1.140:8080/agents/work_order_agent/inb...[0m
+[34mExternalChannel:coordinator_channel> External destination registered: 'jade_award' -> fipa+https://127.0.0.1:7778/acc [fipa, content=kv-pairs][0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] destination | {'destination': 'jade_award', 'url': 'fipa+https://127.0.0.1:7778/acc', 'profile': 'fipa', 'langu...[0m
+[34mExternalChannel:coordinator_channel> External destination registered: 'jade_decline' -> fipa+https://127.0.0.1:7778/acc [fipa, content=kv-pairs][0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] destination | {'destination': 'jade_decline', 'url': 'fipa+https://127.0.0.1:7778/acc', 'profile': 'fipa', 'lan...[0m
+[34mExternalChannel:coordinator_channel> External destination registered: 'field_team' -> xmpp://team@localhost [fipa, content=kv-pairs][0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] destination | {'destination': 'field_team', 'url': 'xmpp://team@localhost', 'profile': 'fipa', 'language': 'kv-...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /call -> Belief(call_text)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/call', 'structure': 'Belief', 'name': 'call_text', 'target': 'coordinator', 'source':...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /incident -> Belief(incident_received)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/incident', 'structure': 'Belief', 'name': 'incident_received', 'target': 'coordinator...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /jacamo/ticket -> Belief(ticket_confirmed)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/jacamo/ticket', 'structure': 'Belief', 'name': 'ticket_confirmed', 'target': 'coordin...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /jade/proposal -> Belief(jade_proposal)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/jade/proposal', 'structure': 'Belief', 'name': 'jade_proposal', 'target': 'coordinato...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /jade/completed -> Belief(service_completed_jade)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/jade/completed', 'structure': 'Belief', 'name': 'service_completed_jade', 'target': '...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /jade/failure -> Belief(service_failed_jade)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/jade/failure', 'structure': 'Belief', 'name': 'service_failed_jade', 'target': 'coord...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /spade/available -> Belief(provider_available)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/spade/available', 'structure': 'Belief', 'name': 'provider_available', 'target': 'coo...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /spade/refusal -> Belief(service_refused_spade)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/spade/refusal', 'structure': 'Belief', 'name': 'service_refused_spade', 'target': 'co...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /jade/not_understood -> Belief(service_failed_jade)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/jade/not_understood', 'structure': 'Belief', 'name': 'service_failed_jade', 'target':...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /spade/not_understood -> Belief(service_refused_spade)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/spade/not_understood', 'structure': 'Belief', 'name': 'service_refused_spade', 'targe...[0m
+[34mExternalChannel:coordinator_channel> Route registered: POST /spade/completed -> Belief(service_completed_spade)[0m
+[34mExternalChannel:coordinator_channel> [LIFECYCLE] route | {'route': '/spade/completed', 'structure': 'Belief', 'name': 'service_completed_spade', 'target':...[0m
+[38;5;220m# Admin #> Starting All Agents[0m
+[38;5;220m# Admin #> Starting System[0m
+[34mExternalChannel:coordinator_channel> [xmpp] XMPP server not reachable yet - slixmpp keeps retrying[0m
+[34mExternalChannel:coordinator_channel> [xmpp] account registered on the XMPP server[0m
+[34mExternalChannel:coordinator_channel> [xmpp] XMPP session open as maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I1 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I1 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [SPADE] Team available: team_alpha (via team_alpha@spade).[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I2 /call | {'text': 'There is a branch touching the wiring in the central square.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(There is a branch touching the wiring in the central square.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I2 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(There is a branch touching the wiring in the central square.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(There is a branch touching the wiring in the central square.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'There is a branch touching the wiring in the central square.'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': True, 'type': 'branch_on_wire', 'location': 'central square', 'description': 'There is a branch touching the wiring in the central square.', 'urgency': 'medium'}[0m
+[31mAgent:coordinator> Incident registered as INC-0001 (origin: gemini)[0m
+[31mAgent:coordinator> [INC-0001] Opening a ticket in the work order system...[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> work_order_system [achieve => inform]: new_ticket (conversation INC-0001)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> work_order_system | jacamo-rest | achieve=>inform | INC-0001 | new_ticket(('INC-0001', {'is_incident': True, 'type': 'branch_on_wir...)[0m
+[34mExternalChannel:coordinator_channel> send [jacamo-rest via http] -> http://172.16.1.140:8080/agents/work_order_agent/inbox[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O3 jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox | {'performative': 'tell', 'sender': 'coordinator_1@maspy', 'content': 'new_ticket("INC-0001","bran...[0m
+[34mExternalChannel:coordinator_channel> [REPLY   ] O3 http://172.16.1.140:8080/agents/work_order_agent/inbox | 200 | [0m
+[34mExternalChannel:coordinator_channel> [SEND    ] http://172.16.1.140:8080/agents/work_order_agent/inbox | HTTP 200[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I4 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0001 | self_declared | ticket_confirmed(('INC-0001', 'denied_no_qualified_electrician'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I4 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0001', 'denied_no_qualified_electrician'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0001 | ticket_confirmed(('INC-0001', 'denied_no_qualified_electrician')) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0001] DENIED by work_order_agent@jacamo: denied_no_qualified_electrician. The incident was NOT closed: it waits for authorization.[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I5 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0001 | self_declared | ticket_confirmed(('INC-0001', 'authorized'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I5 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0001', 'authorized'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0001 | ticket_confirmed(('INC-0001', 'authorized')) | p1 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0001] Authorized by work_order_agent@jacamo -> deliberating on the handling.[0m
+[31mAgent:coordinator> [INC-0001] Resuming an incident that was waiting for authorization.[0m
+[31mAgent:coordinator> [INC-0001][Plan B] medium urgency does not occupy the standby team -> discovering and negotiating via JADE. Incident: {'is_incident': True, 'type': 'branch_on_wire', 'location': 'central square', 'description': 'There is a branch touching the wiring in the central square.', 'urgency': 'medium'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> jade_provider [achieve => cfp]: handle_incident (conversation INC-0001)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> jade_provider | fipa | achieve=>cfp | INC-0001 | handle_incident(('INC-0001', 'medium', {'is_incident': True, 'type': 'bra...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via fipa-mtp] -> fipa+https://127.0.0.1:7778/acc[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O6 fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc | {'performative': 'cfp', 'sender': 'coordinator_1@maspy', 'receiver': 'provider@jade', 'content': ...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] fipa+https://127.0.0.1:7778/acc | status 200 (remote ACC accepted; not proof the agent understood)[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I7 /jade/proposal | {'performative': 'propose', 'sender': 'provider@jade', 'receiver': 'coordinator_1@maspy', 'conten...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jade/proposal [fipa|propose|p1] provider@jade->coordinator_1@maspy[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] provider@jade -> /jade/proposal | fipa | propose | INC-0001 | transport_authenticated | jade_proposal(('INC-0001', 'single_team', 203.52, 49))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I7 /jade/proposal | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief jade_proposal(('INC-0001', 'single_team', 203.52, 49))[provider@jade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0001 | jade_proposal(('INC-0001', 'single_team', 203.52, 49)) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0001][JADE] Proposal from provider@jade: team=single_team cost=203.52 eta_min=49[0m
+[31mAgent:coordinator> [INC-0001][JADE] Accepting the proposal of single_team.[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> jade_award [tell => accept-proposal]: proposal_accepted (conversation INC-0001)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> jade_award | fipa | tell=>accept-proposal | INC-0001 | proposal_accepted(('INC-0001', 'single_team'))[0m
+[34mExternalChannel:coordinator_channel> send [fipa via fipa-mtp] -> fipa+https://127.0.0.1:7778/acc[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O8 fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc | {'performative': 'accept-proposal', 'sender': 'coordinator_1@maspy', 'receiver': 'provider@jade',...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] fipa+https://127.0.0.1:7778/acc | status 200 (remote ACC accepted; not proof the agent understood)[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I9 /jade/completed | {'performative': 'inform', 'sender': 'provider@jade', 'receiver': 'coordinator_1@maspy', 'content...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jade/completed [fipa|inform|p1] provider@jade->coordinator_1@maspy[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] provider@jade -> /jade/completed | fipa | inform | INC-0001 | transport_authenticated | service_completed_jade(('INC-0001', 'single_team'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I9 /jade/completed | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief service_completed_jade(('INC-0001', 'single_team'))[provider@jade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0001 | service_completed_jade(('INC-0001', 'single_team')) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0001][JADE] Job completed by team single_team (via provider@jade).[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0001[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': True, 'type': 'branch_on_wire', 'location': 'central square', 'description': 'There is a branch touching the wiring in the central square.', 'urgency': 'medium'}[0m
+[31mAgent:coordinator>   Plan       : B - discovery and negotiation (JADE)[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - JaCaMo: ticket DENIED - denied_no_qualified_electrician[0m
+[31mAgent:coordinator>     - JaCaMo: ticket authorized (well-formed group)[0m
+[31mAgent:coordinator>     - JaCaMo: pending ticket reassessed by the organization[0m
+[31mAgent:coordinator>     - LLM: urgency medium[0m
+[31mAgent:coordinator>     - Coordinator: medium urgency does not occupy the standby team, negotiating via JADE[0m
+[31mAgent:coordinator>     - JADE: proposal from single_team (cost=203.52, eta_min=49)[0m
+[31mAgent:coordinator>     - Coordinator: proposal ACCEPTED[0m
+[31mAgent:coordinator>     - JADE: team single_team completed the job[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I10 /call | {'text': 'good morning, what are your opening hours?'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(good morning, what are your opening hours?)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I10 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(good morning, what are your opening hours?)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(good morning, what are your opening hours?) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'good morning, what are your opening hours?'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': False, 'type': '', 'location': '', 'description': '', 'urgency': 'low'}[0m
+[31mAgent:coordinator> [INC-0002] NOT a power-grid incident (origin: gemini) - no ticket will be opened.[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0002[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': False, 'type': '', 'location': '', 'description': '', 'urgency': 'low'}[0m
+[31mAgent:coordinator>   Plan       : none - the message does not report a power-grid incident[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - LLM: is_incident=false (origin: gemini)[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I11 /call | {'text': 'There is a fallen pole blocking the main street of the city.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(There is a fallen pole blocking the main street of the city.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I11 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(There is a fallen pole blocking the main street of the city.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(There is a fallen pole blocking the main street of the city.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'There is a fallen pole blocking the main street of the city.'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': True, 'type': 'damaged_pole', 'location': 'main street of the city', 'description': 'There is a fallen pole blocking the main street of the city.', 'urgency': 'high'}[0m
+[31mAgent:coordinator> Incident registered as INC-0003 (origin: gemini)[0m
+[31mAgent:coordinator> [INC-0003] Opening a ticket in the work order system...[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> work_order_system [achieve => inform]: new_ticket (conversation INC-0003)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> work_order_system | jacamo-rest | achieve=>inform | INC-0003 | new_ticket(('INC-0003', {'is_incident': True, 'type': 'damaged_pole'...)[0m
+[34mExternalChannel:coordinator_channel> send [jacamo-rest via http] -> http://172.16.1.140:8080/agents/work_order_agent/inbox[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O12 jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox | {'performative': 'tell', 'sender': 'coordinator_1@maspy', 'content': 'new_ticket("INC-0003","dama...[0m
+[34mExternalChannel:coordinator_channel> [REPLY   ] O12 http://172.16.1.140:8080/agents/work_order_agent/inbox | 200 | [0m
+[34mExternalChannel:coordinator_channel> [SEND    ] http://172.16.1.140:8080/agents/work_order_agent/inbox | HTTP 200[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I13 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0003 | self_declared | ticket_confirmed(('INC-0003', 'authorized'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I13 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0003', 'authorized'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0003 | ticket_confirmed(('INC-0003', 'authorized')) | p1 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0003] Authorized by work_order_agent@jacamo -> deliberating on the handling.[0m
+[31mAgent:coordinator> [INC-0003][Plan A] urgency high + provider_available(team_alpha) -> dispatching the standby team. Incident: {'is_incident': True, 'type': 'damaged_pole', 'location': 'main street of the city', 'description': 'There is a fallen pole blocking the main street of the city.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> field_team [achieve => request]: handle_incident (conversation INC-0003)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> field_team | fipa | achieve=>request | INC-0003 | handle_incident(('INC-0003', 'high', {'is_incident': True, 'type': 'damag...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via xmpp] -> xmpp://team@localhost[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O14 fipa via xmpp -> xmpp://team@localhost | {'performative': 'request', 'sender': 'coordinator_1@maspy', 'receiver': 'team@spade', 'content':...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] xmpp://team@localhost | sent to xmpp server[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I15 /call | {'text': 'There is exposed wiring near the school, very dangerous.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(There is exposed wiring near the school, very dangerous.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I15 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(There is exposed wiring near the school, very dangerous.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(There is exposed wiring near the school, very dangerous.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'There is exposed wiring near the school, very dangerous.'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': True, 'type': 'exposed_wiring', 'location': 'near the school', 'description': 'Exposed wiring near the school, very dangerous.', 'urgency': 'high'}[0m
+[31mAgent:coordinator> Incident registered as INC-0004 (origin: gemini)[0m
+[31mAgent:coordinator> [INC-0004] Opening a ticket in the work order system...[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> work_order_system [achieve => inform]: new_ticket (conversation INC-0004)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> work_order_system | jacamo-rest | achieve=>inform | INC-0004 | new_ticket(('INC-0004', {'is_incident': True, 'type': 'exposed_wirin...)[0m
+[34mExternalChannel:coordinator_channel> send [jacamo-rest via http] -> http://172.16.1.140:8080/agents/work_order_agent/inbox[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O16 jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox | {'performative': 'tell', 'sender': 'coordinator_1@maspy', 'content': 'new_ticket("INC-0004","expo...[0m
+[34mExternalChannel:coordinator_channel> [REPLY   ] O16 http://172.16.1.140:8080/agents/work_order_agent/inbox | 200 | [0m
+[34mExternalChannel:coordinator_channel> [SEND    ] http://172.16.1.140:8080/agents/work_order_agent/inbox | HTTP 200[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I17 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0004 | self_declared | ticket_confirmed(('INC-0004', 'authorized'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I17 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0004', 'authorized'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0004 | ticket_confirmed(('INC-0004', 'authorized')) | p1 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0004] Authorized by work_order_agent@jacamo -> deliberating on the handling.[0m
+[31mAgent:coordinator> [INC-0004][Plan A] urgency high + provider_available(team_alpha) -> dispatching the standby team. Incident: {'is_incident': True, 'type': 'exposed_wiring', 'location': 'near the school', 'description': 'Exposed wiring near the school, very dangerous.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> field_team [achieve => request]: handle_incident (conversation INC-0004)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> field_team | fipa | achieve=>request | INC-0004 | handle_incident(('INC-0004', 'high', {'is_incident': True, 'type': 'expos...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via xmpp] -> xmpp://team@localhost[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O18 fipa via xmpp -> xmpp://team@localhost | {'performative': 'request', 'sender': 'coordinator_1@maspy', 'receiver': 'team@spade', 'content':...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] xmpp://team@localhost | sent to xmpp server[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I19 /spade/refusal | {'performative': 'refuse', 'priority': 0, 'language': 'kv-pairs', 'timestamp': '2026-11-12T12:52:...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/refusal [fipa|refuse|p0] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/refusal | fipa | refuse | INC-0004 | self_declared | service_refused_spade(('INC-0004', 'busy_with_INC-0003'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I19 /spade/refusal | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 0}[0m
+[34mExternalChannel:coordinator_channel> [queue p0/urgent] Injected into 'coordinator_1': Belief service_refused_spade(('INC-0004', 'busy_with_INC-0003'))[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0004 | service_refused_spade(('INC-0004', 'busy_with_INC-0003')) | p0 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0004][SPADE] Team refused (busy_with_INC-0003) -> re-deliberating.[0m
+[31mAgent:coordinator> [INC-0004][Plan B] standby team unavailable -> discovering and negotiating via JADE. Incident: {'is_incident': True, 'type': 'exposed_wiring', 'location': 'near the school', 'description': 'Exposed wiring near the school, very dangerous.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> jade_provider [achieve => cfp]: handle_incident (conversation INC-0004)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> jade_provider | fipa | achieve=>cfp | INC-0004 | handle_incident(('INC-0004', 'high', {'is_incident': True, 'type': 'expos...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via fipa-mtp] -> fipa+https://127.0.0.1:7778/acc[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O20 fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc | {'performative': 'cfp', 'sender': 'coordinator_1@maspy', 'receiver': 'provider@jade', 'content': ...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] fipa+https://127.0.0.1:7778/acc | status 200 (remote ACC accepted; not proof the agent understood)[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I21 /jade/proposal | {'performative': 'propose', 'sender': 'provider@jade', 'receiver': 'coordinator_1@maspy', 'conten...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jade/proposal [fipa|propose|p1] provider@jade->coordinator_1@maspy[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] provider@jade -> /jade/proposal | fipa | propose | INC-0004 | transport_authenticated | jade_proposal(('INC-0004', 'single_team', 213.7, 42))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I21 /jade/proposal | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief jade_proposal(('INC-0004', 'single_team', 213.7, 42))[provider@jade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0004 | jade_proposal(('INC-0004', 'single_team', 213.7, 42)) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0004][JADE] Proposal from provider@jade: team=single_team cost=213.7 eta_min=42[0m
+[31mAgent:coordinator> [INC-0004][JADE] Accepting the proposal of single_team.[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> jade_award [tell => accept-proposal]: proposal_accepted (conversation INC-0004)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> jade_award | fipa | tell=>accept-proposal | INC-0004 | proposal_accepted(('INC-0004', 'single_team'))[0m
+[34mExternalChannel:coordinator_channel> send [fipa via fipa-mtp] -> fipa+https://127.0.0.1:7778/acc[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O22 fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc | {'performative': 'accept-proposal', 'sender': 'coordinator_1@maspy', 'receiver': 'provider@jade',...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] fipa+https://127.0.0.1:7778/acc | status 200 (remote ACC accepted; not proof the agent understood)[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I23 /jade/completed | {'performative': 'inform', 'sender': 'provider@jade', 'receiver': 'coordinator_1@maspy', 'content...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jade/completed [fipa|inform|p1] provider@jade->coordinator_1@maspy[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] provider@jade -> /jade/completed | fipa | inform | INC-0004 | transport_authenticated | service_completed_jade(('INC-0004', 'single_team'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I23 /jade/completed | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief service_completed_jade(('INC-0004', 'single_team'))[provider@jade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0004 | service_completed_jade(('INC-0004', 'single_team')) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0004][JADE] Job completed by team single_team (via provider@jade).[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0004[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': True, 'type': 'exposed_wiring', 'location': 'near the school', 'description': 'Exposed wiring near the school, very dangerous.', 'urgency': 'high'}[0m
+[31mAgent:coordinator>   Plan       : B - discovery and negotiation (JADE)[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - JaCaMo: ticket authorized (well-formed group)[0m
+[31mAgent:coordinator>     - LLM: urgency high[0m
+[31mAgent:coordinator>     - SPADE: provider_available(team_alpha)[0m
+[31mAgent:coordinator>     - SPADE: refused the job - busy_with_INC-0003[0m
+[31mAgent:coordinator>     - Coordinator: standby team unavailable, negotiating via JADE[0m
+[31mAgent:coordinator>     - JADE: proposal from single_team (cost=213.7, eta_min=42)[0m
+[31mAgent:coordinator>     - Coordinator: proposal ACCEPTED[0m
+[31mAgent:coordinator>     - JADE: team single_team completed the job[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I24 /call | {'text': 'The city center has no power supply.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(The city center has no power supply.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I24 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(The city center has no power supply.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(The city center has no power supply.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'The city center has no power supply.'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': True, 'type': 'power_outage', 'location': 'city center', 'description': 'The city center has no power supply.', 'urgency': 'high'}[0m
+[31mAgent:coordinator> Incident registered as INC-0005 (origin: gemini)[0m
+[31mAgent:coordinator> [INC-0005] Opening a ticket in the work order system...[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> work_order_system [achieve => inform]: new_ticket (conversation INC-0005)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> work_order_system | jacamo-rest | achieve=>inform | INC-0005 | new_ticket(('INC-0005', {'is_incident': True, 'type': 'power_outage'...)[0m
+[34mExternalChannel:coordinator_channel> send [jacamo-rest via http] -> http://172.16.1.140:8080/agents/work_order_agent/inbox[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O25 jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox | {'performative': 'tell', 'sender': 'coordinator_1@maspy', 'content': 'new_ticket("INC-0005","powe...[0m
+[34mExternalChannel:coordinator_channel> [REPLY   ] O25 http://172.16.1.140:8080/agents/work_order_agent/inbox | 200 | [0m
+[34mExternalChannel:coordinator_channel> [SEND    ] http://172.16.1.140:8080/agents/work_order_agent/inbox | HTTP 200[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I26 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0005 | self_declared | ticket_confirmed(('INC-0005', 'authorized'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I26 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0005', 'authorized'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0005 | ticket_confirmed(('INC-0005', 'authorized')) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0005] Authorized by work_order_agent@jacamo -> deliberating on the handling.[0m
+[31mAgent:coordinator> [INC-0005][Plan B] standby team unavailable -> discovering and negotiating via JADE. Incident: {'is_incident': True, 'type': 'power_outage', 'location': 'city center', 'description': 'The city center has no power supply.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> jade_provider [achieve => cfp]: handle_incident (conversation INC-0005)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> jade_provider | fipa | achieve=>cfp | INC-0005 | handle_incident(('INC-0005', 'high', {'is_incident': True, 'type': 'power...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via fipa-mtp] -> fipa+https://127.0.0.1:7778/acc[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O27 fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc | {'performative': 'cfp', 'sender': 'coordinator_1@maspy', 'receiver': 'provider@jade', 'content': ...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] fipa+https://127.0.0.1:7778/acc | status 200 (remote ACC accepted; not proof the agent understood)[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I28 /jade/proposal | {'performative': 'propose', 'sender': 'provider@jade', 'receiver': 'coordinator_1@maspy', 'conten...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jade/proposal [fipa|propose|p1] provider@jade->coordinator_1@maspy[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] provider@jade -> /jade/proposal | fipa | propose | INC-0005 | transport_authenticated | jade_proposal(('INC-0005', 'single_team', 223.93, 37))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I28 /jade/proposal | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief jade_proposal(('INC-0005', 'single_team', 223.93, 37))[provider@jade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0005 | jade_proposal(('INC-0005', 'single_team', 223.93, 37)) | p1 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0005][JADE] Proposal from provider@jade: team=single_team cost=223.93 eta_min=37[0m
+[31mAgent:coordinator> [INC-0005][JADE] Accepting the proposal of single_team.[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> jade_award [tell => accept-proposal]: proposal_accepted (conversation INC-0005)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> jade_award | fipa | tell=>accept-proposal | INC-0005 | proposal_accepted(('INC-0005', 'single_team'))[0m
+[34mExternalChannel:coordinator_channel> send [fipa via fipa-mtp] -> fipa+https://127.0.0.1:7778/acc[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O29 fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc | {'performative': 'accept-proposal', 'sender': 'coordinator_1@maspy', 'receiver': 'provider@jade',...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] fipa+https://127.0.0.1:7778/acc | status 200 (remote ACC accepted; not proof the agent understood)[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I30 /jade/completed | {'performative': 'inform', 'sender': 'provider@jade', 'receiver': 'coordinator_1@maspy', 'content...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jade/completed [fipa|inform|p1] provider@jade->coordinator_1@maspy[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] provider@jade -> /jade/completed | fipa | inform | INC-0005 | transport_authenticated | service_completed_jade(('INC-0005', 'single_team'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I30 /jade/completed | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief service_completed_jade(('INC-0005', 'single_team'))[provider@jade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0005 | service_completed_jade(('INC-0005', 'single_team')) | p1 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0005][JADE] Job completed by team single_team (via provider@jade).[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0005[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': True, 'type': 'power_outage', 'location': 'city center', 'description': 'The city center has no power supply.', 'urgency': 'high'}[0m
+[31mAgent:coordinator>   Plan       : B - discovery and negotiation (JADE)[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - JaCaMo: ticket authorized (well-formed group)[0m
+[31mAgent:coordinator>     - LLM: urgency high[0m
+[31mAgent:coordinator>     - Coordinator: standby team unavailable, negotiating via JADE[0m
+[31mAgent:coordinator>     - JADE: proposal from single_team (cost=223.93, eta_min=37)[0m
+[31mAgent:coordinator>     - Coordinator: proposal ACCEPTED[0m
+[31mAgent:coordinator>     - JADE: team single_team completed the job[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I31 /spade/completed | {'performative': 'inform', 'priority': 0, 'language': 'kv-pairs', 'timestamp': '2026-11-12T12:52:...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/completed [fipa|inform|p0] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/completed | fipa | inform | INC-0003 | self_declared | service_completed_spade(('INC-0003', 'team_alpha'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I31 /spade/completed | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 0}[0m
+[34mExternalChannel:coordinator_channel> [queue p0/urgent] Injected into 'coordinator_1': Belief service_completed_spade(('INC-0003', 'team_alpha'))[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0003 | service_completed_spade(('INC-0003', 'team_alpha')) | p0 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0003][SPADE] Job completed by team team_alpha (via team_alpha@spade).[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0003[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': True, 'type': 'damaged_pole', 'location': 'main street of the city', 'description': 'There is a fallen pole blocking the main street of the city.', 'urgency': 'high'}[0m
+[31mAgent:coordinator>   Plan       : A - direct dispatch (SPADE)[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - JaCaMo: ticket authorized (well-formed group)[0m
+[31mAgent:coordinator>     - LLM: urgency high[0m
+[31mAgent:coordinator>     - SPADE: provider_available(team_alpha)[0m
+[31mAgent:coordinator>     - SPADE: team team_alpha completed the job[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I32 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I32 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [SPADE] Team available: team_alpha (via team_alpha@spade).[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I33 /call | {'text': "thank you for yesterday's service, you were very quick"}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(thank you for yesterday's service, you were very quick)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I33 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(thank you for yesterday's service, you were very quick)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(thank you for yesterday's service, you were very quick) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: "thank you for yesterday's service, you were very quick"[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': False, 'type': '', 'location': '', 'description': '', 'urgency': 'low'}[0m
+[31mAgent:coordinator> [INC-0006] NOT a power-grid incident (origin: gemini) - no ticket will be opened.[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0006[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': False, 'type': '', 'location': '', 'description': '', 'urgency': 'low'}[0m
+[31mAgent:coordinator>   Plan       : none - the message does not report a power-grid incident[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - LLM: is_incident=false (origin: gemini)[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I34 /call | {'text': 'The street lights on the main avenue are flickering.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(The street lights on the main avenue are flickering.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I34 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(The street lights on the main avenue are flickering.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(The street lights on the main avenue are flickering.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'The street lights on the main avenue are flickering.'[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I35 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I35 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0007][LLM] ERROR structuring the call: Gemini API call failed; models tried: gemini-3.5-flash-lite, gemini-3.6-flash. Last error: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0007[0m
+[31mAgent:coordinator>   Incident   : {'original_text': 'The street lights on the main avenue are flickering.'}[0m
+[31mAgent:coordinator>   Plan       : none - the call could not be structured[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - Gemini: unavailable - Gemini API call failed; models tried: gemini-3.5-flash-lite, gemini-3.6-flash. Last error: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I36 /call | {'text': 'A car hit a pole and it fell onto the avenue.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(A car hit a pole and it fell onto the avenue.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I36 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(A car hit a pole and it fell onto the avenue.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(A car hit a pole and it fell onto the avenue.) | p1 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'A car hit a pole and it fell onto the avenue.'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': True, 'type': 'damaged_pole', 'location': 'the avenue', 'description': 'A car hit a pole and it fell onto the avenue.', 'urgency': 'high'}[0m
+[31mAgent:coordinator> Incident registered as INC-0008 (origin: gemini)[0m
+[31mAgent:coordinator> [INC-0008] Opening a ticket in the work order system...[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> work_order_system [achieve => inform]: new_ticket (conversation INC-0008)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> work_order_system | jacamo-rest | achieve=>inform | INC-0008 | new_ticket(('INC-0008', {'is_incident': True, 'type': 'damaged_pole'...)[0m
+[34mExternalChannel:coordinator_channel> send [jacamo-rest via http] -> http://172.16.1.140:8080/agents/work_order_agent/inbox[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O37 jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox | {'performative': 'tell', 'sender': 'coordinator_1@maspy', 'content': 'new_ticket("INC-0008","dama...[0m
+[34mExternalChannel:coordinator_channel> [REPLY   ] O37 http://172.16.1.140:8080/agents/work_order_agent/inbox | 200 | [0m
+[34mExternalChannel:coordinator_channel> [SEND    ] http://172.16.1.140:8080/agents/work_order_agent/inbox | HTTP 200[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I38 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0008 | self_declared | ticket_confirmed(('INC-0008', 'authorized'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I38 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0008', 'authorized'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0008 | ticket_confirmed(('INC-0008', 'authorized')) | p1 | 0.2 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0008] Authorized by work_order_agent@jacamo -> deliberating on the handling.[0m
+[31mAgent:coordinator> [INC-0008][Plan A] urgency high + provider_available(team_alpha) -> dispatching the standby team. Incident: {'is_incident': True, 'type': 'damaged_pole', 'location': 'the avenue', 'description': 'A car hit a pole and it fell onto the avenue.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> field_team [achieve => request]: handle_incident (conversation INC-0008)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> field_team | fipa | achieve=>request | INC-0008 | handle_incident(('INC-0008', 'high', {'is_incident': True, 'type': 'damag...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via xmpp] -> xmpp://team@localhost[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O39 fipa via xmpp -> xmpp://team@localhost | {'performative': 'request', 'sender': 'coordinator_1@maspy', 'receiver': 'team@spade', 'content':...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] xmpp://team@localhost | sent to xmpp server[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I40 /spade/completed | {'performative': 'inform', 'priority': 0, 'language': 'kv-pairs', 'timestamp': '2026-11-12T12:54:...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/completed [fipa|inform|p0] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/completed | fipa | inform | INC-0008 | self_declared | service_completed_spade(('INC-0008', 'team_alpha'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I40 /spade/completed | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 0}[0m
+[34mExternalChannel:coordinator_channel> [queue p0/urgent] Injected into 'coordinator_1': Belief service_completed_spade(('INC-0008', 'team_alpha'))[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0008 | service_completed_spade(('INC-0008', 'team_alpha')) | p0 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0008][SPADE] Job completed by team team_alpha (via team_alpha@spade).[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0008[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': True, 'type': 'damaged_pole', 'location': 'the avenue', 'description': 'A car hit a pole and it fell onto the avenue.', 'urgency': 'high'}[0m
+[31mAgent:coordinator>   Plan       : A - direct dispatch (SPADE)[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - JaCaMo: ticket authorized (well-formed group)[0m
+[31mAgent:coordinator>     - LLM: urgency high[0m
+[31mAgent:coordinator>     - SPADE: provider_available(team_alpha)[0m
+[31mAgent:coordinator>     - SPADE: team team_alpha completed the job[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I41 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I41 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.1 ms at the boundary[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I42 /call | {'text': 'A transformer is on fire.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(A transformer is on fire.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I42 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(A transformer is on fire.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(A transformer is on fire.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'A transformer is on fire.'[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I43 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I43 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': True, 'type': 'power_outage', 'location': '', 'description': 'A transformer is on fire.', 'urgency': 'high'}[0m
+[31mAgent:coordinator> Incident registered as INC-0009 (origin: gemini)[0m
+[31mAgent:coordinator> [INC-0009] Opening a ticket in the work order system...[0m
+[31mAgent:coordinator> [INC-0009] NO LOCATION: the ticket proceeds, but the address must be confirmed before dispatching a team to the field.[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> work_order_system [achieve => inform]: new_ticket (conversation INC-0009)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> work_order_system | jacamo-rest | achieve=>inform | INC-0009 | new_ticket(('INC-0009', {'is_incident': True, 'type': 'power_outage'...)[0m
+[34mExternalChannel:coordinator_channel> send [jacamo-rest via http] -> http://172.16.1.140:8080/agents/work_order_agent/inbox[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O44 jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox | {'performative': 'tell', 'sender': 'coordinator_1@maspy', 'content': 'new_ticket("INC-0009","powe...[0m
+[34mExternalChannel:coordinator_channel> [REPLY   ] O44 http://172.16.1.140:8080/agents/work_order_agent/inbox | 200 | [0m
+[34mExternalChannel:coordinator_channel> [SEND    ] http://172.16.1.140:8080/agents/work_order_agent/inbox | HTTP 200[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I45 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0009 | self_declared | ticket_confirmed(('INC-0009', 'authorized'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I45 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0009', 'authorized'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0009 | ticket_confirmed(('INC-0009', 'authorized')) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0009] Authorized by work_order_agent@jacamo -> deliberating on the handling.[0m
+[31mAgent:coordinator> [INC-0009][Plan A] urgency high + provider_available(team_alpha) -> dispatching the standby team. Incident: {'is_incident': True, 'type': 'power_outage', 'location': '', 'description': 'A transformer is on fire.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> field_team [achieve => request]: handle_incident (conversation INC-0009)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> field_team | fipa | achieve=>request | INC-0009 | handle_incident(('INC-0009', 'high', {'is_incident': True, 'type': 'power...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via xmpp] -> xmpp://team@localhost[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O46 fipa via xmpp -> xmpp://team@localhost | {'performative': 'request', 'sender': 'coordinator_1@maspy', 'receiver': 'team@spade', 'content':...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] xmpp://team@localhost | sent to xmpp server[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I47 /call | {'text': 'The city hospital has no power supply.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(The city hospital has no power supply.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I47 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(The city hospital has no power supply.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(The city hospital has no power supply.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'The city hospital has no power supply.'[0m
+[31mAgent:coordinator> [INC-0010][LLM] ERROR structuring the call: Gemini API call failed; models tried: gemini-3.5-flash-lite, gemini-3.6-flash. Last error: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0010[0m
+[31mAgent:coordinator>   Incident   : {'original_text': 'The city hospital has no power supply.'}[0m
+[31mAgent:coordinator>   Plan       : none - the call could not be structured[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - Gemini: unavailable - Gemini API call failed; models tried: gemini-3.5-flash-lite, gemini-3.6-flash. Last error: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I48 /call | {'text': 'The whole city has no power supply.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(The whole city has no power supply.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I48 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(The whole city has no power supply.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(The whole city has no power supply.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'The whole city has no power supply.'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': True, 'type': 'power_outage', 'location': 'the whole city', 'description': 'The whole city has no power supply.', 'urgency': 'high'}[0m
+[31mAgent:coordinator> Incident registered as INC-0011 (origin: gemini)[0m
+[31mAgent:coordinator> [INC-0011] Opening a ticket in the work order system...[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> work_order_system [achieve => inform]: new_ticket (conversation INC-0011)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> work_order_system | jacamo-rest | achieve=>inform | INC-0011 | new_ticket(('INC-0011', {'is_incident': True, 'type': 'power_outage'...)[0m
+[34mExternalChannel:coordinator_channel> send [jacamo-rest via http] -> http://172.16.1.140:8080/agents/work_order_agent/inbox[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O49 jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox | {'performative': 'tell', 'sender': 'coordinator_1@maspy', 'content': 'new_ticket("INC-0011","powe...[0m
+[34mExternalChannel:coordinator_channel> [REPLY   ] O49 http://172.16.1.140:8080/agents/work_order_agent/inbox | 200 | [0m
+[34mExternalChannel:coordinator_channel> [SEND    ] http://172.16.1.140:8080/agents/work_order_agent/inbox | HTTP 200[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I50 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0011 | self_declared | ticket_confirmed(('INC-0011', 'authorized'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I50 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0011', 'authorized'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0011 | ticket_confirmed(('INC-0011', 'authorized')) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0011] Authorized by work_order_agent@jacamo -> deliberating on the handling.[0m
+[31mAgent:coordinator> [INC-0011][Plan A] urgency high + provider_available(team_alpha) -> dispatching the standby team. Incident: {'is_incident': True, 'type': 'power_outage', 'location': 'the whole city', 'description': 'The whole city has no power supply.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> field_team [achieve => request]: handle_incident (conversation INC-0011)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> field_team | fipa | achieve=>request | INC-0011 | handle_incident(('INC-0011', 'high', {'is_incident': True, 'type': 'power...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via xmpp] -> xmpp://team@localhost[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O51 fipa via xmpp -> xmpp://team@localhost | {'performative': 'request', 'sender': 'coordinator_1@maspy', 'receiver': 'team@spade', 'content':...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] xmpp://team@localhost | sent to xmpp server[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I52 /spade/refusal | {'performative': 'refuse', 'priority': 0, 'language': 'kv-pairs', 'timestamp': '2026-11-12T12:57:...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/refusal [fipa|refuse|p0] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/refusal | fipa | refuse | INC-0011 | self_declared | service_refused_spade(('INC-0011', 'busy_with_INC-0009'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I52 /spade/refusal | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 0}[0m
+[34mExternalChannel:coordinator_channel> [queue p0/urgent] Injected into 'coordinator_1': Belief service_refused_spade(('INC-0011', 'busy_with_INC-0009'))[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0011 | service_refused_spade(('INC-0011', 'busy_with_INC-0009')) | p0 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0011][SPADE] Team refused (busy_with_INC-0009) -> re-deliberating.[0m
+[31mAgent:coordinator> [INC-0011][Plan B] standby team unavailable -> discovering and negotiating via JADE. Incident: {'is_incident': True, 'type': 'power_outage', 'location': 'the whole city', 'description': 'The whole city has no power supply.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> jade_provider [achieve => cfp]: handle_incident (conversation INC-0011)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> jade_provider | fipa | achieve=>cfp | INC-0011 | handle_incident(('INC-0011', 'high', {'is_incident': True, 'type': 'power...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via fipa-mtp] -> fipa+https://127.0.0.1:7778/acc[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O53 fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc | {'performative': 'cfp', 'sender': 'coordinator_1@maspy', 'receiver': 'provider@jade', 'content': ...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] fipa+https://127.0.0.1:7778/acc | status 200 (remote ACC accepted; not proof the agent understood)[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I54 /jade/proposal | {'performative': 'propose', 'sender': 'provider@jade', 'receiver': 'coordinator_1@maspy', 'conten...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jade/proposal [fipa|propose|p1] provider@jade->coordinator_1@maspy[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] provider@jade -> /jade/proposal | fipa | propose | INC-0011 | transport_authenticated | jade_proposal(('INC-0011', 'single_team', 213.04, 38))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I54 /jade/proposal | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief jade_proposal(('INC-0011', 'single_team', 213.04, 38))[provider@jade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0011 | jade_proposal(('INC-0011', 'single_team', 213.04, 38)) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0011][JADE] Proposal from provider@jade: team=single_team cost=213.04 eta_min=38[0m
+[31mAgent:coordinator> [INC-0011][JADE] Accepting the proposal of single_team.[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> jade_award [tell => accept-proposal]: proposal_accepted (conversation INC-0011)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> jade_award | fipa | tell=>accept-proposal | INC-0011 | proposal_accepted(('INC-0011', 'single_team'))[0m
+[34mExternalChannel:coordinator_channel> send [fipa via fipa-mtp] -> fipa+https://127.0.0.1:7778/acc[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O55 fipa via fipa-mtp -> fipa+https://127.0.0.1:7778/acc | {'performative': 'accept-proposal', 'sender': 'coordinator_1@maspy', 'receiver': 'provider@jade',...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] fipa+https://127.0.0.1:7778/acc | status 200 (remote ACC accepted; not proof the agent understood)[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I56 /jade/completed | {'performative': 'inform', 'sender': 'provider@jade', 'receiver': 'coordinator_1@maspy', 'content...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jade/completed [fipa|inform|p1] provider@jade->coordinator_1@maspy[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] provider@jade -> /jade/completed | fipa | inform | INC-0011 | transport_authenticated | service_completed_jade(('INC-0011', 'single_team'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I56 /jade/completed | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief service_completed_jade(('INC-0011', 'single_team'))[provider@jade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0011 | service_completed_jade(('INC-0011', 'single_team')) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0011][JADE] Job completed by team single_team (via provider@jade).[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0011[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': True, 'type': 'power_outage', 'location': 'the whole city', 'description': 'The whole city has no power supply.', 'urgency': 'high'}[0m
+[31mAgent:coordinator>   Plan       : B - discovery and negotiation (JADE)[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - JaCaMo: ticket authorized (well-formed group)[0m
+[31mAgent:coordinator>     - LLM: urgency high[0m
+[31mAgent:coordinator>     - SPADE: provider_available(team_alpha)[0m
+[31mAgent:coordinator>     - SPADE: refused the job - busy_with_INC-0009[0m
+[31mAgent:coordinator>     - Coordinator: standby team unavailable, negotiating via JADE[0m
+[31mAgent:coordinator>     - JADE: proposal from single_team (cost=213.04, eta_min=38)[0m
+[31mAgent:coordinator>     - Coordinator: proposal ACCEPTED[0m
+[31mAgent:coordinator>     - JADE: team single_team completed the job[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I57 /spade/completed | {'performative': 'inform', 'priority': 0, 'language': 'kv-pairs', 'timestamp': '2026-11-12T12:56:...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/completed [fipa|inform|p0] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/completed | fipa | inform | INC-0009 | self_declared | service_completed_spade(('INC-0009', 'team_alpha'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I57 /spade/completed | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 0}[0m
+[34mExternalChannel:coordinator_channel> [queue p0/urgent] Injected into 'coordinator_1': Belief service_completed_spade(('INC-0009', 'team_alpha'))[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0009 | service_completed_spade(('INC-0009', 'team_alpha')) | p0 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0009][SPADE] Job completed by team team_alpha (via team_alpha@spade).[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0009[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': True, 'type': 'power_outage', 'location': '', 'description': 'A transformer is on fire.', 'urgency': 'high'}[0m
+[31mAgent:coordinator>   Plan       : A - direct dispatch (SPADE)[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - Coordinator: no location - the address must be confirmed with the reporter[0m
+[31mAgent:coordinator>     - JaCaMo: ticket authorized (well-formed group)[0m
+[31mAgent:coordinator>     - LLM: urgency high[0m
+[31mAgent:coordinator>     - SPADE: provider_available(team_alpha)[0m
+[31mAgent:coordinator>     - SPADE: team team_alpha completed the job[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I58 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I58 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [SPADE] Team available: team_alpha (via team_alpha@spade).[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I59 /call | {'text': 'my electricity bill came out very expensive this month, I want to dispute it'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(my electricity bill came out very expensive this month, I...)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I59 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(my electricity bill came out very expensive this month, I want to dispute it)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(my electricity bill came out very expensive this month, I...) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'my electricity bill came out very expensive this month, I want to dispute it'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': False, 'type': '', 'location': '', 'description': '', 'urgency': 'low'}[0m
+[31mAgent:coordinator> [INC-0012] NOT a power-grid incident (origin: gemini) - no ticket will be opened.[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0012[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': False, 'type': '', 'location': '', 'description': '', 'urgency': 'low'}[0m
+[31mAgent:coordinator>   Plan       : none - the message does not report a power-grid incident[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - LLM: is_incident=false (origin: gemini)[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I60 /call | {'text': 'I want to transfer the account to my name'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(I want to transfer the account to my name)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I60 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(I want to transfer the account to my name)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(I want to transfer the account to my name) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'I want to transfer the account to my name'[0m
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': False, 'type': '', 'location': '', 'description': '', 'urgency': 'low'}[0m
+[31mAgent:coordinator> [INC-0013] NOT a power-grid incident (origin: gemini) - no ticket will be opened.[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0013[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': False, 'type': '', 'location': '', 'description': '', 'urgency': 'low'}[0m
+[31mAgent:coordinator>   Plan       : none - the message does not report a power-grid incident[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - LLM: is_incident=false (origin: gemini)[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I61 /call | {'text': 'A truck tore down the power lines.'}[0m
+[34mExternalChannel:coordinator_channel> INBOUND /call[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] operator -> /call | plain | - | - | self_declared | call_text(A truck tore down the power lines.)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I61 /call | 202 | {'status': 'accepted', 'queued': True, 'profile': 'plain', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief call_text(A truck tore down the power lines.)[operator][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | call_text(A truck tore down the power lines.) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [LLM] Call received from operator, structuring via Gemini: 'A truck tore down the power lines.'[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I62 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I62 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.1 ms at the boundary[0m
+[LLM] gemini-3.5-flash-lite unavailable; structured by gemini-3.6-flash.
+[31mAgent:coordinator> [LLM] Structured incident: {'is_incident': True, 'type': 'exposed_wiring', 'location': '', 'description': 'A truck tore down the power lines.', 'urgency': 'high'}[0m
+[31mAgent:coordinator> Incident registered as INC-0014 (origin: gemini)[0m
+[31mAgent:coordinator> [INC-0014] Opening a ticket in the work order system...[0m
+[31mAgent:coordinator> [INC-0014] NO LOCATION: the ticket proceeds, but the address must be confirmed before dispatching a team to the field.[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> work_order_system [achieve => inform]: new_ticket (conversation INC-0014)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> work_order_system | jacamo-rest | achieve=>inform | INC-0014 | new_ticket(('INC-0014', {'is_incident': True, 'type': 'exposed_wirin...)[0m
+[34mExternalChannel:coordinator_channel> send [jacamo-rest via http] -> http://172.16.1.140:8080/agents/work_order_agent/inbox[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O63 jacamo-rest via http -> http://172.16.1.140:8080/agents/work_order_agent/inbox | {'performative': 'tell', 'sender': 'coordinator_1@maspy', 'content': 'new_ticket("INC-0014","expo...[0m
+[34mExternalChannel:coordinator_channel> [REPLY   ] O63 http://172.16.1.140:8080/agents/work_order_agent/inbox | 200 | [0m
+[34mExternalChannel:coordinator_channel> [SEND    ] http://172.16.1.140:8080/agents/work_order_agent/inbox | HTTP 200[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I64 /jacamo/ticket | {'performative': 'tell', 'sender': 'work_order_agent', 'receiver': 'http://localhost:9200/jacamo/...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /jacamo/ticket [jacamo-rest|tell|p1] work_order_agent@jacamo->-[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] work_order_agent@jacamo -> /jacamo/ticket | jacamo-rest | tell | INC-0014 | self_declared | ticket_confirmed(('INC-0014', 'authorized'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I64 /jacamo/ticket | 202 | {'status': 'accepted', 'queued': True, 'profile': 'jacamo-rest', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief ticket_confirmed(('INC-0014', 'authorized'))[work_order_agent@jacamo][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0014 | ticket_confirmed(('INC-0014', 'authorized')) | p1 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0014] Authorized by work_order_agent@jacamo -> deliberating on the handling.[0m
+[31mAgent:coordinator> [INC-0014][Plan A] urgency high + provider_available(team_alpha) -> dispatching the standby team. Incident: {'is_incident': True, 'type': 'exposed_wiring', 'location': '', 'description': 'A truck tore down the power lines.', 'urgency': 'high'}[0m
+[34mExternalChannel:coordinator_channel> coordinator_1 -> field_team [achieve => request]: handle_incident (conversation INC-0014)[0m
+[34mExternalChannel:coordinator_channel> [OUTBOUND] coordinator_1 -> field_team | fipa | achieve=>request | INC-0014 | handle_incident(('INC-0014', 'high', {'is_incident': True, 'type': 'expos...)[0m
+[34mExternalChannel:coordinator_channel> send [fipa via xmpp] -> xmpp://team@localhost[0m
+[34mExternalChannel:coordinator_channel> [ENCODED ] O65 fipa via xmpp -> xmpp://team@localhost | {'performative': 'request', 'sender': 'coordinator_1@maspy', 'receiver': 'team@spade', 'content':...[0m
+[34mExternalChannel:coordinator_channel> [SEND    ] xmpp://team@localhost | sent to xmpp server[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I66 /spade/completed | {'performative': 'inform', 'priority': 0, 'language': 'kv-pairs', 'timestamp': '2026-11-12T12:59:...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/completed [fipa|inform|p0] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/completed | fipa | inform | INC-0014 | self_declared | service_completed_spade(('INC-0014', 'team_alpha'))[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I66 /spade/completed | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 0}[0m
+[34mExternalChannel:coordinator_channel> [queue p0/urgent] Injected into 'coordinator_1': Belief service_completed_spade(('INC-0014', 'team_alpha'))[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | INC-0014 | service_completed_spade(('INC-0014', 'team_alpha')) | p0 | 0.1 ms at the boundary[0m
+[31mAgent:coordinator> [INC-0014][SPADE] Job completed by team team_alpha (via team_alpha@spade).[0m
+[31mAgent:coordinator> =======================================================[0m
+[31mAgent:coordinator> FINAL HANDLING REPORT - INC-0014[0m
+[31mAgent:coordinator>   Incident   : {'is_incident': True, 'type': 'exposed_wiring', 'location': '', 'description': 'A truck tore down the power lines.', 'urgency': 'high'}[0m
+[31mAgent:coordinator>   Plan       : A - direct dispatch (SPADE)[0m
+[31mAgent:coordinator>   Actions per MAS:[0m
+[31mAgent:coordinator>     - Coordinator: no location - the address must be confirmed with the reporter[0m
+[31mAgent:coordinator>     - JaCaMo: ticket authorized (well-formed group)[0m
+[31mAgent:coordinator>     - LLM: urgency high[0m
+[31mAgent:coordinator>     - SPADE: provider_available(team_alpha)[0m
+[31mAgent:coordinator>     - SPADE: team team_alpha completed the job[0m
+[31mAgent:coordinator> =======================================================[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I67 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I67 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.1 ms at the boundary[0m
+[34mExternalChannel:coordinator_channel> [RAW     ] I68 /spade/available | {'performative': 'inform', 'ontology': 'availability', 'sender': 'team@localhost', 'receiver': 'm...[0m
+[34mExternalChannel:coordinator_channel> INBOUND /spade/available [fipa|inform|p1] team_alpha@spade->maspy@localhost[0m
+[34mExternalChannel:coordinator_channel> [INBOUND ] team_alpha@spade -> /spade/available | fipa | inform | - | self_declared | provider_available(team_alpha)[0m
+[34mExternalChannel:coordinator_channel> [RESPONSE] I68 /spade/available | 202 | {'status': 'accepted', 'queued': True, 'profile': 'fipa', 'priority': 1}[0m
+[34mExternalChannel:coordinator_channel> [queue p1/normal] Injected into 'coordinator_1': Belief provider_available(team_alpha)[team_alpha@spade][0m
+[34mExternalChannel:coordinator_channel> [DELIVERY] -> coordinator_1 | - | provider_available(team_alpha) | p1 | 0.1 ms at the boundary[0m
+[34mExternalChannel:coordinator_channel> [xmpp] XMPP session dropped - reconnecting in 2s[0m

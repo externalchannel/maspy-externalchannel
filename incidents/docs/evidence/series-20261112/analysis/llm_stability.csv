@@ -1,0 +1,15 @@
+text,attempt 1,attempt 2,attempt 3,attempt 4,attempt 5,attempt 6,attempt 7,attempt 8,attempt 9,attempt 10,attempt 11,attempt 12,attempt 13,attempt 14,attempt 15,agreement
+There is a branch touching the wiring in the central square.,medium,medium,medium,medium,medium,medium,medium,medium,medium,medium,medium,medium,medium,medium,medium,15/15 medium
+"good morning, what are your opening hours?",not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,LLM failed,not incident,not incident,14/15 not incident
+There is a fallen pole blocking the main street of the city.,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,15/15 high
+"There is exposed wiring near the school, very dangerous.",high,high,medium,high,medium,high,medium,medium,high,medium,high,high,high,high,medium,9/15 high
+The city center has no power supply.,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,15/15 high
+"thank you for yesterday's service, you were very quick",not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,15/15 not incident
+The street lights on the main avenue are flickering.,low,low,low,low,low,low,low,low,LLM failed,low,low,LLM failed,low,low,LLM failed,12/15 low
+A car hit a pole and it fell onto the avenue.,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,15/15 high
+A transformer is on fire.,high,high,high,high,high,high,high,high,high,high,LLM failed,high,high,high,high,14/15 high
+The city hospital has no power supply.,high,high,high,high,high,high,LLM failed,high,LLM failed,high,LLM failed,high,high,high,high,12/15 high
+The whole city has no power supply.,high,high,high,high,LLM failed,high,high,high,high,high,high,high,LLM failed,high,high,13/15 high
+"my electricity bill came out very expensive this month, I want to dispute it",not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,15/15 not incident
+I want to transfer the account to my name,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,not incident,15/15 not incident
+A truck tore down the power lines.,medium,medium,high,medium,medium,medium,medium,medium,high,medium,high,high,medium,medium,medium,11/15 medium

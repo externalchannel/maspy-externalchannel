@@ -1,0 +1,50 @@
+{
+  "attempt": "11",
+  "pilot": false,
+  "protocol": "experimento2/docs/series-protocol.md",
+  "started_utc": "2026-11-12T13:20:19.435896+00:00",
+  "started_local": "2026-11-12T10:20:19",
+  "version_control": "none (folder without git, author's choice); see scenario_sha256",
+  "scenario_sha256": {
+    "Maspy/external_channel.py": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "Maspy/incident_coordinator.py": "6e964428be6625fc59fbbea9afe7502c7b0de44366750d7ac2bcfd184c65bfa5",
+    "Maspy/xmpp_transport.py": "352ee4f6a6f9d04c96cc22be2866378548f5997d549d649634daa5077b39b8b1",
+    "Maspy/fipa_mtp_transport.py": "d8911ad55d0c2d6476a018dc32b5a5efa4ae31bdfc81237a1aa36faa85ab4842",
+    "Maspy/gemini_adapter.py": "1ed6bf0d740d733218eeb6634ef129ef756a226cdf09151dc3910f7a9a1654b9",
+    "Maspy/staff_roster.py": "10360ca12ad85bbd9d107a6acc3d826b7da0968a88df217c2ff399c03d3ce0ba",
+    "Spade/field_team.py": "87e5aa0e045e21464b642d04f77fe622829454297600c4387ee018cb372aae09",
+    "Jade/src/power_grid/IncidentProvider.java": "c81dbfb1f0c8a77692cc44d4113143687953caf6d7a0aed03fa0b541276c2730",
+    "JacamoWeb/examples/incidents/incident.jcm": "65b6b65fcb4c19b452f6da7b73b2359a485c13d362ed12819da8248b6ddcbcce",
+    "JacamoWeb/examples/incidents/work_order.asl": "39b6b33bffa04f9a57e58d6634d8b24d75912ee0901f4aaa4cd79c4c09a0cb27"
+  },
+  "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+  "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+  "fixed_env": {
+    "SPADE_EXECUTION_TIME_S": "120",
+    "FIELD_TEAM_DEADLINE_S": "240",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "GEMINI_FALLBACK_MODELS": "gemini-3.5-flash-lite,gemini-3.6-flash",
+    "GEMINI_ATTEMPTS": "3",
+    "GEMINI_RETRY_WAIT_S": "3",
+    "BOUNDARY_LOG_LEVEL": "detailed",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "jacamo_ip": "172.16.1.140",
+  "java_tool_options": "-Djdk.net.unixdomain.tmpdir=C:\\tmp\\uds",
+  "python": "3.13.2",
+  "java": "java version \"17.0.12\" 2024-07-16 LTS",
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+  "jade_mtp": "https://127.0.0.1:7778/acc",
+  "driver_started_utc": "2026-11-12T13:21:03.683176+00:00",
+  "steps": {
+    "jacamo_up": true,
+    "jade_up": true,
+    "coordinator_up": true,
+    "first_announcement": true,
+    "spade_up": true
+  },
+  "driver_exit_code": 0,
+  "ended_utc": "2026-11-12T13:31:07.190545+00:00",
+  "end_mark": "2026-11-12T13:31:01.178623+00:00"
+}

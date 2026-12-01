@@ -1,0 +1,24 @@
+[team_alpha] Field team started (native SPADE messaging).
+[team_alpha] Availability announced to maspy@localhost
+[team_alpha] Reaffirming availability every 30s while free.
+[team_alpha] Delegation accepted [INC-0003]: incident_id=INC-0003;is_incident=True;type=damaged_pole;location=main street of the city;description=There is a fallen pole blocking the main street of the city.;urgency=high
+[team_alpha] [INC-0003] Executing (simulated, 120s)...
+[team_alpha] [INC-0004] REFUSED - busy with INC-0003
+[team_alpha] [INC-0003] Execution completed.
+[team_alpha] [INC-0003] Completion reported
+[team_alpha] Availability announced to maspy@localhost
+[team_alpha] Delegation accepted [INC-0008]: incident_id=INC-0008;is_incident=True;type=damaged_pole;location=the avenue;description=A car hit a pole and it fell onto the avenue.;urgency=high
+[team_alpha] [INC-0008] Executing (simulated, 120s)...
+[team_alpha] [INC-0008] Execution completed.
+[team_alpha] [INC-0008] Completion reported
+[team_alpha] Availability announced to maspy@localhost
+[team_alpha] Delegation accepted [INC-0011]: incident_id=INC-0011;is_incident=True;type=power_outage;location=The whole city;description=The whole city has no power supply.;urgency=high
+[team_alpha] [INC-0011] Executing (simulated, 120s)...
+[team_alpha] [INC-0011] Execution completed.
+[team_alpha] [INC-0011] Completion reported
+[team_alpha] Availability announced to maspy@localhost
+[team_alpha] Delegation accepted [INC-0014]: incident_id=INC-0014;is_incident=True;type=power_outage;location=;description=A truck tore down the power lines.;urgency=high
+[team_alpha] [INC-0014] Executing (simulated, 120s)...
+[team_alpha] [INC-0014] Execution completed.
+[team_alpha] [INC-0014] Completion reported
+[team_alpha] Availability announced to maspy@localhost
