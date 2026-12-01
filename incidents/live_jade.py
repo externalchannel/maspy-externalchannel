@@ -98,6 +98,25 @@ def kill_tree(p):
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
 
 
+def stop_jacamo(jacamo_web):
+    """Stops the JaCaMo started from this jacamo-web folder and the Gradle daemon running it.
+
+    Only the JaCaMo whose command line contains this folder is stopped, and only the daemon
+    that is its parent; Java processes of other projects are left alone.
+    """
+    folder = os.path.abspath(jacamo_web).lower().replace("'", "''")
+    script = (
+        "$java = Get-CimInstance Win32_Process -Filter \"Name='java.exe'\"; "
+        "$apps = @($java | Where-Object { $_.CommandLine -match 'JaCaMoLauncher' -and "
+        f"$_.CommandLine.ToLower().Contains('{folder}') }}); "
+        "$parents = @($apps | ForEach-Object { $_.ParentProcessId }); "
+        "$apps | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; "
+        "$java | Where-Object { $parents -contains $_.ProcessId -and $_.CommandLine -match 'GradleDaemon' } | "
+        "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+    )
+    subprocess.run(["powershell", "-NoProfile", "-Command", script], capture_output=True)
+
+
 def main():
     outs = {n: open(f"{PFX}_{n}.txt", "w", encoding="utf-8")
             for n in ("jacamo", "coordinator", "jade")}
@@ -161,10 +180,7 @@ def main():
     finally:
         kill_tree(coord)
         kill_tree(jade)
-        subprocess.run(["powershell", "-NoProfile", "-Command",
-                        "Get-CimInstance Win32_Process -Filter \"Name='java.exe'\" | "
-                        "Where-Object { $_.CommandLine -match 'JaCaMoLauncher|GradleDaemon' } | "
-                        "ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"])
+        stop_jacamo(jw)
         try:
             jac.wait(15)
         except subprocess.TimeoutExpired:

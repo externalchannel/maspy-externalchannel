@@ -3,7 +3,7 @@
 `python Maspy/check_maspy_integrity.py` was run on 2026-11-14 at 15:09 -0300. Its verdict is
 **INTACT**: the 22 files of the installed `maspy-ml` 2026.5.13 that have a digest in the
 installation manifest (RECORD) all match it, and none diverges. The 15 entries without a digest
-are RECORD itself, INSTALLER and `.pyc` files (`check-maspy-integrity.txt`).
+are RECORD itself and 14 `.pyc` files (`check-maspy-integrity.txt`).
 
 This is the same installation, Python 3.13.2 at
 `%LOCALAPPDATA%/Programs/Python/Python313`, on which the native version ran:

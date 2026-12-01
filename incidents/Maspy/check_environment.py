@@ -129,7 +129,7 @@ def check_java():
         return
     item("nio", False, "Java NIO (Pipe and Selector) working",
          "FAILED, even with the workaround -- JaCaMo and Gradle will not work in this "
-         "environment. See the demo script, 'Unable to establish loopback connection'.")
+         "environment. See the comments in scripts\\java_nio_fix.bat.")
 
 
 def nio_works(java, path, options=()):
@@ -147,7 +147,7 @@ def nio_works(java, path, options=()):
 def check_jade():
     classes = os.path.join(ROOT, "Jade", "bin", "power_grid", "IncidentProvider.class")
     item("jade", os.path.isfile(classes), "JADE compiled",
-         "" if os.path.isfile(classes) else "run the javac given in the demo script, 'Before you start'")
+         "" if os.path.isfile(classes) else "run the javac given in README.md, Installation")
 
 
 def check_gemini():

@@ -18,7 +18,7 @@ beliefs or goals in the agents; outgoing messages are converted and sent by the 
 ## Quick start (Python only, no Java, no API key)
 
 ```bash
-pip install -r incidents/requirements.txt     # read its header: the package is maspy-ml, not maspy
+pip install --no-deps -r incidents/requirements-lock.txt   # exact versions of the validated environment
 cd incidents/Maspy
 python validate.py P1 P3 P4 P5 P9 P10 P11 P13 P14 P15 P16 P17 P18   # properties of the channel
 cd ../../intersection
@@ -42,8 +42,16 @@ python validate.py                                                  # properties
   unchanged in `incidents/docs/historico/`.
 - Evidence: `incidents/docs/evidence/` (series of ten full runs, the earlier series of revision 1,
   its pilots, MASPY integrity check, validation of the properties) and `intersection/evidence/`
-  (validation of the intersection scenario). In the archived evidence, the Windows account name in local paths was replaced by
-  `user`; nothing else was changed.
+  (validation of the intersection scenario). In the archived evidence, the Windows account name in
+  local paths was replaced by `user`; nothing else was changed.
+- The evidence READMEs also record the SHA-256 of auxiliary files (validators, integrity checker,
+  intersection scripts). Before publication, the development history was removed from their
+  comments and the folder names changed; their code is otherwise the same. The originals, with the
+  recorded digests, are in
+  [`incidents/docs/historico/auxiliary-originals/`](incidents/docs/historico/auxiliary-originals/).
+- Property counts: the test run of 2026-11-15 covers 16 properties (P1 to P18, without P6 and P12;
+  its README said 17 until 2026-12-01), and the run of 2026-11-13 cited in `incidents/docs/REGISTRO.md`
+  covers 15 (the same without P7), not the 16 written there.
 
 ## Folder names in the registered files
 

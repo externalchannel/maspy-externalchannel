@@ -66,7 +66,7 @@ PROPERTIES = {
 #   two: it is about preserved BDI deliberation, but measured with domain plans.
 #
 # An evaluator who wants to judge the CONTRIBUTION can run only the first block:
-#     python validate.py P1 P3 P4 P5 P9 P10 P11 P13 P14 P15 P16 P17
+#     python validate.py P1 P3 P4 P5 P9 P10 P11 P13 P14 P15 P16 P17 P18
 BLOCKS = {
     "contribution": ["P1", "P3", "P4", "P5", "P9", "P10", "P11", "P13", "P14", "P15", "P16",
                      "P17", "P18"],
@@ -113,6 +113,12 @@ def run(name: str) -> "tuple[bool, str, float]":
     except subprocess.TimeoutExpired:
         return False, "exceeded 400s", time.perf_counter() - t0
     ok, detail = _verdict(name, output)
+    if not ok and detail == "no verdict in the output":
+        # The battery stopped before printing a verdict: show where, so the cause is visible.
+        tail = [line for line in output.splitlines() if line.strip()][-8:]
+        print("    last lines of the battery:", flush=True)
+        for line in tail:
+            print(f"      {line[:160]}", flush=True)
     if ok and p.returncode != 0:
         ok, detail = False, f"exit code {p.returncode} after: {detail}"
     return ok, detail, time.perf_counter() - t0

@@ -1,7 +1,7 @@
 # Automated test suite, full run, 2026-11-15
 
 `python Maspy/validate.py` ran on 2026-11-15 from 21:25:42 to 21:32:00 (-0300), on the registered
-version of revision 2. The verdict is **PROTOCOL MET**: all 17 properties passed, P7 included
+version of revision 2. The verdict is **PROTOCOL MET**: all 16 properties passed, P7 included
 (`validate-experimento2.txt`).
 
 This is the dated run of the test suite. The earlier run of 2026-11-13 left out P7, because of

@@ -89,10 +89,7 @@ def main():
     finally:
         for p in (spade, coord, jade):
             J.kill_tree(p)
-        subprocess.run(["powershell", "-NoProfile", "-Command",
-                        "Get-CimInstance Win32_Process -Filter \"Name='java.exe'\" | "
-                        "Where-Object { $_.CommandLine -match 'JaCaMoLauncher|GradleDaemon' } | "
-                        "ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"])
+        J.stop_jacamo(jw)
         try:
             jac.wait(15)
         except subprocess.TimeoutExpired:

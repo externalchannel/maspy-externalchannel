@@ -28,15 +28,20 @@ Each platform talks to the boundary through its own mechanism:
 ## Installation
 
 ```bash
-pip install -r requirements.txt
+pip install --no-deps -r requirements-lock.txt
 ```
 
-Read the header of `requirements.txt` first: on PyPI, `maspy` is an unrelated library; the BDI
-framework is `maspy-ml`.
+`requirements-lock.txt` has the exact versions of the environment in which the validations ran
+(Windows 11, Python 3.13.2), indirect dependencies included. `requirements.txt` lists the direct
+dependencies; it is one of the registered files, and a plain `pip install -r requirements.txt` fails
+because of the known jinja2 conflict described in its header. On PyPI, `maspy` is an unrelated
+library; the BDI framework is `maspy-ml`.
 
 For the full demonstration only:
 
 - JDK 17 (JaCaMo and JADE);
+- compile the JADE agent once, from `Jade/`:
+  `javac -cp lib/jade-4.3.jar -d bin src/power_grid/IncidentProvider.java`;
 - `GEMINI_API_KEY` in `Maspy/.env` (one line: `GEMINI_API_KEY=your-key-here`), for free-text calls;
 - TLS identities for the HTTP-MTP: `python security/setup_mtp_tls.py` (the launchers also run it).
   Certificates go to `~/.maspy/mtp_ca` and JADE's keystores to `Jade/tls`; no secret is written in
@@ -52,7 +57,9 @@ python validate.py P1 P3 P4 P5 P9 P10 P11 P13 P14 P15 P16 P17 P18   # properties
 python validate.py                                                  # all, including P2, P7, P8
 ```
 
-P7 calls Gemini. `python mutate_native_transports.py` breaks the transports one defect at a time and
+P7's criteria are checked without an API key; with `GEMINI_API_KEY` set, its battery also records
+Gemini's answers in a second part, which does not affect the verdict.
+`python mutate_native_transports.py` breaks the transports one defect at a time and
 checks that the batteries catch each one.
 
 ### What this machine can run
@@ -72,13 +79,23 @@ Double-click [`start_demo.bat`](start_demo.bat). It opens six windows (1 JaCaMo,
 3. in window 4, `pair`: two calls in sequence; one goes to the SPADE team, the other is refused
    because the team is busy and is contracted in JADE.
 
-Without windows: `python live_full.py [tag]`.
+Without windows: `python live_full.py [tag]`. It starts JaCaMo with `gradlew --offline`, so run
+`start_demo.bat` once first, which lets Gradle download JaCaMo's dependencies.
 
 ### Series of runs
 
 [`docs/series-protocol.md`](docs/series-protocol.md) defines the series of ten full runs (conditions,
 script, criteria); [`docs/REGISTRO.md`](docs/REGISTRO.md) records its registration. `Maspy/series_run.py`
 runs one attempt and archives its records; `Maspy/series_analysis.py` analyses them.
+
+To recompute the results of the series from the archived records, with no platform and no API key:
+
+```bash
+python Maspy/series_analysis.py docs/evidence/series-20261113 --out reanalysis
+```
+
+The figures need `matplotlib`, which is not in the requirements files. The output keeps the names
+the analysis had when it was registered: Table 12 of the dissertation is `table13.csv`.
 
 ## Security
 
