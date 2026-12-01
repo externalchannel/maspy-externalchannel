@@ -1,0 +1,11 @@
+run,attempt,coverage,refused,delivered,discarded,without_outcome,link_met,link_not_met,link_not_verifiable,classification
+1,1,7/7,0,50,0,0,50,0,0,concluded
+2,2,7/7,0,50,0,0,50,0,0,concluded
+3,3,7/7,0,50,0,0,50,0,0,concluded
+4,4,7/7,0,50,0,0,50,0,0,concluded
+5,5,7/7,0,50,0,0,50,0,0,concluded
+6,6,7/7,0,50,0,0,50,0,0,concluded
+7,7,7/7,0,50,0,0,50,0,0,concluded
+8,8,7/7,0,50,0,0,50,0,0,concluded
+9,9,7/7,0,50,0,0,50,0,0,concluded
+10,10,7/7,0,50,0,0,50,0,0,concluded

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>jacamo-web</title>
+  <link rel="stylesheet" type="text/css" href="/css/style.css">
+  <meta charset="UTF-8" http-equiv="Content-type" name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Favicon created on: https://favicon.io/favicon-generator/ -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>
+  #overviewgraph svg {
+    height: 100%;
+    max-width: 100%;
+    width: auto;
+  }
+</style>
+</head>
+
+<body>
+  <div id="root">
+
+    <header class="row" style="width: 100%; max-width: 100%">
+      <a class="logo col-xp-2 col-sm-2 col-md" href="./index.html">JaCaMo</a>
+      <a class="button col-xp-1 col-sm-2 col-md" href="./agents.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="height: 20px; vertical-align: text-top;">
+          <circle cx="12" cy="12" r="11" /></svg><span>&nbsp;Agents</span>
+      </a>
+      <a class="button col-xp-1 col-sm-2 col-md" href="./workspaces.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="height: 20px; vertical-align: text-top;">
+          <polygon points="0 1, 24 1, 24 8, 0 8, 0 16, 24 16, 24 23, 0 23, 0 1, 24 1, 24 23, 0 23"></polygon>
+        </svg><span>&nbsp;Environment</span>
+      </a>
+      <a class="button col-xp-1 col-sm-2 col-md" href="./oe.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="height: 20px; vertical-align: text-top;">
+          <polygon points="0 1, 10 1, 10 6, 24 6, 24 23, 0 23, 0 6, 10 6, 0 6, 0 1"></polygon>
+        </svg><span>&nbsp;Organisation</span>
+      </a>
+      <label for="doc-drawer-checkbox" class="button drawer-toggle col-sm" style="right: 10px; width: 50px; position: fixed;"></label>
+      <input id="doc-drawer-checkbox" class="drawer" value="on" type="checkbox" />
+      <nav class="col-xp-1 col-md-2" id="nav-drawer">
+        <!-- Content filled by javascript function -->
+      </nav>
+    </header>
+    <div class="row" id="doc-wrapper" style="height: calc(100% - 50px)">
+      <input id="doc-drawer-checkbox" class="leftmenu" value="on" type="checkbox">
+      <nav class="col-xp-1 col-md-2" id="nav-drawer-frame">
+        <!-- Content filled by javascript function -->
+      </nav>
+
+      <main class="col-xs-12 col-sm-12 col-md-10 col-lg-10" id="doc-content">
+
+        <div class="card fluid" style="height: calc(100% - 20px)">
+          <div class="section">
+            <center>
+              <div id="overviewgraph" style="height: 100%;"></div>
+            </center>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="/js/jacamoweb.js"></script>
+  <script>
+    updateMASMenus();
+    getMASAsDot();
+  </script>
+</body>
+
+</html>

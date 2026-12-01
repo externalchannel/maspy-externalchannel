@@ -1,0 +1,19 @@
+/* Validation of the Moise organization — Phase 2 (tasks 2.1-2.5)
+
+   Preserves the original scenario of incident.jcm: the `orchestrator` agent creates the
+   organization, the group and the scheme, adopts the eight roles and satisfies the goals in
+   order, with pauses, to allow the curl check described in docs/phase2-moise-organization.md
+   — isWellFormed turning false->true and the sequence of goals[].enabled.
+
+   It is not part of the coordination scenario: there JaCaMo is the work order system (see
+   incident.jcm). This file exists to reproduce the Phase 2 validation.
+
+   Usage: gradlew.bat run --args="examples/incidents/phase2_organization.jcm"
+*/
+
+mas phase2_organization {
+
+    agent orchestrator : examples/incidents/orchestrator.asl
+
+    platform: jacamo.web.JCMWeb("--main 2181 --restPort 8080")
+}

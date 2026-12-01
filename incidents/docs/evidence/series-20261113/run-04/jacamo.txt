@@ -1,0 +1,8 @@
+Starting a Gradle Daemon, 98 busy Daemons could not be reused, use --status for details
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :run
+JaCaMo Rest API is running on http://10.0.0.171:8080/
+CArtAgO Http Server running on http://10.0.0.171:3273

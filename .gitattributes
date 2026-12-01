@@ -1,0 +1,4 @@
+# Every file is stored and checked out byte for byte, with no line-ending conversion:
+# incidents/docs/REGISTRO.md records the SHA-256 of 18 files, and the scenarios print the
+# SHA-256 of the channel, so a clone must have the same bytes on any system.
+* -text

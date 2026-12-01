@@ -1,0 +1,417 @@
+{
+  "started": "2026-11-12T19:32:06.889487+00:00",
+  "end_mark": "2026-11-12T19:39:33.836289+00:00",
+  "grace_s": 5.0,
+  "waits_s": {
+    "call": 240.0,
+    "team": 240.0,
+    "close": 300.0
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "label": "T1 before the electrician: denied and held",
+      "start": "2026-11-12T19:32:06.889516+00:00",
+      "waits": [
+        {
+          "what": "the denial of the ticket",
+          "ok": true,
+          "at": "2026-11-12T19:32:11.480488+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "There is a branch touching the wiring in the central square.",
+          "sent": "2026-11-12T19:32:06.889534+00:00",
+          "http_status": 202,
+          "key": "INC-0001",
+          "resolved": "2026-11-12T19:32:11.478067+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:32:11.480501+00:00"
+    },
+    {
+      "phase": 2,
+      "label": "electrician on shift: reassessment, authorization, Plan B medium",
+      "start": "2026-11-12T19:32:11.480530+00:00",
+      "waits": [
+        {
+          "what": "the authorization after the electrician",
+          "ok": true,
+          "at": "2026-11-12T19:32:13.003700+00:00"
+        },
+        {
+          "what": "the end of the first incident",
+          "ok": true,
+          "at": "2026-11-12T19:32:15.017896+00:00"
+        }
+      ],
+      "electrician_http_status": 200,
+      "end": "2026-11-12T19:32:15.018038+00:00"
+    },
+    {
+      "phase": 3,
+      "label": "N1 not an incident",
+      "start": "2026-11-12T19:32:15.018085+00:00",
+      "waits": [],
+      "calls": [
+        {
+          "text": "good morning, what are your opening hours?",
+          "sent": "2026-11-12T19:32:15.018110+00:00",
+          "http_status": 202,
+          "key": null,
+          "outcome": "not_an_incident",
+          "resolved": "2026-11-12T19:32:19.097774+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:32:19.097864+00:00"
+    },
+    {
+      "phase": 4,
+      "label": "T2 Plan A (team idle)",
+      "start": "2026-11-12T19:32:19.097905+00:00",
+      "waits": [
+        {
+          "what": "the team to be idle and announced",
+          "ok": true,
+          "at": "2026-11-12T19:32:19.103173+00:00"
+        },
+        {
+          "what": "the incident to be dispatched",
+          "ok": true,
+          "at": "2026-11-12T19:32:23.163440+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "There is a fallen pole blocking the main street of the city.",
+          "sent": "2026-11-12T19:32:19.103212+00:00",
+          "http_status": 202,
+          "key": "INC-0003",
+          "resolved": "2026-11-12T19:32:23.160358+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:32:23.163455+00:00"
+    },
+    {
+      "phase": 5,
+      "label": "T3 while the team is busy: refusal and re-deliberation",
+      "start": "2026-11-12T19:32:23.163497+00:00",
+      "waits": [
+        {
+          "what": "the delegation that ties up the team",
+          "ok": true,
+          "at": "2026-11-12T19:32:23.166625+00:00"
+        },
+        {
+          "what": "the refusal and the re-deliberation",
+          "ok": true,
+          "at": "2026-11-12T19:32:27.246358+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "The wiring near the school is throwing sparks.",
+          "sent": "2026-11-12T19:32:23.166670+00:00",
+          "http_status": 202,
+          "key": "INC-0004",
+          "resolved": "2026-11-12T19:32:27.244075+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:32:27.246376+00:00"
+    },
+    {
+      "phase": 6,
+      "label": "T4 with the team believed unavailable: Plan B high",
+      "start": "2026-11-12T19:32:27.246434+00:00",
+      "waits": [
+        {
+          "what": "the refusal that drops the team belief",
+          "ok": true,
+          "at": "2026-11-12T19:32:27.248509+00:00"
+        },
+        {
+          "what": "the incident to be dispatched",
+          "ok": true,
+          "at": "2026-11-12T19:32:30.809921+00:00"
+        }
+      ],
+      "refusal_expected": true,
+      "team_still_busy_when_sent": true,
+      "calls": [
+        {
+          "text": "The city center has no power supply.",
+          "sent": "2026-11-12T19:32:27.248572+00:00",
+          "http_status": 202,
+          "key": "INC-0005",
+          "resolved": "2026-11-12T19:32:30.805225+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:32:30.809949+00:00"
+    },
+    {
+      "phase": 7,
+      "label": "N2 not an incident, after the team's job",
+      "start": "2026-11-12T19:32:30.810008+00:00",
+      "waits": [
+        {
+          "what": "the team's job to end",
+          "ok": true,
+          "at": "2026-11-12T19:34:23.402061+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "thank you for yesterday's service, you were very quick",
+          "sent": "2026-11-12T19:34:23.402095+00:00",
+          "http_status": 202,
+          "key": null,
+          "outcome": "not_an_incident",
+          "resolved": "2026-11-12T19:34:28.466589+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:34:28.466632+00:00"
+    },
+    {
+      "phase": 8,
+      "label": "T5 Plan B low",
+      "start": "2026-11-12T19:34:28.466643+00:00",
+      "waits": [
+        {
+          "what": "the end of the incident",
+          "ok": true,
+          "at": "2026-11-12T19:34:36.557487+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "The street lights on the main avenue are flickering.",
+          "sent": "2026-11-12T19:34:28.466666+00:00",
+          "http_status": 202,
+          "key": "INC-0007",
+          "resolved": "2026-11-12T19:34:34.545844+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:34:36.557496+00:00"
+    },
+    {
+      "phase": 9,
+      "label": "T6 Plan A, to the end",
+      "start": "2026-11-12T19:34:36.557518+00:00",
+      "waits": [
+        {
+          "what": "the team to be idle and announced",
+          "ok": true,
+          "at": "2026-11-12T19:34:36.559040+00:00"
+        },
+        {
+          "what": "the incident to be dispatched",
+          "ok": true,
+          "at": "2026-11-12T19:34:41.138766+00:00"
+        },
+        {
+          "what": "the end of the incident",
+          "ok": true,
+          "at": "2026-11-12T19:36:41.249043+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "A car hit a pole and it fell onto the avenue.",
+          "sent": "2026-11-12T19:34:36.559081+00:00",
+          "http_status": 202,
+          "key": "INC-0008",
+          "resolved": "2026-11-12T19:34:40.633166+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:36:41.249056+00:00"
+    },
+    {
+      "phase": 10,
+      "label": "T7 Plan A (team idle)",
+      "start": "2026-11-12T19:36:41.249086+00:00",
+      "waits": [
+        {
+          "what": "the team to be idle and announced",
+          "ok": true,
+          "at": "2026-11-12T19:36:41.251020+00:00"
+        },
+        {
+          "what": "the incident to be dispatched",
+          "ok": true,
+          "at": "2026-11-12T19:36:45.340363+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "A transformer is on fire.",
+          "sent": "2026-11-12T19:36:41.251059+00:00",
+          "http_status": 202,
+          "key": "INC-0009",
+          "resolved": "2026-11-12T19:36:45.339206+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:36:45.340370+00:00"
+    },
+    {
+      "phase": 11,
+      "label": "T8 while the team is busy: refusal and re-deliberation",
+      "start": "2026-11-12T19:36:45.340388+00:00",
+      "waits": [
+        {
+          "what": "the delegation that ties up the team",
+          "ok": true,
+          "at": "2026-11-12T19:36:45.341522+00:00"
+        },
+        {
+          "what": "the refusal and the re-deliberation",
+          "ok": true,
+          "at": "2026-11-12T19:36:49.412882+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "The city hospital has no power supply.",
+          "sent": "2026-11-12T19:36:45.341562+00:00",
+          "http_status": 202,
+          "key": "INC-0010",
+          "resolved": "2026-11-12T19:36:49.411506+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:36:49.412891+00:00"
+    },
+    {
+      "phase": 12,
+      "label": "T9 with the team believed unavailable: Plan B high",
+      "start": "2026-11-12T19:36:49.412912+00:00",
+      "waits": [
+        {
+          "what": "the refusal that drops the team belief",
+          "ok": true,
+          "at": "2026-11-12T19:36:49.413957+00:00"
+        },
+        {
+          "what": "the incident to be dispatched",
+          "ok": true,
+          "at": "2026-11-12T19:36:54.024993+00:00"
+        }
+      ],
+      "refusal_expected": true,
+      "team_still_busy_when_sent": true,
+      "calls": [
+        {
+          "text": "The whole city has no power supply.",
+          "sent": "2026-11-12T19:36:49.414012+00:00",
+          "http_status": 202,
+          "key": "INC-0011",
+          "resolved": "2026-11-12T19:36:54.023270+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:36:54.025002+00:00"
+    },
+    {
+      "phase": 13,
+      "label": "N3 not an incident, after the team's job",
+      "start": "2026-11-12T19:36:54.025021+00:00",
+      "waits": [
+        {
+          "what": "the team's job to end",
+          "ok": true,
+          "at": "2026-11-12T19:38:45.596403+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "my electricity bill came out very expensive this month, I want to dispute it",
+          "sent": "2026-11-12T19:38:45.596450+00:00",
+          "http_status": 202,
+          "key": null,
+          "outcome": "not_an_incident",
+          "resolved": "2026-11-12T19:38:49.679536+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:38:49.679562+00:00"
+    },
+    {
+      "phase": 14,
+      "label": "N4 not an incident",
+      "start": "2026-11-12T19:38:49.679591+00:00",
+      "waits": [],
+      "calls": [
+        {
+          "text": "I want to transfer the account to my name",
+          "sent": "2026-11-12T19:38:49.679620+00:00",
+          "http_status": 202,
+          "key": null,
+          "outcome": "not_an_incident",
+          "resolved": "2026-11-12T19:38:53.248686+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:38:53.248753+00:00"
+    },
+    {
+      "phase": 15,
+      "label": "T10 Plan A, to the end",
+      "start": "2026-11-12T19:38:53.248769+00:00",
+      "waits": [
+        {
+          "what": "the team to be idle and announced",
+          "ok": true,
+          "at": "2026-11-12T19:38:53.250229+00:00"
+        },
+        {
+          "what": "the incident to be dispatched",
+          "ok": true,
+          "at": "2026-11-12T19:38:57.324693+00:00"
+        },
+        {
+          "what": "the end of the incident",
+          "ok": true,
+          "at": "2026-11-12T19:38:58.833527+00:00"
+        }
+      ],
+      "calls": [
+        {
+          "text": "A truck tore down the power lines.",
+          "sent": "2026-11-12T19:38:53.250267+00:00",
+          "http_status": 202,
+          "key": "INC-0014",
+          "resolved": "2026-11-12T19:38:56.819230+00:00"
+        }
+      ],
+      "end": "2026-11-12T19:38:58.833537+00:00"
+    }
+  ],
+  "texts": {
+    "There is a branch touching the wiring in the central square.": "INC-0001",
+    "good morning, what are your opening hours?": "not_an_incident",
+    "There is a fallen pole blocking the main street of the city.": "INC-0003",
+    "The wiring near the school is throwing sparks.": "INC-0004",
+    "The city center has no power supply.": "INC-0005",
+    "thank you for yesterday's service, you were very quick": "not_an_incident",
+    "The street lights on the main avenue are flickering.": "INC-0007",
+    "A car hit a pole and it fell onto the avenue.": "INC-0008",
+    "A transformer is on fire.": "INC-0009",
+    "The city hospital has no power supply.": "INC-0010",
+    "The whole city has no power supply.": "INC-0011",
+    "my electricity bill came out very expensive this month, I want to dispute it": "not_an_incident",
+    "I want to transfer the account to my name": "not_an_incident",
+    "A truck tore down the power lines.": "INC-0014"
+  },
+  "closing": {
+    "keys": [
+      "INC-0001",
+      "INC-0003",
+      "INC-0004",
+      "INC-0005",
+      "INC-0007",
+      "INC-0008",
+      "INC-0009",
+      "INC-0010",
+      "INC-0011",
+      "INC-0014"
+    ],
+    "all_final": true,
+    "not_final": []
+  }
+}

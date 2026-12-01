@@ -1,0 +1,37 @@
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp\uds
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp\uds
+[NetworkListener] Started listener bound to [{0}]
+[HttpServer] [{0}] Started.
+[work_order_agent] Starting the work order system...
+[work_order_agent] Roles adopted, EXCEPT qualified_electrician.
+[work_order_agent] [diag: without electrician] formationStatus without namespace = [] | with namespace = [nok]
+[work_order_agent] [diag: without electrician] roles without namespace = [] | with namespace = [inspection_team,signalling_team,maintenance_team,pruning_team,assessment_team,isolation_team,incident_coordinator]
+[work_order_agent] >>> No qualified electrician - tickets will be DENIED <<<
+[work_order_agent] === Work order system ready - waiting for tickets from MASPY ===
+[work_order_agent] Ticket INC-0001 DENIED - group is not well formed (qualified electrician missing; intervening without one is a safety impediment)
+[work_order_agent] Ticket INC-0001 held as PENDING - it will be reassessed when the group becomes well formed
+[work_order_agent] Qualified electrician arrived (reported by roster@utility) - adopting the role
+[work_order_agent] [diag: with electrician] formationStatus without namespace = [] | with namespace = [ok]
+[work_order_agent] [diag: with electrician] roles without namespace = [] | with namespace = [qualified_electrician,inspection_team,signalling_team,maintenance_team,pruning_team,assessment_team,isolation_team,incident_coordinator]
+[work_order_agent] >>> Well-formed group - tickets can be AUTHORIZED <<<
+[work_order_agent] Reassessing 1 pending ticket(s)
+[work_order_agent] Pending ticket INC-0001 (branch_on_wire at central square) - NOW AUTHORIZED
+[work_order_agent] Work order sch_INC-0001 opened for ticket INC-0001
+[work_order_agent] Ticket INC-0003 from coordinator_1@maspy: damaged_pole at main street of the city - AUTHORIZED
+[work_order_agent] Work order sch_INC-0003 opened for ticket INC-0003
+[work_order_agent] Ticket INC-0004 from coordinator_1@maspy: exposed_wiring at near the school - AUTHORIZED
+[work_order_agent] Work order sch_INC-0004 opened for ticket INC-0004
+[work_order_agent] Ticket INC-0005 from coordinator_1@maspy: power_outage at the city center - AUTHORIZED
+[work_order_agent] Work order sch_INC-0005 opened for ticket INC-0005
+[work_order_agent] Ticket INC-0007 from coordinator_1@maspy: street_lighting at main avenue - AUTHORIZED
+[work_order_agent] Work order sch_INC-0007 opened for ticket INC-0007
+[work_order_agent] Ticket INC-0008 from coordinator_1@maspy: damaged_pole at the avenue - AUTHORIZED
+[work_order_agent] Work order sch_INC-0008 opened for ticket INC-0008
+[work_order_agent] Ticket INC-0009 from coordinator_1@maspy: power_outage at  - AUTHORIZED
+[work_order_agent] Work order sch_INC-0009 opened for ticket INC-0009
+[work_order_agent] Ticket INC-0010 from coordinator_1@maspy: power_outage at city hospital - AUTHORIZED
+[work_order_agent] Work order sch_INC-0010 opened for ticket INC-0010
+[work_order_agent] Ticket INC-0011 from coordinator_1@maspy: power_outage at The whole city - AUTHORIZED
+[work_order_agent] Work order sch_INC-0011 opened for ticket INC-0011
+[work_order_agent] Ticket INC-0014 from coordinator_1@maspy: power_outage at  - AUTHORIZED
+[work_order_agent] Work order sch_INC-0014 opened for ticket INC-0014

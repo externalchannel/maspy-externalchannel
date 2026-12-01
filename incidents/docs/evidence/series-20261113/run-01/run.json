@@ -1,0 +1,75 @@
+{
+  "attempt": "1",
+  "pilot": false,
+  "protocol": "experimento2/docs/series-protocol.md",
+  "started_utc": "2026-11-14T00:57:10.019568+00:00",
+  "started_local": "2026-11-13T21:57:10",
+  "version_control": "none (folder without git, author's choice); see scenario_sha256",
+  "scenario_sha256": {
+    "Maspy/external_channel.py": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "Maspy/incident_coordinator.py": "6e964428be6625fc59fbbea9afe7502c7b0de44366750d7ac2bcfd184c65bfa5",
+    "Maspy/xmpp_transport.py": "352ee4f6a6f9d04c96cc22be2866378548f5997d549d649634daa5077b39b8b1",
+    "Maspy/fipa_mtp_transport.py": "180781e0c72e845d1df5b0abb0682685c89221dcfb4a508a72931420bfa0685f",
+    "Maspy/gemini_adapter.py": "be093bdc6e6a0df5df686bc3a3cf0273e0602ac84388688f2cc429dceb6966aa",
+    "Maspy/staff_roster.py": "10360ca12ad85bbd9d107a6acc3d826b7da0968a88df217c2ff399c03d3ce0ba",
+    "Spade/field_team.py": "87e5aa0e045e21464b642d04f77fe622829454297600c4387ee018cb372aae09",
+    "Jade/src/power_grid/IncidentProvider.java": "c81dbfb1f0c8a77692cc44d4113143687953caf6d7a0aed03fa0b541276c2730",
+    "JacamoWeb/examples/incidents/incident.jcm": "65b6b65fcb4c19b452f6da7b73b2359a485c13d362ed12819da8248b6ddcbcce",
+    "JacamoWeb/examples/incidents/work_order.asl": "39b6b33bffa04f9a57e58d6634d8b24d75912ee0901f4aaa4cd79c4c09a0cb27"
+  },
+  "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+  "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+  "fixed_env": {
+    "SPADE_EXECUTION_TIME_S": "120",
+    "FIELD_TEAM_DEADLINE_S": "240",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "GEMINI_FALLBACK_MODELS": "gemini-3.5-flash-lite",
+    "GEMINI_ATTEMPTS": "6",
+    "GEMINI_RETRY_WAIT_S": "3",
+    "BOUNDARY_LOG_LEVEL": "detailed",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "jacamo_ip": "10.0.0.171",
+  "java_tool_options": "-Djdk.net.unixdomain.tmpdir=C:\\tmp\\uds",
+  "python": "3.13.2",
+  "java": "java version \"17.0.12\" 2024-07-16 LTS",
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+  "components": {
+    "python_packages": {
+      "maspy-ml": "2026.5.13",
+      "aiohttp": "3.13.5",
+      "spade": "4.1.2",
+      "pyjabber": "0.4.4",
+      "slixmpp_multiplatform": "1.12.0",
+      "requests": "2.34.2",
+      "urllib3": "2.7.0",
+      "cryptography": "48.0.0",
+      "jinja2": "3.1.6"
+    },
+    "jars": {
+      "Jade/lib/jade-4.3.jar": "5d0a30d1f102f60b94e5e7dbd09be418efc8855f4c58c71e593290106773d8fa",
+      "org.jacamo/cartago/2.5/ed6a002b1bc97b975cf0e506db33fb7d11e44799/cartago-2.5.jar": "fc610eee37b6f7c232506221fb9b4dc9a895719dcc84f8d662a0c38a402e8438",
+      "org.jacamo/intmas/1.0.0/d2a9bff5c612157b1b9a4270c632d3e2a67e7fbb/intmas-1.0.0.jar": "d99d9df734222c5ad87654ec5157ff5fe9007e081a91dee6a6760f43e16b8f7b",
+      "org.jacamo/jaca/2.5/9f2c286a331c54f59bb1958f1c6f05826eae22e9/jaca-2.5.jar": "320b740afeac80f5bc6d35ae7e3a9a62a7d2646d53039fa3879ec3b7292acb92",
+      "org.jacamo/jacamo-rest/0.5/5fec360f8d30db2a53ae62f22c70261128804297/jacamo-rest-0.5.jar": "f14d9d8618a89b2cf19b3fd5477e9de38bd98ff4e213f91044652a95f4c7a13f",
+      "org.jacamo/jacamo/0.10-SNAPSHOT/df457b7d52ce15901852040b5f6858a0ccd92c2f/jacamo-0.10-SNAPSHOT.jar": "fd63bbda2f7d0c21b64bfb372e927218d92da425006fdd370b5a0e76929d10cf",
+      "org.jacamo/moise/0.13/9bc0f7497366ce70fc9a0cb588f4b3d4dbf3185e/moise-0.13.jar": "72cb3fe0aeb5f4f1a083ba8738cd10d9f30d081ec0ac959fc8c232658bd35e2f",
+      "org.jacamo/npl/0.5/f2aa18d72760bbc4963f47feddc7456e99a01cf3/npl-0.5.jar": "250907fb51a04f44216c92d38497fd95974e6c49292391c8d5e3277c28c15ebf",
+      "org.jacamo/sai/0.4/4882092d27112e8eadec4d8777bd6a6aa5818422/sai-0.4.jar": "76bd1dca85d0e9cfdcf0d355c1f6e6ab0a0db591c1c9f59d7d14b0f14967bd2a",
+      "org.jason/jason/2.6-SNAPSHOT/976801dc1138a55102d4a0d44db70561a9b3cf08/jason-2.6-SNAPSHOT.jar": "a98f9afb11402f7e598284f3cb846b7f9abc4b251523235db62176cc6f0e42f6"
+    }
+  },
+  "jade_mtp": "https://127.0.0.1:7778/acc",
+  "driver_started_utc": "2026-11-14T00:59:08.442466+00:00",
+  "steps": {
+    "jacamo_up": true,
+    "jade_up": true,
+    "coordinator_up": true,
+    "first_announcement": true,
+    "spade_up": true
+  },
+  "driver_exit_code": 0,
+  "ended_utc": "2026-11-14T01:06:37.482569+00:00",
+  "end_mark": "2026-11-14T01:06:31.413991+00:00"
+}

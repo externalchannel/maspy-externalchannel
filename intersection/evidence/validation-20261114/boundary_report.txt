@@ -1,0 +1,1523 @@
+﻿====================================================================================================
+EXTERNALCHANNEL — BOUNDARY REPORT
+====================================================================================================
+Generated  : 2026-11-14 11:22:18
+Logs       : log_control.jsonl
+             log_fleet.jsonl
+             log_intruder.jsonl
+Level      : detailed
+Run        : 2026-11-14 11:21:50 -> 2026-11-14 11:22:15 (local time)
+Channels   : control, fleet, intruder
+
+Messages in :   66  (18 delivered to an agent)
+Messages out:   54  (18 answered 2xx, 30 failed or refused by the destination)
+Refused at the boundary: 48
+
+How to read each entry
+  IN  — a message from outside
+    [1] RECEIVED    what reached the ExternalChannel, exactly as it arrived
+    [2] INTO MASPY  the Belief/Goal the boundary built from it, and the agent it went to
+  OUT — a message from a MASPY agent
+    [3] FROM MASPY  what the agent sent, through MASPY's native send()
+    [4] SENT        what the ExternalChannel put on the wire, and where it went
+  The agent's code only ever sees [2] and writes [3]; [1] and [4] exist only at the
+  boundary.
+
+----------------------------------------------------------------------------------------------------
+CONFIGURATION of control
+  route        POST /request -> Belief passage_request for agent traffic_light
+  route        POST /completed -> Belief crossing_completed for agent traffic_light
+  destination  vehicle_1 -> http://127.0.0.1:9710/passage/vehicle_1 [fipa]
+  destination  vehicle_2 -> http://127.0.0.1:9710/passage/vehicle_2 [fipa]
+  destination  vehicle_3 -> http://127.0.0.1:9710/passage/vehicle_3 [fipa]
+  destination  vehicle_4 -> http://127.0.0.1:9710/passage/vehicle_4 [fipa]
+  destination  vehicle_5 -> http://127.0.0.1:9710/passage/vehicle_5 [fipa]
+  destination  vehicle_6 -> http://127.0.0.1:9710/passage/vehicle_6 [fipa]
+
+----------------------------------------------------------------------------------------------------
+CONFIGURATION of fleet
+  route        POST /passage/vehicle_1 -> Belief passage_granted for agent vehicle_1
+  route        POST /passage/vehicle_2 -> Belief passage_granted for agent vehicle_2
+  route        POST /passage/vehicle_3 -> Belief passage_granted for agent vehicle_3
+  route        POST /passage/vehicle_4 -> Belief passage_granted for agent vehicle_4
+  route        POST /passage/vehicle_5 -> Belief passage_granted for agent vehicle_5
+  route        POST /passage/vehicle_6 -> Belief passage_granted for agent vehicle_6
+  destination  light_request -> http://127.0.0.1:9700/request [fipa]
+  destination  light_completed -> http://127.0.0.1:9700/completed [fipa]
+
+----------------------------------------------------------------------------------------------------
+CONFIGURATION of intruder
+  destination  vehicle_1 -> http://127.0.0.1:9710/passage/vehicle_1 [fipa]
+  destination  vehicle_2 -> http://127.0.0.1:9710/passage/vehicle_2 [fipa]
+  destination  vehicle_3 -> http://127.0.0.1:9710/passage/vehicle_3 [fipa]
+  destination  vehicle_4 -> http://127.0.0.1:9710/passage/vehicle_4 [fipa]
+  destination  vehicle_5 -> http://127.0.0.1:9710/passage/vehicle_5 [fipa]
+  destination  vehicle_6 -> http://127.0.0.1:9710/passage/vehicle_6 [fipa]
+
+----------------------------------------------------------------------------------------------------
+MESSAGES, in time order
+----------------------------------------------------------------------------------------------------
+#1    OUT O1    11:21:55.819   [fleet]
+[3] FROM MASPY  vehicle_1 -> light_request   send(achieve, Goal)
+                passage_request("vehicle_1", "NS")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/request
+                {"performative": "request", "sender": "vehicle_1@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_1;axis=NS", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "0a4373f9-e1f0-4d0c-afda-49cdd46943f9",
+                "timestamp": "2026-11-14T14:21:55.827310+00:00", "signature":
+                "059a8f25660dcdf73e529564cdff278447a0859d2b0aca14b2a2dd2c1798b452"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#2    IN  I1    11:21:55.836   [control]
+[1] RECEIVED    POST /request   from vehicle_1@fleet
+                {"performative": "request", "sender": "vehicle_1@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_1;axis=NS", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "0a4373f9-e1f0-4d0c-afda-49cdd46943f9",
+                "timestamp": "2026-11-14T14:21:55.827310+00:00", "signature":
+                "059a8f25660dcdf73e529564cdff278447a0859d2b0aca14b2a2dd2c1798b452"}
+[2] INTO MASPY  Belief passage_request("vehicle_1", "NS")
+                profile fipa · source vehicle_1@fleet (verified) · key
+                0a4373f9-e1f0-4d0c-afda-49cdd46943f9
+                delivered to agent traffic_light_1 after 0.16 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#3    OUT O2    11:21:55.854   [control]
+[3] FROM MASPY  traffic_light_1 -> vehicle_1   send(tell, Belief)
+                passage_granted("vehicle_1", "traffic_light")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_1
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "6cc1cdf9-2cc8-46c1-a7d5-770bd9c3b851", "timestamp":
+                "2026-11-14T14:21:55.876937+00:00", "signature":
+                "1cc00896b80eb2f762644b997f28dea3949d5bf41fa99278ab80c8ee008ab050"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#4    IN  I2    11:21:55.887   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "6cc1cdf9-2cc8-46c1-a7d5-770bd9c3b851", "timestamp":
+                "2026-11-14T14:21:55.876937+00:00", "signature":
+                "1cc00896b80eb2f762644b997f28dea3949d5bf41fa99278ab80c8ee008ab050"}
+[2] INTO MASPY  Belief passage_granted("vehicle_1", "traffic_light")
+                profile fipa · source traffic_light_1@control (verified) · key
+                6cc1cdf9-2cc8-46c1-a7d5-770bd9c3b851
+                delivered to agent vehicle_1 after 0.15 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#5    OUT O3    11:21:55.970   [fleet]
+[3] FROM MASPY  vehicle_2 -> light_request   send(achieve, Goal)
+                passage_request("vehicle_2", "EW")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/request
+                {"performative": "request", "sender": "vehicle_2@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_2;axis=EW", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "13e5ee26-3c69-43bb-8fcb-0f18da8cd5dd",
+                "timestamp": "2026-11-14T14:21:55.978941+00:00", "signature":
+                "bca56459c9fc34f400846e85baf2ff4b8be7ecae316336f94d428758b29b0309"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#6    IN  I3    11:21:55.989   [control]
+[1] RECEIVED    POST /request   from vehicle_2@fleet
+                {"performative": "request", "sender": "vehicle_2@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_2;axis=EW", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "13e5ee26-3c69-43bb-8fcb-0f18da8cd5dd",
+                "timestamp": "2026-11-14T14:21:55.978941+00:00", "signature":
+                "bca56459c9fc34f400846e85baf2ff4b8be7ecae316336f94d428758b29b0309"}
+[2] INTO MASPY  Belief passage_request("vehicle_2", "EW")
+                profile fipa · source vehicle_2@fleet (verified) · key
+                13e5ee26-3c69-43bb-8fcb-0f18da8cd5dd
+                delivered to agent traffic_light_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#7    OUT O4    11:21:56.120   [fleet]
+[3] FROM MASPY  vehicle_3 -> light_request   send(achieve, Goal)
+                passage_request("vehicle_3", "NS")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/request
+                {"performative": "request", "sender": "vehicle_3@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_3;axis=NS", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "d709f516-acc4-4470-92a2-671cab6f056e",
+                "timestamp": "2026-11-14T14:21:56.129123+00:00", "signature":
+                "c2af1a148965ffaaf8230721810ee6610e0191f87e4d09c3233b4abe6a508f75"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#8    IN  I4    11:21:56.137   [control]
+[1] RECEIVED    POST /request   from vehicle_3@fleet
+                {"performative": "request", "sender": "vehicle_3@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_3;axis=NS", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "d709f516-acc4-4470-92a2-671cab6f056e",
+                "timestamp": "2026-11-14T14:21:56.129123+00:00", "signature":
+                "c2af1a148965ffaaf8230721810ee6610e0191f87e4d09c3233b4abe6a508f75"}
+[2] INTO MASPY  Belief passage_request("vehicle_3", "NS")
+                profile fipa · source vehicle_3@fleet (verified) · key
+                d709f516-acc4-4470-92a2-671cab6f056e
+                delivered to agent traffic_light_1 after 0.17 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#9    OUT O5    11:21:56.271   [fleet]
+[3] FROM MASPY  vehicle_4 -> light_request   send(achieve, Goal)
+                passage_request("vehicle_4", "EW")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/request
+                {"performative": "request", "sender": "vehicle_4@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_4;axis=EW", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "df769b61-5011-4774-b05c-4f1b2fbc6c8f",
+                "timestamp": "2026-11-14T14:21:56.280209+00:00", "signature":
+                "730f508747805885d853fe05b9a2b55e2a2148aff281c7f83c7be9c0bf7d9996"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#10   IN  I5    11:21:56.289   [control]
+[1] RECEIVED    POST /request   from vehicle_4@fleet
+                {"performative": "request", "sender": "vehicle_4@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_4;axis=EW", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "df769b61-5011-4774-b05c-4f1b2fbc6c8f",
+                "timestamp": "2026-11-14T14:21:56.280209+00:00", "signature":
+                "730f508747805885d853fe05b9a2b55e2a2148aff281c7f83c7be9c0bf7d9996"}
+[2] INTO MASPY  Belief passage_request("vehicle_4", "EW")
+                profile fipa · source vehicle_4@fleet (verified) · key
+                df769b61-5011-4774-b05c-4f1b2fbc6c8f
+                delivered to agent traffic_light_1 after 0.13 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#11   OUT O6    11:21:56.422   [fleet]
+[3] FROM MASPY  vehicle_5 -> light_request   send(achieve, Goal)
+                passage_request("vehicle_5", "NS")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/request
+                {"performative": "request", "sender": "vehicle_5@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_5;axis=NS", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "b44c095c-4d96-4c38-a4b6-7d75691acf66",
+                "timestamp": "2026-11-14T14:21:56.431082+00:00", "signature":
+                "4690f82a4c6b56c8b82124f5fb497b7fbb2f59c7522a8de7c3a84e8e49c6a60c"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#12   IN  I6    11:21:56.440   [control]
+[1] RECEIVED    POST /request   from vehicle_5@fleet
+                {"performative": "request", "sender": "vehicle_5@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_5;axis=NS", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "b44c095c-4d96-4c38-a4b6-7d75691acf66",
+                "timestamp": "2026-11-14T14:21:56.431082+00:00", "signature":
+                "4690f82a4c6b56c8b82124f5fb497b7fbb2f59c7522a8de7c3a84e8e49c6a60c"}
+[2] INTO MASPY  Belief passage_request("vehicle_5", "NS")
+                profile fipa · source vehicle_5@fleet (verified) · key
+                b44c095c-4d96-4c38-a4b6-7d75691acf66
+                delivered to agent traffic_light_1 after 0.17 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#13   OUT O7    11:21:56.572   [fleet]
+[3] FROM MASPY  vehicle_6 -> light_request   send(achieve, Goal)
+                passage_request("vehicle_6", "EW")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/request
+                {"performative": "request", "sender": "vehicle_6@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_6;axis=EW", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "887dbdf5-66ea-49ff-9bcd-8016ab31586d",
+                "timestamp": "2026-11-14T14:21:56.580565+00:00", "signature":
+                "301699cd45327bd7c071db80e1c5eec48a9ccad98f616f8ef24641c401495c76"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#14   IN  I7    11:21:56.589   [control]
+[1] RECEIVED    POST /request   from vehicle_6@fleet
+                {"performative": "request", "sender": "vehicle_6@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_6;axis=EW", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "887dbdf5-66ea-49ff-9bcd-8016ab31586d",
+                "timestamp": "2026-11-14T14:21:56.580565+00:00", "signature":
+                "301699cd45327bd7c071db80e1c5eec48a9ccad98f616f8ef24641c401495c76"}
+[2] INTO MASPY  Belief passage_request("vehicle_6", "EW")
+                profile fipa · source vehicle_6@fleet (verified) · key
+                887dbdf5-66ea-49ff-9bcd-8016ab31586d
+                delivered to agent traffic_light_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#15   OUT O8    11:21:56.903   [fleet]
+[3] FROM MASPY  vehicle_1 -> light_completed   send(tell, Belief)
+                crossing_completed("vehicle_1")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/completed
+                {"performative": "inform", "sender": "vehicle_1@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_1", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "a884285e-396f-4192-9e5f-7797993783d7",
+                "timestamp": "2026-11-14T14:21:56.912708+00:00", "signature":
+                "b5f30c941f11b25d1297293cf0d10b86aa9f92066ded9f5b9c4b0166ff83aa2f"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#16   IN  I8    11:21:56.922   [control]
+[1] RECEIVED    POST /completed   from vehicle_1@fleet
+                {"performative": "inform", "sender": "vehicle_1@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_1", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "a884285e-396f-4192-9e5f-7797993783d7",
+                "timestamp": "2026-11-14T14:21:56.912708+00:00", "signature":
+                "b5f30c941f11b25d1297293cf0d10b86aa9f92066ded9f5b9c4b0166ff83aa2f"}
+[2] INTO MASPY  Belief crossing_completed("vehicle_1")
+                profile fipa · source vehicle_1@fleet (verified) · key
+                a884285e-396f-4192-9e5f-7797993783d7
+                delivered to agent traffic_light_1 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#17   OUT O1    11:21:56.923   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_1   send(tell, Belief)
+                passage_granted("vehicle_1", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_1
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "ccf62f9a-e0f5-4eb8-89ee-5d97c877980e",
+                "timestamp": "2026-11-14T14:21:56.968097+00:00", "signature":
+                "a94367487f396b8801ecab3b4c995c1e9d8a5af5eb0cf3adf6b4399aa5055c35"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#18   OUT O9    11:21:56.942   [control]
+[3] FROM MASPY  traffic_light_1 -> vehicle_2   send(tell, Belief)
+                passage_granted("vehicle_2", "traffic_light")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_2
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "fd53a925-4902-4bac-bffb-1e734efe47d7", "timestamp":
+                "2026-11-14T14:21:56.971206+00:00", "signature":
+                "4dcd0565673c51c98d09f4b01fdff0c2470e3017cfc262ee487bf38e32f1e038"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#19   OUT O10   11:21:56.942   [control]
+[3] FROM MASPY  traffic_light_1 -> vehicle_4   send(tell, Belief)
+                passage_granted("vehicle_4", "traffic_light")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_4
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "c16e138f-e5a1-4ee6-8eb8-5a7484658549", "timestamp":
+                "2026-11-14T14:21:56.980507+00:00", "signature":
+                "84cc180605db2e52d9db2e130698ebb25f87d373689cb689b3cda3c05c8d0053"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#20   OUT O11   11:21:56.942   [control]
+[3] FROM MASPY  traffic_light_1 -> vehicle_6   send(tell, Belief)
+                passage_granted("vehicle_6", "traffic_light")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_6
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "82f4a6a9-64e4-457d-8139-cb2122ff9d75", "timestamp":
+                "2026-11-14T14:21:56.989876+00:00", "signature":
+                "0b951e40e3acf3bb012372d5f6fedae88b4fda1e54b0a11838e780d18faf8da7"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#21   OUT O2    11:21:56.944   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_2   send(tell, Belief)
+                passage_granted("vehicle_2", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_2
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "e8a113f9-e00d-4b07-9262-6066e71523e3",
+                "timestamp": "2026-11-14T14:21:56.976729+00:00", "signature":
+                "cda3f47242c85f9ebc59504009842bd17d9e1cb7f0f9df6362c6f198992b5b2b"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#22   OUT O3    11:21:56.962   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_3   send(tell, Belief)
+                passage_granted("vehicle_3", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_3
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "3845c97a-256c-4b22-99db-87e2bfe726a4",
+                "timestamp": "2026-11-14T14:21:56.985392+00:00", "signature":
+                "d5a40141bafa479716719f0b8ba545e3ec907a88867ae5e4d880225b993e7508"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#23   OUT O4    11:21:56.963   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_4   send(tell, Belief)
+                passage_granted("vehicle_4", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_4
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "22f5c11e-028b-4014-8a47-29fe23d4dfab",
+                "timestamp": "2026-11-14T14:21:56.993427+00:00", "signature":
+                "c44d18618dbb22e0b5899eae2f9eeafdb9adf6c36ba3bd91db28a27b2405ed94"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#24   OUT O5    11:21:56.963   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_5   send(tell, Belief)
+                passage_granted("vehicle_5", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_5
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "1031c4aa-ba5f-4db5-a0b9-d360a82f8276",
+                "timestamp": "2026-11-14T14:21:57.001098+00:00", "signature":
+                "8a3a90f06596b0353b88b05ee856052364ad73a654827118646db6b4b75a20b3"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#25   IN  I9    11:21:56.983   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1
+                {"content": "vehicle=vehicle_1;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_1)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#26   OUT O6    11:21:57.010   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_6   send(tell, Belief)
+                passage_granted("vehicle_6", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_6
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "4d7023ca-11b6-48b9-a082-02db8c79091f",
+                "timestamp": "2026-11-14T14:21:57.021765+00:00", "signature":
+                "8597963cb8bbd756370d08763abd76713ff864f43ce6a196e2cb13ebdc1cf08e"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#27   IN  I10   11:21:57.015   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "fd53a925-4902-4bac-bffb-1e734efe47d7", "timestamp":
+                "2026-11-14T14:21:56.971206+00:00", "signature":
+                "4dcd0565673c51c98d09f4b01fdff0c2470e3017cfc262ee487bf38e32f1e038"}
+[2] INTO MASPY  Belief passage_granted("vehicle_2", "traffic_light")
+                profile fipa · source traffic_light_1@control (verified) · key
+                fd53a925-4902-4bac-bffb-1e734efe47d7
+                delivered to agent vehicle_2 after 0.16 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#28   IN  I11   11:21:57.046   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "ccf62f9a-e0f5-4eb8-89ee-5d97c877980e",
+                "timestamp": "2026-11-14T14:21:56.968097+00:00", "signature":
+                "a94367487f396b8801ecab3b4c995c1e9d8a5af5eb0cf3adf6b4399aa5055c35"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_1)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#29   IN  I12   11:21:57.087   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "c16e138f-e5a1-4ee6-8eb8-5a7484658549", "timestamp":
+                "2026-11-14T14:21:56.980507+00:00", "signature":
+                "84cc180605db2e52d9db2e130698ebb25f87d373689cb689b3cda3c05c8d0053"}
+[2] INTO MASPY  Belief passage_granted("vehicle_4", "traffic_light")
+                profile fipa · source traffic_light_1@control (verified) · key
+                c16e138f-e5a1-4ee6-8eb8-5a7484658549
+                delivered to agent vehicle_4 after 0.14 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#30   IN  I13   11:21:57.115   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2
+                {"content": "vehicle=vehicle_2;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_2)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#31   IN  I14   11:21:57.152   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "82f4a6a9-64e4-457d-8139-cb2122ff9d75", "timestamp":
+                "2026-11-14T14:21:56.989876+00:00", "signature":
+                "0b951e40e3acf3bb012372d5f6fedae88b4fda1e54b0a11838e780d18faf8da7"}
+[2] INTO MASPY  Belief passage_granted("vehicle_6", "traffic_light")
+                profile fipa · source traffic_light_1@control (verified) · key
+                82f4a6a9-64e4-457d-8139-cb2122ff9d75
+                delivered to agent vehicle_6 after 0.16 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#32   IN  I15   11:21:57.180   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "e8a113f9-e00d-4b07-9262-6066e71523e3",
+                "timestamp": "2026-11-14T14:21:56.976729+00:00", "signature":
+                "cda3f47242c85f9ebc59504009842bd17d9e1cb7f0f9df6362c6f198992b5b2b"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_2)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#33   IN  I16   11:21:57.218   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "3845c97a-256c-4b22-99db-87e2bfe726a4",
+                "timestamp": "2026-11-14T14:21:56.985392+00:00", "signature":
+                "d5a40141bafa479716719f0b8ba545e3ec907a88867ae5e4d880225b993e7508"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_3)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#34   IN  I17   11:21:57.247   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "22f5c11e-028b-4014-8a47-29fe23d4dfab",
+                "timestamp": "2026-11-14T14:21:56.993427+00:00", "signature":
+                "c44d18618dbb22e0b5899eae2f9eeafdb9adf6c36ba3bd91db28a27b2405ed94"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_4)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#35   IN  I18   11:21:57.277   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "1031c4aa-ba5f-4db5-a0b9-d360a82f8276",
+                "timestamp": "2026-11-14T14:21:57.001098+00:00", "signature":
+                "8a3a90f06596b0353b88b05ee856052364ad73a654827118646db6b4b75a20b3"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_5)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#36   IN  I19   11:21:57.306   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "4d7023ca-11b6-48b9-a082-02db8c79091f",
+                "timestamp": "2026-11-14T14:21:57.021765+00:00", "signature":
+                "8597963cb8bbd756370d08763abd76713ff864f43ce6a196e2cb13ebdc1cf08e"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_6)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#37   IN  I20   11:21:57.336   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3
+                {"content": "vehicle=vehicle_3;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_3)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#38   IN  I21   11:21:57.369   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4
+                {"content": "vehicle=vehicle_4;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_4)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#39   IN  I22   11:21:57.399   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5
+                {"content": "vehicle=vehicle_5;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_5)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#40   IN  I23   11:21:57.429   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6
+                {"content": "vehicle=vehicle_6;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_6)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#41   OUT O24   11:21:58.037   [fleet]
+[3] FROM MASPY  vehicle_2 -> light_completed   send(tell, Belief)
+                crossing_completed("vehicle_2")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/completed
+                {"performative": "inform", "sender": "vehicle_2@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_2", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "506ec822-74e4-4de3-84e3-8eb38275b8da",
+                "timestamp": "2026-11-14T14:21:58.046451+00:00", "signature":
+                "318318905579e1818e0c0d1fb20721c9a8a2b80bbdd6c32024d7b97bcb0256ce"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#42   IN  I12   11:21:58.057   [control]
+[1] RECEIVED    POST /completed   from vehicle_2@fleet
+                {"performative": "inform", "sender": "vehicle_2@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_2", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "506ec822-74e4-4de3-84e3-8eb38275b8da",
+                "timestamp": "2026-11-14T14:21:58.046451+00:00", "signature":
+                "318318905579e1818e0c0d1fb20721c9a8a2b80bbdd6c32024d7b97bcb0256ce"}
+[2] INTO MASPY  Belief crossing_completed("vehicle_2")
+                profile fipa · source vehicle_2@fleet (verified) · key
+                506ec822-74e4-4de3-84e3-8eb38275b8da
+                delivered to agent traffic_light_1 after 0.13 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#43   OUT O25   11:21:58.106   [fleet]
+[3] FROM MASPY  vehicle_4 -> light_completed   send(tell, Belief)
+                crossing_completed("vehicle_4")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/completed
+                {"performative": "inform", "sender": "vehicle_4@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_4", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "79f4234b-ff45-4dcf-a04f-95e27f33eb9e",
+                "timestamp": "2026-11-14T14:21:58.119414+00:00", "signature":
+                "2d322c9513170ac31bc02be7828295fd2412d6e15ab176271ece0695e51b69f8"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#44   IN  I13   11:21:58.134   [control]
+[1] RECEIVED    POST /completed   from vehicle_4@fleet
+                {"performative": "inform", "sender": "vehicle_4@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_4", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "79f4234b-ff45-4dcf-a04f-95e27f33eb9e",
+                "timestamp": "2026-11-14T14:21:58.119414+00:00", "signature":
+                "2d322c9513170ac31bc02be7828295fd2412d6e15ab176271ece0695e51b69f8"}
+[2] INTO MASPY  Belief crossing_completed("vehicle_4")
+                profile fipa · source vehicle_4@fleet (verified) · key
+                79f4234b-ff45-4dcf-a04f-95e27f33eb9e
+                delivered to agent traffic_light_1 after 0.20 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#45   OUT O26   11:21:58.170   [fleet]
+[3] FROM MASPY  vehicle_6 -> light_completed   send(tell, Belief)
+                crossing_completed("vehicle_6")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/completed
+                {"performative": "inform", "sender": "vehicle_6@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_6", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "8a198ae6-e095-4de3-b80c-9279e72be8bd",
+                "timestamp": "2026-11-14T14:21:58.184333+00:00", "signature":
+                "e04ef67d9d4aa9266589272513308457574f3bd6ba793265cc073cad05a281da"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#46   IN  I14   11:21:58.226   [control]
+[1] RECEIVED    POST /completed   from vehicle_6@fleet
+                {"performative": "inform", "sender": "vehicle_6@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_6", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "8a198ae6-e095-4de3-b80c-9279e72be8bd",
+                "timestamp": "2026-11-14T14:21:58.184333+00:00", "signature":
+                "e04ef67d9d4aa9266589272513308457574f3bd6ba793265cc073cad05a281da"}
+[2] INTO MASPY  Belief crossing_completed("vehicle_6")
+                profile fipa · source vehicle_6@fleet (verified) · key
+                8a198ae6-e095-4de3-b80c-9279e72be8bd
+                delivered to agent traffic_light_1 after 0.20 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#47   OUT O15   11:21:58.251   [control]
+[3] FROM MASPY  traffic_light_1 -> vehicle_3   send(tell, Belief)
+                passage_granted("vehicle_3", "traffic_light")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_3
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "d8c38299-709f-43eb-a91e-d86922e99563", "timestamp":
+                "2026-11-14T14:21:58.292046+00:00", "signature":
+                "7c4909191453fe8a501702fefa3f07e141a5ddf41f10b6e60a257b45eb015546"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#48   OUT O16   11:21:58.251   [control]
+[3] FROM MASPY  traffic_light_1 -> vehicle_5   send(tell, Belief)
+                passage_granted("vehicle_5", "traffic_light")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_5
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "5aca77ef-d05d-4cbd-ac48-be291c733164", "timestamp":
+                "2026-11-14T14:21:58.307613+00:00", "signature":
+                "0888b7af61d64e3d4079266029f61fd9b3d3582f40c329ece4af661d14e9df6f"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#49   OUT O7    11:21:58.266   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_1   send(tell, Belief)
+                passage_granted("vehicle_1", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_1
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "d57dec89-6f29-473b-93a7-e48df1e11f4f",
+                "timestamp": "2026-11-14T14:21:58.281783+00:00", "signature":
+                "335e5d9c88c99095109874ed774644ba1c3ebd048e8ba06636c1cd7c7e4e9da2"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#50   OUT O8    11:21:58.266   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_2   send(tell, Belief)
+                passage_granted("vehicle_2", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_2
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "0b41003b-9055-48e9-96b5-d0b1b73ecb8c",
+                "timestamp": "2026-11-14T14:21:58.296089+00:00", "signature":
+                "e5c0bc9ab776bce28b49edef231f981f63f0a5129611e56e3a924bbb158f00ee"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#51   OUT O9    11:21:58.267   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_3   send(tell, Belief)
+                passage_granted("vehicle_3", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_3
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "1d187f06-a163-4cca-ac06-6eebb77a82d7",
+                "timestamp": "2026-11-14T14:21:58.311538+00:00", "signature":
+                "740ea779311f47865bcab0fe69093bb9f519a462fcdb1eeb6415c1ce98a85a1f"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#52   OUT O10   11:21:58.267   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_4   send(tell, Belief)
+                passage_granted("vehicle_4", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_4
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "f00b0468-dfc5-4608-a7b2-bbe128c79f6c",
+                "timestamp": "2026-11-14T14:21:58.325887+00:00", "signature":
+                "61dcda0064bbf1288e28aff2751b59ce9141b991a56a9a8f214e4ffd2b367ef1"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#53   OUT O11   11:21:58.267   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_5   send(tell, Belief)
+                passage_granted("vehicle_5", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_5
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "1343276e-f9d2-4f99-9488-766427ed4951",
+                "timestamp": "2026-11-14T14:21:58.340545+00:00", "signature":
+                "0523b0af8fac09b6565c692c48137a448e723d1b46353b27203878d34d0207fa"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#54   IN  I27   11:21:58.297   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1
+                {"content": "vehicle=vehicle_1;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_1)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#55   IN  I28   11:21:58.348   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "d8c38299-709f-43eb-a91e-d86922e99563", "timestamp":
+                "2026-11-14T14:21:58.292046+00:00", "signature":
+                "7c4909191453fe8a501702fefa3f07e141a5ddf41f10b6e60a257b45eb015546"}
+[2] INTO MASPY  Belief passage_granted("vehicle_3", "traffic_light")
+                profile fipa · source traffic_light_1@control (verified) · key
+                d8c38299-709f-43eb-a91e-d86922e99563
+                delivered to agent vehicle_3 after 0.20 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#56   OUT O12   11:21:58.356   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_6   send(tell, Belief)
+                passage_granted("vehicle_6", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_6
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "ca029934-f5a0-4db4-9e25-7bd1a9ef2530",
+                "timestamp": "2026-11-14T14:21:58.369246+00:00", "signature":
+                "a2fff800d1e9d2073a70d0135c155e323329c20c8ec5eed0745d19c5f03854c5"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#57   IN  I29   11:21:58.391   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=traffic_light", "priority":
+                1, "language": "kv-pairs", "conversation_id":
+                "5aca77ef-d05d-4cbd-ac48-be291c733164", "timestamp":
+                "2026-11-14T14:21:58.307613+00:00", "signature":
+                "0888b7af61d64e3d4079266029f61fd9b3d3582f40c329ece4af661d14e9df6f"}
+[2] INTO MASPY  Belief passage_granted("vehicle_5", "traffic_light")
+                profile fipa · source traffic_light_1@control (verified) · key
+                5aca77ef-d05d-4cbd-ac48-be291c733164
+                delivered to agent vehicle_5 after 0.21 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#58   IN  I30   11:21:58.456   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "d57dec89-6f29-473b-93a7-e48df1e11f4f",
+                "timestamp": "2026-11-14T14:21:58.281783+00:00", "signature":
+                "335e5d9c88c99095109874ed774644ba1c3ebd048e8ba06636c1cd7c7e4e9da2"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_1)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#59   IN  I31   11:21:58.508   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "0b41003b-9055-48e9-96b5-d0b1b73ecb8c",
+                "timestamp": "2026-11-14T14:21:58.296089+00:00", "signature":
+                "e5c0bc9ab776bce28b49edef231f981f63f0a5129611e56e3a924bbb158f00ee"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_2)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#60   IN  I32   11:21:58.554   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "1d187f06-a163-4cca-ac06-6eebb77a82d7",
+                "timestamp": "2026-11-14T14:21:58.311538+00:00", "signature":
+                "740ea779311f47865bcab0fe69093bb9f519a462fcdb1eeb6415c1ce98a85a1f"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_3)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#61   IN  I33   11:21:58.599   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "f00b0468-dfc5-4608-a7b2-bbe128c79f6c",
+                "timestamp": "2026-11-14T14:21:58.325887+00:00", "signature":
+                "61dcda0064bbf1288e28aff2751b59ce9141b991a56a9a8f214e4ffd2b367ef1"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_4)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#62   IN  I34   11:21:58.628   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "1343276e-f9d2-4f99-9488-766427ed4951",
+                "timestamp": "2026-11-14T14:21:58.340545+00:00", "signature":
+                "0523b0af8fac09b6565c692c48137a448e723d1b46353b27203878d34d0207fa"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_5)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#63   IN  I35   11:21:58.661   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "ca029934-f5a0-4db4-9e25-7bd1a9ef2530",
+                "timestamp": "2026-11-14T14:21:58.369246+00:00", "signature":
+                "a2fff800d1e9d2073a70d0135c155e323329c20c8ec5eed0745d19c5f03854c5"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_6)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#64   IN  I36   11:21:58.691   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2
+                {"content": "vehicle=vehicle_2;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_2)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#65   IN  I37   11:21:58.723   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3
+                {"content": "vehicle=vehicle_3;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_3)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#66   IN  I38   11:21:58.754   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4
+                {"content": "vehicle=vehicle_4;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_4)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#67   IN  I39   11:21:58.787   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5
+                {"content": "vehicle=vehicle_5;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_5)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#68   IN  I40   11:21:58.818   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6
+                {"content": "vehicle=vehicle_6;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_6)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#69   OUT O41   11:21:59.378   [fleet]
+[3] FROM MASPY  vehicle_3 -> light_completed   send(tell, Belief)
+                crossing_completed("vehicle_3")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/completed
+                {"performative": "inform", "sender": "vehicle_3@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_3", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "acd6ac22-6be7-4c0d-8064-2e1116c04864",
+                "timestamp": "2026-11-14T14:21:59.388202+00:00", "signature":
+                "7ccb1a9e2d2bc0ae6dcc6b100b12734a24766ace88f6305303e44fa1ecba04c3"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#70   IN  I17   11:21:59.399   [control]
+[1] RECEIVED    POST /completed   from vehicle_3@fleet
+                {"performative": "inform", "sender": "vehicle_3@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_3", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "acd6ac22-6be7-4c0d-8064-2e1116c04864",
+                "timestamp": "2026-11-14T14:21:59.388202+00:00", "signature":
+                "7ccb1a9e2d2bc0ae6dcc6b100b12734a24766ace88f6305303e44fa1ecba04c3"}
+[2] INTO MASPY  Belief crossing_completed("vehicle_3")
+                profile fipa · source vehicle_3@fleet (verified) · key
+                acd6ac22-6be7-4c0d-8064-2e1116c04864
+                delivered to agent traffic_light_1 after 0.15 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#71   OUT O42   11:21:59.440   [fleet]
+[3] FROM MASPY  vehicle_5 -> light_completed   send(tell, Belief)
+                crossing_completed("vehicle_5")
+[4] SENT        fipa via http -> http://127.0.0.1:9700/completed
+                {"performative": "inform", "sender": "vehicle_5@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_5", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "9b7f644a-c2a3-44e9-8c9d-e12756f1927c",
+                "timestamp": "2026-11-14T14:21:59.463144+00:00", "signature":
+                "5a0da6fb6ed3d0ea386d14f64c018f9618dd61e035f5f70a4a51eb910e6f75a6"}
+    answer      HTTP 202 from the destination
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+    result      HTTP 202
+
+#72   IN  I18   11:21:59.474   [control]
+[1] RECEIVED    POST /completed   from vehicle_5@fleet
+                {"performative": "inform", "sender": "vehicle_5@fleet", "receiver":
+                "traffic_light_1@control", "content": "vehicle=vehicle_5", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "9b7f644a-c2a3-44e9-8c9d-e12756f1927c",
+                "timestamp": "2026-11-14T14:21:59.463144+00:00", "signature":
+                "5a0da6fb6ed3d0ea386d14f64c018f9618dd61e035f5f70a4a51eb910e6f75a6"}
+[2] INTO MASPY  Belief crossing_completed("vehicle_5")
+                profile fipa · source vehicle_5@fleet (verified) · key
+                9b7f644a-c2a3-44e9-8c9d-e12756f1927c
+                delivered to agent traffic_light_1 after 0.22 ms in the channel's queue
+    answer      HTTP 202 to the sender
+                {"status": "accepted", "queued": true, "profile": "fipa", "priority": 1}
+
+#73   OUT O13   11:21:59.656   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_1   send(tell, Belief)
+                passage_granted("vehicle_1", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_1
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "6638cf7d-939e-4c4d-b345-5130d81638c7",
+                "timestamp": "2026-11-14T14:21:59.665941+00:00", "signature":
+                "2092c0f00db7fa8f46b4a45c9015fba722a56ba44e2ac7848ea801e3ebd66bc7"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#74   OUT O14   11:21:59.656   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_2   send(tell, Belief)
+                passage_granted("vehicle_2", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_2
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "f7a6b84e-9d7b-46ad-bdc1-227a30d1b13b",
+                "timestamp": "2026-11-14T14:21:59.675053+00:00", "signature":
+                "57bb9022862b9cca91e66444ae9f510c4180cd1faf8175505988eb2178f6bca9"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#75   OUT O15   11:21:59.656   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_3   send(tell, Belief)
+                passage_granted("vehicle_3", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_3
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "f9f048e7-f27c-42fc-9a3c-454cdd150c0f",
+                "timestamp": "2026-11-14T14:21:59.687656+00:00", "signature":
+                "4a02c5c92f2de57a5737a31997c0a3daceebc90184fb51f30b443ea52c7b4d5d"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#76   OUT O16   11:21:59.656   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_4   send(tell, Belief)
+                passage_granted("vehicle_4", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_4
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "d5c9353a-1604-41c9-92ae-7e6e97d58a1a",
+                "timestamp": "2026-11-14T14:21:59.698347+00:00", "signature":
+                "0c42fb69605f9875e3744547946cb0b221dfbf9e8781cb4066a5936515317515"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#77   OUT O17   11:21:59.656   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_5   send(tell, Belief)
+                passage_granted("vehicle_5", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_5
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "92af6e98-4410-4614-8e5b-920372eaf13d",
+                "timestamp": "2026-11-14T14:21:59.707983+00:00", "signature":
+                "1d0db9959d02f08598e6b0d440792196eaffbcfcfbff0d49d99add9fc53e66a1"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#78   IN  I43   11:21:59.657   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1
+                {"content": "vehicle=vehicle_1;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_1)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#79   IN  I44   11:21:59.695   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2
+                {"content": "vehicle=vehicle_2;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_2)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#80   OUT O18   11:21:59.718   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_6   send(tell, Belief)
+                passage_granted("vehicle_6", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_6
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "668c5232-12eb-4f63-b08e-bd02d81a757c",
+                "timestamp": "2026-11-14T14:21:59.729081+00:00", "signature":
+                "d83f64d1c3d89981e939ae1a7c909dfce69e77c98abc404ef996d37aef1fdcd7"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#81   IN  I45   11:21:59.730   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "6638cf7d-939e-4c4d-b345-5130d81638c7",
+                "timestamp": "2026-11-14T14:21:59.665941+00:00", "signature":
+                "2092c0f00db7fa8f46b4a45c9015fba722a56ba44e2ac7848ea801e3ebd66bc7"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_1)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#82   IN  I46   11:21:59.767   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "f7a6b84e-9d7b-46ad-bdc1-227a30d1b13b",
+                "timestamp": "2026-11-14T14:21:59.675053+00:00", "signature":
+                "57bb9022862b9cca91e66444ae9f510c4180cd1faf8175505988eb2178f6bca9"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_2)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#83   IN  I47   11:21:59.806   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "f9f048e7-f27c-42fc-9a3c-454cdd150c0f",
+                "timestamp": "2026-11-14T14:21:59.687656+00:00", "signature":
+                "4a02c5c92f2de57a5737a31997c0a3daceebc90184fb51f30b443ea52c7b4d5d"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_3)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#84   IN  I48   11:21:59.840   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "d5c9353a-1604-41c9-92ae-7e6e97d58a1a",
+                "timestamp": "2026-11-14T14:21:59.698347+00:00", "signature":
+                "0c42fb69605f9875e3744547946cb0b221dfbf9e8781cb4066a5936515317515"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_4)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#85   IN  I49   11:21:59.882   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3
+                {"content": "vehicle=vehicle_3;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_3)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#86   IN  I50   11:21:59.915   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "92af6e98-4410-4614-8e5b-920372eaf13d",
+                "timestamp": "2026-11-14T14:21:59.707983+00:00", "signature":
+                "1d0db9959d02f08598e6b0d440792196eaffbcfcfbff0d49d99add9fc53e66a1"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_5)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#87   IN  I51   11:21:59.953   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "668c5232-12eb-4f63-b08e-bd02d81a757c",
+                "timestamp": "2026-11-14T14:21:59.729081+00:00", "signature":
+                "d83f64d1c3d89981e939ae1a7c909dfce69e77c98abc404ef996d37aef1fdcd7"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_6)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#88   IN  I52   11:21:59.988   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4
+                {"content": "vehicle=vehicle_4;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_4)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#89   IN  I53   11:22:00.027   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5
+                {"content": "vehicle=vehicle_5;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_5)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#90   IN  I54   11:22:00.064   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6
+                {"content": "vehicle=vehicle_6;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_6)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#91   OUT O19   11:22:00.912   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_2   send(tell, Belief)
+                passage_granted("vehicle_2", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_2
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "8015b277-eec2-4788-b867-8c66cd50be44",
+                "timestamp": "2026-11-14T14:22:00.922534+00:00", "signature":
+                "cd05cfe9eb53c6fb6861697408f7814477c2f38644e905c765fa144653dbf050"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#92   OUT O20   11:22:00.912   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_3   send(tell, Belief)
+                passage_granted("vehicle_3", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_3
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "7690d1a7-f869-48d6-8f35-6d3f58a7259b",
+                "timestamp": "2026-11-14T14:22:00.931975+00:00", "signature":
+                "22167102bf1bca209c4a4af05a5948e54b3cac97853a0397f06ccaf828388703"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#93   OUT O21   11:22:00.912   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_1   send(tell, Belief)
+                passage_granted("vehicle_1", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_1
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "0977cd84-83d8-4118-ba7e-a9ae39c9bf5c",
+                "timestamp": "2026-11-14T14:22:00.942225+00:00", "signature":
+                "5813e7b3cb620877fe0d1305d1e83933697fc609d366efc8e1cc65f1b9976c36"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#94   OUT O22   11:22:00.912   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_4   send(tell, Belief)
+                passage_granted("vehicle_4", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_4
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "733e8b23-3f47-4d8c-b878-cfd563c2f171",
+                "timestamp": "2026-11-14T14:22:00.952834+00:00", "signature":
+                "5ceeb923746a13f5707abc85f46afb37ecc73b8c5d638857def0155237e74a89"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#95   OUT O23   11:22:00.912   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_5   send(tell, Belief)
+                passage_granted("vehicle_5", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_5
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "a3fb1b48-fcc6-4688-9be1-b07a2a54d811",
+                "timestamp": "2026-11-14T14:22:00.963658+00:00", "signature":
+                "ffc58b5cfc696a4a35459481378388ec928dc25d8ca574ccaa1ad530cfdb53c4"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#96   IN  I55   11:22:00.913   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1
+                {"content": "vehicle=vehicle_1;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_1)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#97   IN  I56   11:22:00.948   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2
+                {"content": "vehicle=vehicle_2;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_2)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#98   OUT O24   11:22:00.973   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_6   send(tell, Belief)
+                passage_granted("vehicle_6", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_6
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "f06bff1e-5853-418f-93e5-8c66833e21a6",
+                "timestamp": "2026-11-14T14:22:00.982500+00:00", "signature":
+                "f9b67e2b8725dc2428bd19b4297c51b407bc21225c9c6077fe8104506ebe223e"}
+    answer      HTTP 401 from the destination
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+    result      failure — HTTP 401
+
+#99   IN  I57   11:22:00.983   [fleet]
+[1] RECEIVED    POST /passage/vehicle_2   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "8015b277-eec2-4788-b867-8c66cd50be44",
+                "timestamp": "2026-11-14T14:22:00.922534+00:00", "signature":
+                "cd05cfe9eb53c6fb6861697408f7814477c2f38644e905c765fa144653dbf050"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_2)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#100  IN  I58   11:22:01.017   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "7690d1a7-f869-48d6-8f35-6d3f58a7259b",
+                "timestamp": "2026-11-14T14:22:00.931975+00:00", "signature":
+                "22167102bf1bca209c4a4af05a5948e54b3cac97853a0397f06ccaf828388703"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_3)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#101  IN  I59   11:22:01.052   [fleet]
+[1] RECEIVED    POST /passage/vehicle_1   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "0977cd84-83d8-4118-ba7e-a9ae39c9bf5c",
+                "timestamp": "2026-11-14T14:22:00.942225+00:00", "signature":
+                "5813e7b3cb620877fe0d1305d1e83933697fc609d366efc8e1cc65f1b9976c36"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_1)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#102  IN  I60   11:22:01.084   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "733e8b23-3f47-4d8c-b878-cfd563c2f171",
+                "timestamp": "2026-11-14T14:22:00.952834+00:00", "signature":
+                "5ceeb923746a13f5707abc85f46afb37ecc73b8c5d638857def0155237e74a89"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_4)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#103  IN  I61   11:22:01.119   [fleet]
+[1] RECEIVED    POST /passage/vehicle_3
+                {"content": "vehicle=vehicle_3;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_3)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#104  IN  I62   11:22:01.151   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "a3fb1b48-fcc6-4688-9be1-b07a2a54d811",
+                "timestamp": "2026-11-14T14:22:00.963658+00:00", "signature":
+                "ffc58b5cfc696a4a35459481378388ec928dc25d8ca574ccaa1ad530cfdb53c4"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_5)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#105  IN  I63   11:22:01.181   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6   from traffic_light_1@control
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "f06bff1e-5853-418f-93e5-8c66833e21a6",
+                "timestamp": "2026-11-14T14:22:00.982500+00:00", "signature":
+                "f9b67e2b8725dc2428bd19b4297c51b407bc21225c9c6077fe8104506ebe223e"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: invalid_signature (sender=traffic_light_1@control route=/passage/vehicle_6)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "invalid_signature", "sender":
+                "traffic_light_1@control"}
+
+#106  IN  I64   11:22:01.216   [fleet]
+[1] RECEIVED    POST /passage/vehicle_4
+                {"content": "vehicle=vehicle_4;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_4)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#107  IN  I65   11:22:01.253   [fleet]
+[1] RECEIVED    POST /passage/vehicle_5
+                {"content": "vehicle=vehicle_5;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_5)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#108  IN  I66   11:22:01.303   [fleet]
+[1] RECEIVED    POST /passage/vehicle_6
+                {"content": "vehicle=vehicle_6;origin=FAKE-ANON"}
+[2] INTO MASPY  NOTHING — refused at the boundary
+                reason: unverified_sender (sender=(none) route=/passage/vehicle_6)
+    answer      HTTP 401 to the sender
+                {"status": "rejected", "reason": "unverified_sender", "sender": null}
+
+#109  OUT O25   11:22:02.142   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_1   send(tell, Belief)
+                passage_granted("vehicle_1", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_1
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "509d74d8-7a65-4656-b02d-e1f9e6579270",
+                "timestamp": "2026-11-14T14:22:02.154248+00:00", "signature":
+                "b5a22a58a0a5d3bc72c6347ff3787efbdf117795a6c9bf289145f73c2371c893"}
+    result      failure — connection refused
+
+#110  OUT O26   11:22:02.142   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_2   send(tell, Belief)
+                passage_granted("vehicle_2", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_2
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "d1d121b8-c5cb-4d70-b45c-16bf6cf62851",
+                "timestamp": "2026-11-14T14:22:02.167140+00:00", "signature":
+                "8d0dde1678f9b4620ef4b4e744ef0b1901cee2fec97f8a5a452f929794464162"}
+    result      failure — connection refused
+
+#111  OUT O27   11:22:02.142   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_3   send(tell, Belief)
+                passage_granted("vehicle_3", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_3
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "e934fa86-6039-4b23-91eb-793400062320",
+                "timestamp": "2026-11-14T14:22:02.177583+00:00", "signature":
+                "86b23a17fe836ea24891324649ad67c2db99f78d2f510bdb72615d8646a8dc3a"}
+    result      failure — connection refused
+
+#112  OUT O28   11:22:02.142   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_4   send(tell, Belief)
+                passage_granted("vehicle_4", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_4
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "ab3f91ad-924c-436d-9fd0-6d16c2f0629b",
+                "timestamp": "2026-11-14T14:22:02.189640+00:00", "signature":
+                "6a31e922c5f0cd2c59c10b2c43920deb0fe1570986513db4c517c93fc92c33eb"}
+    result      failure — connection refused
+
+#113  OUT O29   11:22:02.142   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_5   send(tell, Belief)
+                passage_granted("vehicle_5", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_5
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "3fe0753b-ffcb-4132-9b72-f7a71f587a83",
+                "timestamp": "2026-11-14T14:22:02.199873+00:00", "signature":
+                "49135776dc176bbfcad5d6db219af7887e832a216ca29052b0653285ecec6012"}
+    result      failure — connection refused
+
+#114  OUT O30   11:22:02.213   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_6   send(tell, Belief)
+                passage_granted("vehicle_6", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_6
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "b377c953-3a2f-45da-ba19-a2c9170cbaf5",
+                "timestamp": "2026-11-14T14:22:02.225794+00:00", "signature":
+                "ee8daff35975c5e1b51cd0b66a567805eadefd19fb56179559c4c163da1d5df4"}
+    result      failure — connection refused
+
+#115  OUT O31   11:22:15.179   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_1   send(tell, Belief)
+                passage_granted("vehicle_1", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_1
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_1@fleet", "content": "vehicle=vehicle_1;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "344a9ae1-43c8-4913-a86f-5eb79082a802",
+                "timestamp": "2026-11-14T14:22:15.189242+00:00", "signature":
+                "1d886b72294071483e2ea628dc040b07260a285fc9c8e978395101c0e3896299"}
+
+#116  OUT O32   11:22:15.179   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_2   send(tell, Belief)
+                passage_granted("vehicle_2", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_2
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_2@fleet", "content": "vehicle=vehicle_2;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "b7ef3631-5fef-480a-8b9a-76f1294e14c0",
+                "timestamp": "2026-11-14T14:22:15.199316+00:00", "signature":
+                "0768a36cac1bdd3da5c639f58544754f176eb81b08dc09470b576118416b6579"}
+
+#117  OUT O33   11:22:15.179   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_3   send(tell, Belief)
+                passage_granted("vehicle_3", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_3
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_3@fleet", "content": "vehicle=vehicle_3;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "3a83e8b6-a4ef-494d-858c-8e01b3dc1b1c",
+                "timestamp": "2026-11-14T14:22:15.209109+00:00", "signature":
+                "0094d4312994640036e34f9807817f02172c150ed3f3ec3fc263a322e0d3d15f"}
+
+#118  OUT O34   11:22:15.179   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_4   send(tell, Belief)
+                passage_granted("vehicle_4", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_4
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_4@fleet", "content": "vehicle=vehicle_4;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "3edcd659-d64d-4bd1-b050-90cdaf746f1f",
+                "timestamp": "2026-11-14T14:22:15.219752+00:00", "signature":
+                "d5f5bd0d693beac88bc2ba690970d47e4fa49e4744dfa45ee9b6a8ed3f163453"}
+
+#119  OUT O35   11:22:15.180   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_5   send(tell, Belief)
+                passage_granted("vehicle_5", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_5
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_5@fleet", "content": "vehicle=vehicle_5;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "dbfd98e2-45fb-4bd6-a16b-18dc26d92f5c",
+                "timestamp": "2026-11-14T14:22:15.230146+00:00", "signature":
+                "ad55435597ab4f8094cd432b5920bfff7bb9ab30459cd37c11e57aab3441662e"}
+
+#120  OUT O36   11:22:15.241   [intruder]
+[3] FROM MASPY  traffic_light_1 -> vehicle_6   send(tell, Belief)
+                passage_granted("vehicle_6", "FAKE")
+[4] SENT        fipa via http -> http://127.0.0.1:9710/passage/vehicle_6
+                {"performative": "inform", "sender": "traffic_light_1@control", "receiver":
+                "vehicle_6@fleet", "content": "vehicle=vehicle_6;origin=FAKE", "priority": 1,
+                "language": "kv-pairs", "conversation_id": "013286fa-99d0-42d4-aea4-52da5c2aff4e",
+                "timestamp": "2026-11-14T14:22:15.251520+00:00", "signature":
+                "f826ed57887ff763e8088a0e0161e24ca51a4c5ff6385f08958fc81a4165ebe5"}
+

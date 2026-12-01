@@ -1,0 +1,44 @@
+==============================================================================
+EXPERIMENTO3 -- two MASPY systems cooperating across the boundary
+------------------------------------------------------------------------------
+  control  : traffic light, port 9700
+  fleet    : 6 vehicles, port 9710
+  intruder : fake traffic light, port 9720
+  channel  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\Maspy\external_channel.py
+             experimento2@?  sha256 81f6cee5a4d8b66d...
+  artifacts: C:\Users\user\AppData\Local\Temp\experiment3_7r11fvjx
+
+  vehicle    axis   waited      crossed  released by
+  vehicle_1  NS      0.08s  0.08- 1.08s  traffic_light
+  vehicle_2  EW      1.07s  1.22- 2.22s  traffic_light
+  vehicle_3  NS      2.26s  2.56- 3.56s  traffic_light
+  vehicle_4  EW      0.84s  1.29- 2.29s  traffic_light
+  vehicle_5  NS      2.02s  2.62- 3.62s  traffic_light
+  vehicle_6  EW      0.60s  1.35- 2.35s  traffic_light
+
+  phase changes            : 2
+  vehicles that waited     : 5 ['vehicle_2', 'vehicle_3', 'vehicle_4', 'vehicle_5', 'vehicle_6']
+  overlaps between axes    : 0
+  verified inbound         : 18/18
+  senders seen by control  : ['vehicle_1@fleet', 'vehicle_2@fleet', 'vehicle_3@fleet', 'vehicle_4@fleet', 'vehicle_5@fleet', 'vehicle_6@fleet']
+  senders seen by the fleet: ['traffic_light_1@control']
+  intruder: sent 36, refused 24, crossings caused 0
+  anonymous: sent 24, refused 24, crossings caused 0
+
+  [OK ] E1. the channel is experimento2's, and there is no copy in experimento3
+  [OK ] E2. no protocol identifier inside the agents
+  [OK ] E3. every vehicle crossed, released by the real traffic light
+  [OK ] E4. no instant with conflicting axes crossing together
+  [OK ] E4'. there was real contention: phase change and a vehicle held at red
+  [OK ] E5. every crossing between the systems arrived as 'verified'
+  [OK ] E5'. each system tells the other's senders apart by the right name
+  [OK ] E5''. the intruder sent, was refused, and made nobody cross
+  [OK ] E5'''. its releases with no sender were sent, refused, and made nobody cross
+
+==============================================================================
+VERDICT: ALL OK
+
+Two MASPY systems, in separate processes, cooperate at an intersection speaking
+only MASPY's native API. The boundary that links them is the same file as C1.
+
+Boundary report: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento3\logs\validate_20261114_112218\boundary_report.txt

@@ -1,0 +1,22 @@
+=== registered files checked: 18 OK (2026-11-13 21:57:03)
+=== ATTEMPT 1 start 21:57:03 (concluded so far: 0)
+=== ATTEMPT 1 result 22:06:38: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 2 start 22:08:38 (concluded so far: 1)
+=== ATTEMPT 2 result 22:17:51: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 3 start 22:19:51 (concluded so far: 2)
+=== ATTEMPT 3 result 22:28:33: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 4 start 22:30:33 (concluded so far: 3)
+=== ATTEMPT 4 result 22:39:20: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 5 start 22:41:21 (concluded so far: 4)
+=== ATTEMPT 5 result 22:52:02: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 6 start 22:54:02 (concluded so far: 5)
+=== ATTEMPT 6 result 23:03:14: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 7 start 23:05:14 (concluded so far: 6)
+=== ATTEMPT 7 result 23:13:28: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 8 start 23:15:28 (concluded so far: 7)
+=== ATTEMPT 8 result 23:23:39: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 9 start 23:25:39 (concluded so far: 8)
+=== ATTEMPT 9 result 23:33:51: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 10 start 23:35:51 (concluded so far: 9)
+=== ATTEMPT 10 result 23:46:00: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== SERIES SESSION FINISHED 23:46:00: 10 concluded

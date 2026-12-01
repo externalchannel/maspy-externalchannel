@@ -1,0 +1,1417 @@
+=== registered files checked: 18 OK (2026-11-13 21:57:03)
+=== ATTEMPT 1 start 21:57:03 (concluded so far: 0)
+==============================================================================
+  SERIES RUN - attempt 1
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-01
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 28896)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 23288)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 28776)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 15144)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-01\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-01\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+      ... waiting for the denial of the ticket (239 s left)
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+      ... waiting for the refusal and the re-deliberation (239 s left)
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+      ... waiting for the incident to be dispatched (239 s left)
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the incident to be dispatched (239 s left)
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the end of the incident (239 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T01:06:31.413991+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-01\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-01
+End mark: 2026-11-14T01:06:31.413991+00:00
+=== ATTEMPT 1 result 22:06:38: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 2 start 22:08:38 (concluded so far: 1)
+==============================================================================
+  SERIES RUN - attempt 2
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-02
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 28056)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 6104)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 26000)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 10996)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-02\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-02\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+      ... waiting for the denial of the ticket (239 s left)
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+      ... waiting for the incident to be dispatched (239 s left)
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the incident to be dispatched (239 s left)
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+      ... waiting for the refusal and the re-deliberation (239 s left)
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the incident to be dispatched (239 s left)
+      ... waiting for the end of the incident (239 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T01:17:44.703562+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-02\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-02
+End mark: 2026-11-14T01:17:44.703562+00:00
+=== ATTEMPT 2 result 22:17:51: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 3 start 22:19:51 (concluded so far: 2)
+==============================================================================
+  SERIES RUN - attempt 3
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-03
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 11760)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 29416)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 3556)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 20112)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-03\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-03\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+      ... waiting for the refusal and the re-deliberation (239 s left)
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the incident to be dispatched (239 s left)
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the incident to be dispatched (239 s left)
+      ... waiting for the end of the incident (239 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T01:28:25.322549+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-03\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-03
+End mark: 2026-11-14T01:28:25.322549+00:00
+=== ATTEMPT 3 result 22:28:33: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 4 start 22:30:33 (concluded so far: 3)
+==============================================================================
+  SERIES RUN - attempt 4
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-04
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 3140)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 14904)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 11856)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 12852)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-04\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-04\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+      ... waiting for the denial of the ticket (239 s left)
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+      ... waiting for the incident to be dispatched (239 s left)
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+      ... waiting for the refusal and the re-deliberation (239 s left)
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+      ... waiting for the incident to be dispatched (239 s left)
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the end of the incident (239 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T01:39:12.704772+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-04\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-04
+End mark: 2026-11-14T01:39:12.704772+00:00
+=== ATTEMPT 4 result 22:39:20: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 5 start 22:41:21 (concluded so far: 4)
+==============================================================================
+  SERIES RUN - attempt 5
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-05
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 13932)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 25864)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 22700)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 11896)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-05\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-05\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+      ... waiting for the denial of the ticket (239 s left)
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+      ... waiting for the refusal and the re-deliberation (239 s left)
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+      ... waiting for the incident to be dispatched (239 s left)
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+      ... waiting for the refusal and the re-deliberation (239 s left)
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the incident to be dispatched (239 s left)
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T01:51:55.661215+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-05\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-05
+End mark: 2026-11-14T01:51:55.661215+00:00
+=== ATTEMPT 5 result 22:52:02: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 6 start 22:54:02 (concluded so far: 5)
+==============================================================================
+  SERIES RUN - attempt 6
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-06
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 23620)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 20832)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 6892)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 6104)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-06\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-06\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+      ... waiting for the denial of the ticket (239 s left)
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+      ... waiting for the incident to be dispatched (239 s left)
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the end of the incident (239 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T02:03:08.025645+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-06\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-06
+End mark: 2026-11-14T02:03:08.025645+00:00
+=== ATTEMPT 6 result 23:03:14: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 7 start 23:05:14 (concluded so far: 6)
+==============================================================================
+  SERIES RUN - attempt 7
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-07
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 28496)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 27052)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 19628)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 28100)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-07\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-07\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+      ... waiting for the incident to be dispatched (239 s left)
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the end of the incident (239 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T02:13:22.094570+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-07\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-07
+End mark: 2026-11-14T02:13:22.094570+00:00
+=== ATTEMPT 7 result 23:13:28: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 8 start 23:15:28 (concluded so far: 7)
+==============================================================================
+  SERIES RUN - attempt 8
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-08
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 19860)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 29008)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 26364)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 28592)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-08\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-08\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+      ... waiting for the denial of the ticket (239 s left)
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+      ... waiting for the refusal and the re-deliberation (239 s left)
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the end of the incident (239 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T02:23:33.449102+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-08\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-08
+End mark: 2026-11-14T02:23:33.449102+00:00
+=== ATTEMPT 8 result 23:23:39: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 9 start 23:25:39 (concluded so far: 8)
+==============================================================================
+  SERIES RUN - attempt 9
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-09
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 4032)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 29200)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 15880)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 29660)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-09\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-09\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+      ... waiting for the denial of the ticket (239 s left)
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the end of the incident (239 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T02:33:45.457655+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-09\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-09
+End mark: 2026-11-14T02:33:45.457655+00:00
+=== ATTEMPT 9 result 23:33:51: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== ATTEMPT 10 start 23:35:51 (concluded so far: 9)
+==============================================================================
+  SERIES RUN - attempt 10
+  folder : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-10
+  code   : channel sha256 81f6cee5 (no git; scenario hashes in run.json)
+==============================================================================
+
+[1/5] JaCaMo
+  started jacamo (pid 28268)
+  jacamo-rest listening on 8080
+
+[2/5] JADE
+ok: {'ca': 'C:\\Users\\user\\.maspy\\mtp_ca\\ca_cert.pem', 'maspy_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_cert.pem', 'maspy_key': 'C:\\Users\\user\\.maspy\\mtp_ca\\maspy_key.pem', 'jade_cert': 'C:\\Users\\user\\.maspy\\mtp_ca\\jade_cert.pem', 'jade_flags': ['-conf', 'C:\\Users\\user\\.maspy\\secrets\\jade_mtp_https.properties']}
+  started jade (pid 4392)
+  JADE provider ready (HTTP-MTP https): True
+
+[3/5] MASPY coordinator
+  started coordinator (pid 5600)
+  coordinator listening on 9200
+
+[4/5] SPADE field team
+  started spade (pid 3364)
+  first availability announcement delivered over XMPP: True
+
+[5/5] driver
+==============================================================================
+  SERIES DRIVER - 14 texts, 15 phases (docs/series-protocol.md)
+  boundary log: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-10\boundary_log.jsonl
+  plan trace  : C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-10\plan_trace.jsonl
+==============================================================================
+
+PHASE  1 - T1 before the electrician: denied and held
+    POST /call "There is a branch touching the wiring in the central square." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0001
+
+PHASE  2 - electrician on shift: reassessment, authorization, Plan B medium
+    electrician on shift -> 200
+      ... waiting for the authorization after the electrician (239 s left)
+      ... waiting for the end of the first incident (239 s left)
+
+PHASE  3 - N1 not an incident
+    POST /call "good morning, what are your opening hours?" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  4 - T2 Plan A (team idle)
+    POST /call "There is a fallen pole blocking the main street of the city." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0003
+      ... waiting for the incident to be dispatched (239 s left)
+
+PHASE  5 - T3 while the team is busy: refusal and re-deliberation
+    POST /call "The wiring near the school is throwing sparks." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0004
+
+PHASE  6 - T4 with the team believed unavailable: Plan B high
+    POST /call "The city center has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0005
+
+PHASE  7 - N2 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "thank you for yesterday's service, you were very quick" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE  8 - T5 Plan B low
+    POST /call "The street lights on the main avenue are flickering." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0007
+      ... waiting for the end of the incident (239 s left)
+
+PHASE  9 - T6 Plan A, to the end
+    POST /call "A car hit a pole and it fell onto the avenue." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0008
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+PHASE 10 - T7 Plan A (team idle)
+    POST /call "A transformer is on fire." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0009
+
+PHASE 11 - T8 while the team is busy: refusal and re-deliberation
+    POST /call "The city hospital has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0010
+
+PHASE 12 - T9 with the team believed unavailable: Plan B high
+    POST /call "The whole city has no power supply." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0011
+
+PHASE 13 - N3 not an incident, after the team's job
+      ... waiting for the team's job to end (239 s left)
+      ... waiting for the team's job to end (209 s left)
+      ... waiting for the team's job to end (179 s left)
+      ... waiting for the team's job to end (149 s left)
+    POST /call "my electricity bill came out very expensive this month, I want to dispute it" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 14 - N4 not an incident
+    POST /call "I want to transfer the account to my name" -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> not_an_incident
+
+PHASE 15 - T10 Plan A, to the end
+    POST /call "A truck tore down the power lines." -> 202
+      ... waiting for the call to become a ticket or be refused (239 s left)
+      -> INC-0014
+      ... waiting for the incident to be dispatched (239 s left)
+      ... waiting for the end of the incident (239 s left)
+      ... waiting for the end of the incident (209 s left)
+      ... waiting for the end of the incident (179 s left)
+      ... waiting for the end of the incident (149 s left)
+
+CLOSING
+    incidents: 10; all final: True
+    waiting 35 s (one announcement cycle)
+END MARK 2026-11-14T02:45:53.981976+00:00
+
+SUMMARY
+  phases with a timeout: 0
+  summary: C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-10\driver.json
+
+Stopping the platforms
+  stopped spade
+  stopped coordinator
+  stopped jade
+  stopped jacamo
+
+Done. Records in C:\Users\user\Desktop\Mestrado\maspy-externalchannel-nativo\experimento2\docs\evidence\series-20261113\run-10
+End mark: 2026-11-14T02:45:53.981976+00:00
+=== ATTEMPT 10 result 23:46:00: concluded | criteria met True | coverage 7/7 | received 50 without outcome 0 | link met 50 not met 0 | Gemini failures 0 other-model 0 | plans 7 | JACAMO_IP 10.0.0.171 | hashes as registered True | runner exit 0
+=== SERIES SESSION FINISHED 23:46:00: 10 concluded

@@ -1,0 +1,33 @@
+# Python dependencies of the intersection scenario.
+# Versions used in the validation, with Python 3.13.2.
+#
+#     pip install -r requirements.txt
+#
+# There are only two because this scenario uses no Java, JaCaMo, SPADE, JADE or
+# Gemini: it is two MASPY systems talking, and the boundary between them.
+#
+# WARNING: on PyPI, `maspy` is a PROTEOMICS library, unrelated to agents; the BDI
+# framework is `maspy-ml`. Both install into the same folder and overwrite each
+# other. If `from maspy import Agent` fails, that is why — `pip uninstall maspy`,
+# then `pip install --force-reinstall --no-deps maspy-ml` (a plain install is not
+# enough: the uninstall takes maspy/__init__.py with it). incidents/requirements.txt has the long
+# explanation in its own requirements.txt.
+maspy-ml==2026.5.13
+
+# The boundary: the ExternalChannel's inbound HTTP server and outbound POST.
+aiohttp==3.13.5
+
+# ------------------------------------------------------------------------------
+# The dependency pip does NOT resolve
+# ------------------------------------------------------------------------------
+# The ExternalChannel is not here. intersection imports the one in incidents,
+# which must be in the SAME parent folder:
+#
+#       incidents/Maspy/external_channel.py   <- the channel lives here
+#       intersection/                         <- and this one imports it from there
+#
+# It is not carelessness: it is the central claim of the thesis. One component gives
+# MASPY interoperability in more than one scenario, and a copy would weaken that at
+# the first fix, when the two diverged. `shared_channel.py` is the only file here
+# that knows where the channel lives, and `validate.py` prints the path, the sha256
+# and the commit of what actually ran.

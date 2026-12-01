@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExternalChannel Monitor</title>
+     page still works, unstyled. -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+  /* Minimal fallback so the page stays readable without the CDN. */
+  body { font-family: system-ui, sans-serif; }
+  pre { white-space: pre-wrap; word-break: break-word; }
+  .edge-label { font: 11px system-ui, sans-serif; }
+  .node-label { font: 600 12px system-ui, sans-serif; }
+  .node-sub { font: 10px system-ui, sans-serif; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<header class="bg-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center gap-4">
+    <div class="flex-1 min-w-[16rem]">
+      <h1 class="text-xl font-semibold">ExternalChannel Monitor</h1>
+      <p class="text-slate-300 text-sm">What crossed the MASPY boundary, message by message.
+        Read-only replay of archived boundary logs.</p>
+    </div>
+    <div id="live-badge" class="hidden text-xs">
+      <span id="live-dot" class="inline-block w-2 h-2 rounded-full bg-slate-400 mr-1"></span>
+      <span id="live-text">live</span>
+      <div id="live-folder" class="text-slate-400 max-w-xs truncate"></div>
+    </div>
+    <label class="cursor-pointer bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium px-4 py-2 rounded">
+      Open run folder
+      <input id="pick-folder" type="file" webkitdirectory directory multiple class="hidden">
+    </label>
+    <label class="cursor-pointer bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium px-4 py-2 rounded">
+      Open files
+      <input id="pick-files" type="file" multiple accept=".jsonl,.json" class="hidden">
+    </label>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+  <section id="empty" class="bg-white border border-dashed border-slate-300 rounded-lg p-10 text-center">
+    <p class="text-lg font-medium">Open a run to replay it.</p>
+    <p class="text-slate-500 text-sm mt-2">Choose a run folder, or drop its files here:</p>
+    <ul class="text-slate-500 text-sm mt-2 space-y-1">
+      <li><b>Incident scenario</b>: <code>incidents/docs/evidence/series-&lt;date&gt;/run-NN/</code>
+        (boundary_log.jsonl, plan_trace.jsonl, run.json)</li>
+      <li><b>Crossing scenario</b>: <code>intersection/evidence/validation-&lt;date&gt;/</code>
+        (log_control.jsonl, log_fleet.jsonl, log_intruder.jsonl)</li>
+    </ul>
+    <p class="text-slate-400 text-xs mt-4">Files are read in the browser only. Nothing is uploaded.</p>
+    <p id="live-waiting" class="hidden text-indigo-700 text-sm mt-4">Live mode: waiting for a boundary log
+      in the watched folder. Start the scenario.</p>
+  </section>
+
+  <div id="report" class="hidden space-y-6">
+
+    <section class="bg-white rounded-lg shadow-sm p-4">
+      <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+        <h2 class="text-lg font-semibold" id="run-title">Run</h2>
+        <div id="run-meta" class="text-sm text-slate-500 flex flex-wrap gap-x-4"></div>
+      </div>
+      <div id="files" class="text-xs text-slate-400 mt-2"></div>
+      <div id="warnings" class="mt-2 space-y-1"></div>
+    </section>
+
+    <section id="cards" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3"></section>
+
+    <section id="queues-section" class="hidden bg-white rounded-lg shadow-sm p-4">
+      <h3 class="font-semibold">Channels right now</h3>
+      <p class="text-xs text-slate-500">Polled every second from each channel's <code>GET /info</code>,
+        at the port the channel declared in its log.</p>
+      <div id="queues" class="mt-2 grid md:grid-cols-3 gap-3"></div>
+    </section>
+
+    <section class="grid lg:grid-cols-5 gap-6">
+      <div id="topology-panel" class="lg:col-span-3 bg-white rounded-lg shadow-sm p-4">
+        <h3 class="font-semibold">Topology</h3>
+        <p class="text-xs text-slate-500">MASPY processes (indigo) and the peers they talked to.
+          Counts come from the boundary logs; a dashed line did not go through the ExternalChannel.</p>
+        <div class="mt-2"><svg id="topology" class="w-full" style="max-height: 420px" viewBox="0 0 760 460" role="img"
+             aria-label="Topology of the run"></svg></div>
+      </div>
+      <div id="agents-panel" class="lg:col-span-2 bg-white rounded-lg shadow-sm p-4 self-start">
+        <h3 class="font-semibold">Agents</h3>
+        <p class="text-xs text-slate-500">MASPY agents seen at the boundary.</p>
+        <div id="agents" class="mt-2 overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-lg shadow-sm p-4">
+      <h3 class="font-semibold">Channels</h3>
+      <p class="text-xs text-slate-500">Configuration each ExternalChannel declared when it started
+        (lifecycle events): inbound routes and outbound destinations.</p>
+      <div id="channels" class="mt-3 space-y-4"></div>
+    </section>
+
+    <section class="bg-white rounded-lg shadow-sm p-4">
+      <div class="flex flex-wrap items-end gap-3">
+        <div class="flex-1 min-w-[12rem]">
+          <h3 class="font-semibold">Messages across the boundary</h3>
+          <p class="text-xs text-slate-500">One row per crossing. Click a row to see its four stages.</p>
+        </div>
+        <select id="f-kind" class="border rounded px-2 py-1 text-sm">
+          <option value="all">All</option>
+          <option value="in">Inbound</option>
+          <option value="out">Outbound</option>
+          <option value="problem">Refused / failed / deadline</option>
+        </select>
+        <select id="f-proc" class="border rounded px-2 py-1 text-sm"></select>
+        <select id="f-peer" class="border rounded px-2 py-1 text-sm"></select>
+        <input id="f-text" type="search" placeholder="Search (e.g. INC-0004)"
+               class="border rounded px-2 py-1 text-sm w-48">
+        <label class="text-sm flex items-center gap-1"><input id="f-newest" type="checkbox"> Newest first</label>
+      </div>
+      <div id="count" class="text-xs text-slate-500 mt-2"></div>
+      <div class="mt-2 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-left text-xs text-slate-500 border-b">
+            <tr><th class="py-1 pr-2">Time</th><th class="pr-2">+s</th><th class="pr-2">Process</th>
+                <th class="pr-2"></th><th class="pr-2">Peer</th><th class="pr-2">Message</th><th class="pr-2">Outcome</th>
+                <th id="th-plan" class="hidden">Plan started</th></tr>
+          </thead>
+          <tbody id="timeline"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="gemini-section" class="hidden bg-white rounded-lg shadow-sm p-4">
+      <h3 class="font-semibold">Language model calls</h3>
+      <p class="text-xs text-slate-500">From plan_trace.jsonl. These calls go straight from the
+        scenario to the Gemini API over HTTPS; they do <b>not</b> cross the ExternalChannel.</p>
+      <div id="gemini" class="mt-2 overflow-x-auto"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 pb-8 text-xs text-slate-400">
+  Read-only. The monitor shows the same logs the analysis reads; it never replaces them.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

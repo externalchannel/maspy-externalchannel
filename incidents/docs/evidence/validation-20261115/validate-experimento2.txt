@@ -1,0 +1,108 @@
+start 2026-11-15 21:25:42 -0300
+==============================================================================
+  VALIDATION PROTOCOL -- scenario C1
+  properties: P1, P2, P3, P4, P5, P7, P8, P9, P10, P11, P13, P14, P15, P16, P17, P18
+  batteries : 19  (may take a few minutes)
+==============================================================================
+
+  running measure_coupling.py ...
+    OK   0 protocol identifiers in the agent  (0s)
+
+  running checks_phase4.py ...
+    OK   2/2 Phase 4 criteria  (20s)
+
+  running check_urgency.py ...
+    OK   5 checks  (18s)
+
+  running check_exclusivity.py ...
+    OK   6 checks  (55s)
+
+  running check_pending.py ...
+    OK   8 checks  (9s)
+
+  running check_inputs.py ...
+    OK   6 checks  (37s)
+
+  running check_encoding_profiles.py ...
+    OK   11 checks  (12s)
+
+  running check_transport.py ...
+    OK   11 checks  (12s)
+
+  running check_free_text_input.py ...
+    OK   8 checks  (28s)
+
+  running check_structural_coherence.py ...
+    OK   8 checks  (22s)
+
+  running check_queue_saturation.py ...
+    OK   10 checks  (32s)
+
+  running check_sender_authenticity.py ...
+    OK   13 checks  (25s)
+
+  running check_multiprocess.py ...
+    OK   8 checks  (15s)
+
+  running check_refusal_log.py ...
+    OK   21 checks  (5s)
+
+  running check_inbound_goal.py ...
+    OK   8 checks  (6s)
+
+  running check_deadline.py ...
+    OK   13 checks  (17s)
+
+  running check_outcomes.py ...
+    OK   14 checks  (12s)
+
+  running check_lifecycle.py ...
+    OK   9 checks  (8s)
+
+  running check_native_transports.py ...
+    OK   28 checks  (43s)
+
+==============================================================================
+  RESULT PER PROPERTY
+------------------------------------------------------------------------------
+  [OK ] P1  Independence of the BDI logic from the external platform
+          ok  measure_coupling.py              0 protocol identifiers in the agent
+          ok  checks_phase4.py                 2/2 Phase 4 criteria
+  [OK ] P2  Preservation of BDI deliberation in the face of external information
+          ok  check_urgency.py                 5 checks
+          ok  check_exclusivity.py             6 checks
+          ok  check_pending.py                 8 checks
+          ok  check_inputs.py                  6 checks
+  [OK ] P3  Encoding heterogeneity without changing the agent
+          ok  check_encoding_profiles.py       11 checks
+  [OK ] P4  Transport replacement without changing the logic
+          ok  check_transport.py               11 checks
+  [OK ] P5  Traceability of cross-platform interaction
+          ok  check_encoding_profiles.py       11 checks
+          ok  check_transport.py               11 checks
+  [OK ] P7  A message that is not an incident produces no action in the world
+          ok  check_free_text_input.py         8 checks
+  [OK ] P8  An inconsistent structure does not tie up the standby team
+          ok  check_structural_coherence.py    8 checks
+  [OK ] P9  Queue saturation is declared, not silent
+          ok  check_queue_saturation.py        10 checks
+  [OK ] P10  Sender authenticity, beyond the channel token
+          ok  check_sender_authenticity.py     13 checks
+  [OK ] P11  MASPY systems in separate processes interoperate with identity and authenticity
+          ok  check_multiprocess.py            8 checks
+  [OK ] P13  Every refusal by the boundary is declared and logged
+          ok  check_refusal_log.py             21 checks
+  [OK ] P14  An external message produces a goal that fires a plan through the native mechanism
+          ok  check_inbound_goal.py            8 checks
+  [OK ] P15  A declared reply deadline is kept: a missing reply reaches the agent as no_reply, and a refused reply does not end the wait
+          ok  check_deadline.py                13 checks
+  [OK ] P16  Every accepted message reaches one recorded outcome, also when the delivery fails and when the channel stops
+          ok  check_outcomes.py                14 checks
+  [OK ] P17  Starting and stopping the channel are explicit and leave nothing running
+          ok  check_lifecycle.py               9 checks
+  [OK ] P18  The platforms' own transports (JADE HTTP-MTP, SPADE XMPP) carry the boundary's messages: route by metadata, conversation kept, transport identity only when proven (exp2_nativo, A4)
+          ok  check_native_transports.py       28 checks
+==============================================================================
+  VERDICT: PROTOCOL MET
+exit=0
+end 2026-11-15 21:32:00 -0300

@@ -1,0 +1,14 @@
+[team_alpha] Field team started (native SPADE messaging).
+[team_alpha] Availability announced to maspy@localhost
+[team_alpha] Reaffirming availability every 30s while free.
+[team_alpha] Delegation accepted [INC-0005]: incident_id=INC-0005;is_incident=True;type=power_outage;location=city center;description=The city center has no power supply.;urgency=high
+[team_alpha] [INC-0005] Executing (simulated, 120s)...
+[team_alpha] [INC-0005] Execution completed.
+[team_alpha] [INC-0005] Completion reported
+[team_alpha] Availability announced to maspy@localhost
+[team_alpha] Delegation accepted [INC-0009]: incident_id=INC-0009;is_incident=True;type=power_outage;location=;description=A transformer is on fire.;urgency=high
+[team_alpha] [INC-0009] Executing (simulated, 120s)...
+[team_alpha] [INC-0010] REFUSED - busy with INC-0009
+[team_alpha] [INC-0009] Execution completed.
+[team_alpha] [INC-0009] Completion reported
+[team_alpha] Availability announced to maspy@localhost

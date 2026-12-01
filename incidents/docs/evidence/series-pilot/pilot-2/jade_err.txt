@@ -1,0 +1,34 @@
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:\tmp\uds
+nov. 11, 2026 11:36:45 AM jade.core.Runtime beginContainer
+INFO: ----------------------------------
+    This is JADE 4.3.3 - revision 6726 of 2014/12/09 09:33:02
+    downloaded in Open Source, under LGPL restrictions,
+    at http://jade.tilab.com/
+----------------------------------------
+nov. 11, 2026 11:36:45 AM jade.imtp.leap.LEAPIMTPManager initialize
+INFO: Listening for intra-platform commands on address:
+- jicp://127.0.0.1:1099
+
+nov. 11, 2026 11:36:45 AM jade.core.BaseService init
+INFO: Service jade.core.management.AgentManagement initialized
+nov. 11, 2026 11:36:45 AM jade.core.BaseService init
+INFO: Service jade.core.messaging.Messaging initialized
+nov. 11, 2026 11:36:45 AM jade.core.BaseService init
+INFO: Service jade.core.resource.ResourceManagement initialized
+nov. 11, 2026 11:36:45 AM jade.core.BaseService init
+INFO: Service jade.core.mobility.AgentMobility initialized
+nov. 11, 2026 11:36:45 AM jade.core.BaseService init
+INFO: Service jade.core.event.Notification initialized
+nov. 11, 2026 11:36:45 AM jade.mtp.http.HTTPServer <init>
+INFO: HTTP-MTP Using XML parser com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl$JAXPSAXParser
+nov. 11, 2026 11:36:45 AM jade.core.messaging.MessagingService boot
+INFO: MTP addresses:
+https://127.0.0.1:7778/acc
+nov. 11, 2026 11:36:45 AM jade.core.AgentContainerImpl joinPlatform
+INFO: --------------------------------------
+Agent container Main-Container@127.0.0.1 is ready.
+--------------------------------------------
+nov. 11, 2026 11:42:21 AM jade.mtp.http.KeepAlive$KAConnection close
+WARNING: Exception while closing KA connection: java.net.SocketException: Connection or outbound has closed
+nov. 11, 2026 11:44:34 AM jade.mtp.http.KeepAlive$KAConnection close
+WARNING: Exception while closing KA connection: java.net.SocketException: Connection or outbound has closed

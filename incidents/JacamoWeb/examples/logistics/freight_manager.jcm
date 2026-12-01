@@ -1,0 +1,14 @@
+/* Project: Interoperable Freight Manager */
+
+mas freight_manager {
+
+    agent zip_lookup : examples/logistics/zip_lookup.asl
+    agent negotiator : examples/logistics/negotiator.asl
+
+    workspace main {
+        artifact zipApi: BrasilApiCepClient
+    }
+
+    // Enables REST communication on port 8080
+    platform: jacamo.rest.JCMRest("--rest-port 8080 --cors true")
+}

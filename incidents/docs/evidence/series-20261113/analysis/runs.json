@@ -1,0 +1,4472 @@
+[
+  {
+    "folder": "run-01",
+    "attempt": "1",
+    "pilot": false,
+    "started_local": "2026-11-13T21:57:10",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T01:06:31.413991+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 5,
+      "SPADE -> MASPY": 5,
+      "MASPY -> JADE": 7,
+      "JADE -> MASPY": 14
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_spade_availability",
+        "I42": "receive_call_text",
+        "I44": "receive_authorization",
+        "I46": "receive_spade_completion",
+        "I47": "receive_spade_availability",
+        "I48": "receive_call_text",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_jade_proposal",
+        "I78": "receive_jade_completion",
+        "I79": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 6,
+        "out": 5,
+        "in_reply": 5
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 7,
+        "in_reply": 14
+      },
+      "other": {
+        "out": 7
+      }
+    },
+    "announcements": 6,
+    "queue_ms": [
+      0.16,
+      0.167,
+      0.179,
+      0.191,
+      0.317,
+      0.154,
+      0.164,
+      0.188,
+      0.203,
+      0.175,
+      0.257,
+      0.295,
+      0.359,
+      0.151,
+      0.132,
+      0.19,
+      0.18,
+      0.165,
+      0.201,
+      0.166,
+      0.172,
+      0.167,
+      0.189,
+      0.171,
+      0.18,
+      0.144,
+      0.123,
+      0.163,
+      0.156,
+      0.136,
+      0.134,
+      0.151,
+      0.113,
+      0.155,
+      0.182,
+      0.182,
+      0.135,
+      0.123,
+      0.177,
+      0.13,
+      0.128,
+      0.126,
+      0.161,
+      0.179,
+      0.136,
+      0.141,
+      0.148,
+      0.149,
+      0.153,
+      0.145
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "field_team": {
+        "sent to xmpp server": 5
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 2931,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 3.7
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1217,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1576,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.5
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1371,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 2.4
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1447,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1433,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1088,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 2.0
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1359,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.4
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1272,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.3
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1226,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1189,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "the whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1162,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1253,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1241,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "medium",
+        "paths": [
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 1
+  },
+  {
+    "folder": "run-02",
+    "attempt": "2",
+    "pilot": false,
+    "started_local": "2026-11-13T22:08:45",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T01:17:44.703562+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 5,
+      "SPADE -> MASPY": 5,
+      "MASPY -> JADE": 7,
+      "JADE -> MASPY": 14
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I43": "receive_authorization",
+        "I45": "receive_spade_completion",
+        "I46": "receive_spade_availability",
+        "I47": "receive_spade_availability",
+        "I48": "receive_call_text",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_jade_proposal",
+        "I78": "receive_jade_completion",
+        "I79": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 6,
+        "out": 5,
+        "in_reply": 5
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 7,
+        "in_reply": 14
+      },
+      "other": {
+        "out": 7
+      }
+    },
+    "announcements": 6,
+    "queue_ms": [
+      0.154,
+      0.188,
+      0.232,
+      0.278,
+      0.265,
+      0.175,
+      0.157,
+      0.142,
+      0.199,
+      0.151,
+      0.237,
+      0.2,
+      0.229,
+      0.173,
+      0.217,
+      0.178,
+      0.153,
+      0.168,
+      0.147,
+      0.21,
+      0.186,
+      0.142,
+      0.19,
+      0.151,
+      0.123,
+      0.119,
+      0.16,
+      0.15,
+      0.113,
+      0.12,
+      0.113,
+      0.171,
+      0.107,
+      0.183,
+      0.2,
+      0.169,
+      0.157,
+      0.117,
+      0.174,
+      0.135,
+      0.147,
+      0.143,
+      0.122,
+      0.12,
+      0.148,
+      0.108,
+      0.173,
+      0.151,
+      0.126,
+      0.156
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "field_team": {
+        "sent to xmpp server": 5
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1347,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 4.1
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1293,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1304,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1541,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 2.1
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1383,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1203,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1218,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1346,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1184,
+        "is_incident": true,
+        "type": "transformer_fire",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1322,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 2.0
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1202,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "The whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1326,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1975,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1293,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "medium",
+        "paths": [
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 2
+  },
+  {
+    "folder": "run-03",
+    "attempt": "3",
+    "pilot": false,
+    "started_local": "2026-11-13T22:19:58",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T01:28:25.322549+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 5,
+      "SPADE -> MASPY": 5,
+      "MASPY -> JADE": 7,
+      "JADE -> MASPY": 14
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I43": "receive_authorization",
+        "I45": "receive_spade_completion",
+        "I46": "receive_spade_availability",
+        "I47": "receive_spade_availability",
+        "I48": "receive_call_text",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_jade_proposal",
+        "I78": "receive_jade_completion",
+        "I79": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 6,
+        "out": 5,
+        "in_reply": 5
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 7,
+        "in_reply": 14
+      },
+      "other": {
+        "out": 7
+      }
+    },
+    "announcements": 6,
+    "queue_ms": [
+      0.138,
+      0.125,
+      0.141,
+      0.178,
+      0.168,
+      0.155,
+      0.146,
+      0.137,
+      0.185,
+      0.161,
+      0.188,
+      0.206,
+      0.205,
+      0.101,
+      0.104,
+      0.145,
+      0.167,
+      0.151,
+      0.126,
+      0.124,
+      0.144,
+      0.112,
+      0.136,
+      0.147,
+      0.108,
+      0.132,
+      0.152,
+      0.149,
+      0.169,
+      0.135,
+      0.126,
+      0.19,
+      0.111,
+      0.148,
+      0.14,
+      0.162,
+      0.113,
+      0.128,
+      0.188,
+      0.161,
+      0.143,
+      0.445,
+      0.302,
+      0.192,
+      0.228,
+      0.174,
+      0.156,
+      0.187,
+      0.157,
+      0.128
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "field_team": {
+        "sent to xmpp server": 5
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1079,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 3.5
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1287,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1255,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.3
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1278,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 2.3
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1159,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "the city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1557,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1192,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1414,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1149,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.3
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1176,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1193,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "The whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1678,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1627,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1412,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "medium",
+        "paths": [
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 3
+  },
+  {
+    "folder": "run-04",
+    "attempt": "4",
+    "pilot": false,
+    "started_local": "2026-11-13T22:30:39",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T01:39:12.704772+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 5,
+      "SPADE -> MASPY": 5,
+      "MASPY -> JADE": 7,
+      "JADE -> MASPY": 14
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I43": "receive_authorization",
+        "I45": "receive_spade_completion",
+        "I46": "receive_spade_availability",
+        "I47": "receive_spade_availability",
+        "I48": "receive_call_text",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_jade_proposal",
+        "I78": "receive_jade_completion",
+        "I79": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 6,
+        "out": 5,
+        "in_reply": 5
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 7,
+        "in_reply": 14
+      },
+      "other": {
+        "out": 7
+      }
+    },
+    "announcements": 6,
+    "queue_ms": [
+      0.169,
+      0.149,
+      0.181,
+      0.153,
+      0.161,
+      0.181,
+      0.172,
+      0.119,
+      0.193,
+      0.158,
+      0.204,
+      0.228,
+      0.159,
+      0.124,
+      0.158,
+      0.197,
+      0.191,
+      0.128,
+      0.131,
+      0.121,
+      0.094,
+      0.197,
+      0.188,
+      0.143,
+      0.134,
+      0.115,
+      0.137,
+      0.121,
+      0.142,
+      0.145,
+      0.136,
+      0.166,
+      0.118,
+      0.168,
+      0.178,
+      0.159,
+      0.14,
+      0.284,
+      0.161,
+      0.161,
+      0.129,
+      0.117,
+      0.107,
+      0.131,
+      0.136,
+      0.122,
+      0.179,
+      0.148,
+      0.163,
+      0.514
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "field_team": {
+        "sent to xmpp server": 5
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1346,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 3.9
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1743,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1425,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.4
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1282,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 2.0
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1363,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1175,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1192,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1205,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1310,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1249,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "the city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1712,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "The whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1257,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1232,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1187,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "medium",
+        "paths": [
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 4
+  },
+  {
+    "folder": "run-05",
+    "attempt": "5",
+    "pilot": false,
+    "started_local": "2026-11-13T22:41:27",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T01:51:55.661215+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 6,
+      "SPADE -> MASPY": 6,
+      "MASPY -> JADE": 6,
+      "JADE -> MASPY": 12
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I42": "receive_spade_availability",
+        "I44": "receive_authorization",
+        "I46": "receive_spade_completion",
+        "I47": "receive_spade_availability",
+        "I48": "receive_call_text",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_spade_completion",
+        "I77": "receive_spade_availability",
+        "I78": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 7,
+        "out": 6,
+        "in_reply": 6
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 6,
+        "in_reply": 12
+      },
+      "other": {
+        "out": 6
+      }
+    },
+    "announcements": 7,
+    "queue_ms": [
+      0.141,
+      0.155,
+      0.155,
+      0.166,
+      0.187,
+      0.16,
+      0.155,
+      0.109,
+      0.187,
+      0.147,
+      0.178,
+      0.202,
+      0.154,
+      0.193,
+      0.139,
+      0.201,
+      0.182,
+      0.154,
+      0.172,
+      0.14,
+      0.194,
+      0.159,
+      0.192,
+      0.144,
+      0.14,
+      0.206,
+      0.173,
+      0.228,
+      0.146,
+      0.138,
+      0.144,
+      0.167,
+      0.118,
+      0.146,
+      0.15,
+      0.237,
+      0.154,
+      0.127,
+      0.202,
+      0.197,
+      0.15,
+      0.251,
+      0.225,
+      0.113,
+      0.109,
+      0.14,
+      0.138,
+      0.175,
+      0.182,
+      0.134
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 6
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 6
+      },
+      "field_team": {
+        "sent to xmpp server": 6
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1581,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 4.0
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1954,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1072,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.3
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1321,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1356,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1522,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1509,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1551,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.3
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1265,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1147,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 2.0
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1211,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "The whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1451,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1185,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1351,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 5
+  },
+  {
+    "folder": "run-06",
+    "attempt": "6",
+    "pilot": false,
+    "started_local": "2026-11-13T22:54:09",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T02:03:08.025645+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 5,
+      "SPADE -> MASPY": 5,
+      "MASPY -> JADE": 7,
+      "JADE -> MASPY": 14
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I43": "receive_authorization",
+        "I45": "receive_spade_completion",
+        "I46": "receive_spade_availability",
+        "I47": "receive_spade_availability",
+        "I48": "receive_call_text",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_jade_proposal",
+        "I78": "receive_jade_completion",
+        "I79": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 6,
+        "out": 5,
+        "in_reply": 5
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 7,
+        "in_reply": 14
+      },
+      "other": {
+        "out": 7
+      }
+    },
+    "announcements": 6,
+    "queue_ms": [
+      0.121,
+      0.124,
+      0.128,
+      0.198,
+      0.132,
+      0.136,
+      0.176,
+      0.096,
+      0.173,
+      7.69,
+      0.163,
+      0.182,
+      0.1,
+      0.097,
+      0.156,
+      0.144,
+      0.251,
+      0.137,
+      0.104,
+      0.109,
+      0.111,
+      0.147,
+      0.132,
+      0.152,
+      0.16,
+      0.136,
+      0.171,
+      0.184,
+      0.131,
+      0.101,
+      0.1,
+      0.151,
+      0.099,
+      0.13,
+      0.117,
+      0.12,
+      0.148,
+      0.122,
+      0.108,
+      0.107,
+      0.098,
+      0.124,
+      0.109,
+      0.115,
+      0.119,
+      0.097,
+      0.122,
+      0.124,
+      0.118,
+      0.137
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "field_team": {
+        "sent to xmpp server": 5
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1383,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 3.7
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1424,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1155,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1091,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1146,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1653,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1112,
+        "is_incident": true,
+        "type": "street_light",
+        "location": "main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 2.0
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1188,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1375,
+        "is_incident": true,
+        "type": "equipment_failure",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1187,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1770,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "The whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1565,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1103,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1257,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "medium",
+        "paths": [
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 6
+  },
+  {
+    "folder": "run-07",
+    "attempt": "7",
+    "pilot": false,
+    "started_local": "2026-11-13T23:05:20",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T02:13:22.094570+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 5,
+      "SPADE -> MASPY": 5,
+      "MASPY -> JADE": 7,
+      "JADE -> MASPY": 14
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I43": "receive_authorization",
+        "I45": "receive_spade_completion",
+        "I46": "receive_spade_availability",
+        "I47": "receive_call_text",
+        "I48": "receive_spade_availability",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_jade_proposal",
+        "I78": "receive_jade_completion",
+        "I79": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 6,
+        "out": 5,
+        "in_reply": 5
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 7,
+        "in_reply": 14
+      },
+      "other": {
+        "out": 7
+      }
+    },
+    "announcements": 6,
+    "queue_ms": [
+      0.092,
+      0.14,
+      0.136,
+      0.204,
+      0.118,
+      0.127,
+      0.091,
+      0.129,
+      0.192,
+      0.101,
+      0.157,
+      0.132,
+      0.166,
+      0.097,
+      0.118,
+      0.142,
+      0.172,
+      0.113,
+      0.172,
+      0.102,
+      0.112,
+      0.116,
+      0.139,
+      0.1,
+      0.11,
+      0.103,
+      0.134,
+      0.14,
+      0.097,
+      0.147,
+      0.092,
+      0.127,
+      0.098,
+      0.092,
+      0.104,
+      0.107,
+      0.103,
+      0.108,
+      0.09,
+      0.101,
+      0.09,
+      0.09,
+      0.102,
+      0.094,
+      0.14,
+      0.094,
+      0.099,
+      0.115,
+      0.099,
+      0.098
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "field_team": {
+        "sent to xmpp server": 5
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1603,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 3.4
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1119,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1195,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1129,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1043,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1246,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1061,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1055,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1147,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 993,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 984,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "The whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1083,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1192,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1066,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "medium",
+        "paths": [
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 7
+  },
+  {
+    "folder": "run-08",
+    "attempt": "8",
+    "pilot": false,
+    "started_local": "2026-11-13T23:15:34",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T02:23:33.449102+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 5,
+      "SPADE -> MASPY": 5,
+      "MASPY -> JADE": 7,
+      "JADE -> MASPY": 14
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I43": "receive_authorization",
+        "I45": "receive_spade_completion",
+        "I46": "receive_spade_availability",
+        "I47": "receive_spade_availability",
+        "I48": "receive_call_text",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_jade_proposal",
+        "I78": "receive_jade_completion",
+        "I79": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 6,
+        "out": 5,
+        "in_reply": 5
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 7,
+        "in_reply": 14
+      },
+      "other": {
+        "out": 7
+      }
+    },
+    "announcements": 6,
+    "queue_ms": [
+      0.181,
+      0.136,
+      0.202,
+      0.19,
+      0.096,
+      0.127,
+      0.133,
+      0.186,
+      0.147,
+      0.139,
+      0.151,
+      0.131,
+      0.122,
+      0.179,
+      0.116,
+      0.23,
+      0.115,
+      0.157,
+      0.222,
+      0.081,
+      0.136,
+      0.135,
+      0.133,
+      0.099,
+      0.188,
+      0.197,
+      0.101,
+      0.19,
+      0.096,
+      0.143,
+      0.098,
+      0.083,
+      0.081,
+      0.141,
+      0.096,
+      0.103,
+      0.105,
+      0.093,
+      0.14,
+      0.124,
+      0.093,
+      0.109,
+      0.098,
+      0.11,
+      0.097,
+      0.145,
+      0.101,
+      0.103,
+      0.092,
+      0.093
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "field_team": {
+        "sent to xmpp server": 5
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1273,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 3.7
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1496,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1101,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1375,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1508,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.7
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1623,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1142,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.7
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1148,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1537,
+        "is_incident": true,
+        "type": "equipment_failure",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1052,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1305,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "the whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1379,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1053,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1088,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "medium",
+        "paths": [
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 8
+  },
+  {
+    "folder": "run-09",
+    "attempt": "9",
+    "pilot": false,
+    "started_local": "2026-11-13T23:25:45",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T02:33:45.457655+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 5,
+      "SPADE -> MASPY": 5,
+      "MASPY -> JADE": 7,
+      "JADE -> MASPY": 14
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I43": "receive_authorization",
+        "I45": "receive_spade_completion",
+        "I46": "receive_spade_availability",
+        "I47": "receive_call_text",
+        "I48": "receive_spade_availability",
+        "I50": "receive_authorization",
+        "I52": "receive_call_text",
+        "I54": "receive_authorization",
+        "I56": "receive_spade_refusal",
+        "I58": "receive_jade_proposal",
+        "I60": "receive_jade_completion",
+        "I61": "receive_call_text",
+        "I63": "receive_authorization",
+        "I65": "receive_jade_proposal",
+        "I67": "receive_jade_completion",
+        "I68": "receive_spade_completion",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_jade_proposal",
+        "I78": "receive_jade_completion",
+        "I79": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 6,
+        "out": 5,
+        "in_reply": 5
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 7,
+        "in_reply": 14
+      },
+      "other": {
+        "out": 7
+      }
+    },
+    "announcements": 6,
+    "queue_ms": [
+      0.113,
+      0.103,
+      0.192,
+      0.157,
+      0.101,
+      0.107,
+      0.177,
+      0.164,
+      0.17,
+      0.097,
+      0.24,
+      0.108,
+      0.101,
+      0.153,
+      0.159,
+      0.129,
+      0.255,
+      0.153,
+      0.17,
+      0.081,
+      0.171,
+      0.141,
+      0.155,
+      0.097,
+      0.13,
+      0.129,
+      0.126,
+      0.16,
+      0.104,
+      0.107,
+      0.09,
+      0.118,
+      0.104,
+      0.172,
+      0.112,
+      0.119,
+      0.126,
+      0.092,
+      0.095,
+      0.103,
+      0.083,
+      0.107,
+      0.157,
+      0.098,
+      0.097,
+      0.095,
+      0.095,
+      0.097,
+      0.093,
+      0.103
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 7
+      },
+      "field_team": {
+        "sent to xmpp server": 5
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1239,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 3.7
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1062,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1151,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1146,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1587,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "the city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.7
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1125,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1025,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "the main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.7
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1105,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1137,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1124,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1055,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "The whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.7
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1117,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1684,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1768,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "medium",
+        "paths": [
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 9
+  },
+  {
+    "folder": "run-10",
+    "attempt": "10",
+    "pilot": false,
+    "started_local": "2026-11-13T23:35:57",
+    "git_head": null,
+    "git_dirty": false,
+    "channel_sha256": "81f6cee5a4d8b66d71bdc8c23042182f1f79d09efec937a07834dbbd4eac5c1a",
+    "prompt_sha256": "53e0441e5787282aeaa0b770f00c5bff1dfc354e6e29872eda16699f95a66a5d",
+    "end_mark": "2026-11-14T02:45:53.981976+00:00",
+    "coverage": {
+      "operator -> MASPY": 14,
+      "MASPY -> JaCaMo": 10,
+      "JaCaMo -> MASPY": 11,
+      "MASPY -> SPADE": 6,
+      "SPADE -> MASPY": 6,
+      "MASPY -> JADE": 6,
+      "JADE -> MASPY": 12
+    },
+    "coverage_ok": 7,
+    "coverage_missing": [],
+    "treatment": {
+      "received": 50,
+      "refused": 0,
+      "delivered": 50,
+      "discarded": 0,
+      "without_outcome": 0,
+      "without_outcome_list": [],
+      "refusal_reasons": {}
+    },
+    "link": {
+      "met": 50,
+      "not_met": 0,
+      "not_verifiable": 0,
+      "not_met_list": [],
+      "plan_of": {
+        "I1": "receive_spade_availability",
+        "I2": "receive_call_text",
+        "I4": "receive_denial_no_electrician",
+        "I5": "receive_authorization",
+        "I7": "receive_jade_proposal",
+        "I9": "receive_jade_completion",
+        "I10": "receive_call_text",
+        "I11": "receive_call_text",
+        "I13": "receive_authorization",
+        "I15": "receive_call_text",
+        "I17": "receive_authorization",
+        "I19": "receive_spade_refusal",
+        "I21": "receive_jade_proposal",
+        "I23": "receive_jade_completion",
+        "I24": "receive_call_text",
+        "I26": "receive_authorization",
+        "I28": "receive_jade_proposal",
+        "I30": "receive_jade_completion",
+        "I31": "receive_spade_completion",
+        "I32": "receive_spade_availability",
+        "I33": "receive_call_text",
+        "I34": "receive_call_text",
+        "I36": "receive_authorization",
+        "I38": "receive_jade_proposal",
+        "I40": "receive_jade_completion",
+        "I41": "receive_call_text",
+        "I43": "receive_authorization",
+        "I45": "receive_spade_completion",
+        "I46": "receive_spade_availability",
+        "I47": "receive_call_text",
+        "I49": "receive_authorization",
+        "I51": "receive_call_text",
+        "I53": "receive_authorization",
+        "I55": "receive_spade_refusal",
+        "I57": "receive_jade_proposal",
+        "I59": "receive_jade_completion",
+        "I60": "receive_call_text",
+        "I62": "receive_authorization",
+        "I64": "receive_jade_proposal",
+        "I66": "receive_jade_completion",
+        "I67": "receive_spade_completion",
+        "I68": "receive_spade_availability",
+        "I69": "receive_spade_availability",
+        "I70": "receive_call_text",
+        "I71": "receive_call_text",
+        "I72": "receive_call_text",
+        "I74": "receive_authorization",
+        "I76": "receive_spade_completion",
+        "I77": "receive_spade_availability",
+        "I78": "receive_spade_availability"
+      }
+    },
+    "crossings": {
+      "SPADE": {
+        "in_announcement": 7,
+        "out": 6,
+        "in_reply": 6
+      },
+      "operator": {
+        "in_reply": 14
+      },
+      "JaCaMo": {
+        "out": 10,
+        "in_reply": 11
+      },
+      "JADE": {
+        "out": 6,
+        "in_reply": 12
+      },
+      "other": {
+        "out": 6
+      }
+    },
+    "announcements": 7,
+    "queue_ms": [
+      0.13,
+      0.188,
+      0.101,
+      0.147,
+      0.098,
+      0.121,
+      0.146,
+      0.121,
+      0.167,
+      0.161,
+      0.198,
+      0.138,
+      0.159,
+      0.11,
+      0.093,
+      0.132,
+      0.13,
+      0.135,
+      0.143,
+      0.109,
+      0.187,
+      0.192,
+      0.12,
+      0.09,
+      0.149,
+      0.163,
+      0.159,
+      0.233,
+      0.11,
+      0.111,
+      0.131,
+      0.164,
+      0.1,
+      0.094,
+      0.112,
+      0.104,
+      0.115,
+      0.17,
+      0.129,
+      0.154,
+      0.114,
+      0.147,
+      0.12,
+      0.14,
+      0.098,
+      0.099,
+      0.096,
+      0.094,
+      0.114,
+      0.079
+    ],
+    "sends": {
+      "work_order_system": {
+        "HTTP 200": 10
+      },
+      "jade_provider": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 6
+      },
+      "jade_award": {
+        "status 200 (remote ACC accepted; not proof the agent understood)": 6
+      },
+      "field_team": {
+        "sent to xmpp server": 6
+      }
+    },
+    "boundary_events": {},
+    "incidents": [
+      {
+        "text": "There is a branch touching the wiring in the central square.",
+        "key": "INC-0001",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1136,
+        "is_incident": true,
+        "type": "branch_on_wire",
+        "location": "central square",
+        "urgency": "medium",
+        "paths": [
+          "denial, held (D6)",
+          "Plan B medium"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 3.3
+      },
+      {
+        "text": "good morning, what are your opening hours?",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1401,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "There is a fallen pole blocking the main street of the city.",
+        "key": "INC-0003",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1447,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "main street of the city",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The wiring near the school is throwing sparks.",
+        "key": "INC-0004",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1143,
+        "is_incident": true,
+        "type": "exposed_wiring",
+        "location": "near the school",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.9
+      },
+      {
+        "text": "The city center has no power supply.",
+        "key": "INC-0005",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1255,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city center",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "thank you for yesterday's service, you were very quick",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 965,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "The street lights on the main avenue are flickering.",
+        "key": "INC-0007",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1021,
+        "is_incident": true,
+        "type": "street_lighting",
+        "location": "the main avenue",
+        "urgency": "low",
+        "paths": [
+          "Plan B low"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.7
+      },
+      {
+        "text": "A car hit a pole and it fell onto the avenue.",
+        "key": "INC-0008",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1189,
+        "is_incident": true,
+        "type": "damaged_pole",
+        "location": "the avenue",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "A transformer is on fire.",
+        "key": "INC-0009",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1174,
+        "is_incident": true,
+        "type": "transformer_fire",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      },
+      {
+        "text": "The city hospital has no power supply.",
+        "key": "INC-0010",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1143,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "city hospital",
+        "urgency": "high",
+        "paths": [
+          "Plan A",
+          "refusal + re-deliberation (D5)",
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "The whole city has no power supply.",
+        "key": "INC-0011",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1056,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "The whole city",
+        "urgency": "high",
+        "paths": [
+          "Plan B high without standby"
+        ],
+        "handled_by": "JADE",
+        "ticket_to_final_s": 1.8
+      },
+      {
+        "text": "my electricity bill came out very expensive this month, I want to dispute it",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1242,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "I want to transfer the account to my name",
+        "key": null,
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1057,
+        "is_incident": false,
+        "type": "",
+        "location": "",
+        "urgency": "low",
+        "paths": [
+          "not an incident"
+        ],
+        "handled_by": null,
+        "ticket_to_final_s": null
+      },
+      {
+        "text": "A truck tore down the power lines.",
+        "key": "INC-0014",
+        "llm_ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "llm_latency_ms": 1491,
+        "is_incident": true,
+        "type": "power_outage",
+        "location": "",
+        "urgency": "high",
+        "paths": [
+          "Plan A"
+        ],
+        "handled_by": "SPADE",
+        "ticket_to_final_s": 120.2
+      }
+    ],
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_failures": 0,
+    "plans_exercised": [
+      "Plan A",
+      "Plan B high without standby",
+      "Plan B low",
+      "Plan B medium",
+      "denial, held (D6)",
+      "not an incident",
+      "refusal + re-deliberation (D5)"
+    ],
+    "driver_timeouts": [],
+    "output_error_lines": {
+      "coordinator": {
+        "count": 0,
+        "first": []
+      },
+      "jacamo": {
+        "count": 0,
+        "first": []
+      },
+      "jade": {
+        "count": 0,
+        "first": []
+      },
+      "spade": {
+        "count": 0,
+        "first": []
+      }
+    },
+    "classification": "concluded",
+    "diagnosis": "",
+    "model_expected": "gemini-3.5-flash-lite",
+    "model_switches": 0,
+    "criteria_met": true,
+    "series_run": 10
+  }
+]

@@ -1,0 +1,302 @@
+SERIES ANALYSIS (docs/series-protocol.md)
+==============================================================================
+
+Attempt 1 (run-01) - series run 1, 2026-11-13T21:57:10
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 5, SPADE -> MASPY 5, MASPY -> JADE 7, JADE -> MASPY 14
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.164 max 0.359
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'field_team': {'sent to xmpp server': 5}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      3.7 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.5 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      2.4 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.9 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      2.0 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.4 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.3 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.9 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.9 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 medium Plan B medium                                    JADE      1.9 A truck tore down the power lines.
+
+Attempt 2 (run-02) - series run 2, 2026-11-13T22:08:45
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 5, SPADE -> MASPY 5, MASPY -> JADE 7, JADE -> MASPY 14
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.157 max 0.278
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'field_team': {'sent to xmpp server': 5}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      4.1 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.2 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      2.1 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.9 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      1.8 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.2 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.2 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      2.0 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.8 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 medium Plan B medium                                    JADE      1.9 A truck tore down the power lines.
+
+Attempt 3 (run-03) - series run 3, 2026-11-13T22:19:58
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 5, SPADE -> MASPY 5, MASPY -> JADE 7, JADE -> MASPY 14
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.148 max 0.445
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'field_team': {'sent to xmpp server': 5}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      3.5 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.3 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      2.3 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.8 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      1.8 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.2 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.3 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.9 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.8 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 medium Plan B medium                                    JADE      1.9 A truck tore down the power lines.
+
+Attempt 4 (run-04) - series run 4, 2026-11-13T22:30:39
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 5, SPADE -> MASPY 5, MASPY -> JADE 7, JADE -> MASPY 14
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.155 max 0.514
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'field_team': {'sent to xmpp server': 5}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      3.9 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.4 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      2.0 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.8 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      1.8 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.2 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.2 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.9 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.8 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 medium Plan B medium                                    JADE      1.9 A truck tore down the power lines.
+
+Attempt 5 (run-05) - series run 5, 2026-11-13T22:41:27
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 6, SPADE -> MASPY 6, MASPY -> JADE 6, JADE -> MASPY 12
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.155 max 0.251
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 6}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 6}, 'field_team': {'sent to xmpp server': 6}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      4.0 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.3 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.9 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.9 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      1.8 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.3 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.2 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      2.0 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.9 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 high   Plan A                                           SPADE   120.2 A truck tore down the power lines.
+
+Attempt 6 (run-06) - series run 6, 2026-11-13T22:54:09
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 5, SPADE -> MASPY 5, MASPY -> JADE 7, JADE -> MASPY 14
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.126 max 7.690
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'field_team': {'sent to xmpp server': 5}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      3.7 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.2 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.8 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.8 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      2.0 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.2 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.2 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.8 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.8 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 medium Plan B medium                                    JADE      1.8 A truck tore down the power lines.
+
+Attempt 7 (run-07) - series run 7, 2026-11-13T23:05:20
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 5, SPADE -> MASPY 5, MASPY -> JADE 7, JADE -> MASPY 14
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.109 max 0.204
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'field_team': {'sent to xmpp server': 5}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      3.4 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.2 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.9 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.8 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      1.8 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.2 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.2 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.8 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.8 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 medium Plan B medium                                    JADE      1.8 A truck tore down the power lines.
+
+Attempt 8 (run-08) - series run 8, 2026-11-13T23:15:34
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 5, SPADE -> MASPY 5, MASPY -> JADE 7, JADE -> MASPY 14
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.126 max 0.230
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'field_team': {'sent to xmpp server': 5}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      3.7 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.2 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.8 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.7 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      1.7 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.2 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.2 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.8 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.8 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 medium Plan B medium                                    JADE      1.8 A truck tore down the power lines.
+
+Attempt 9 (run-09) - series run 9, 2026-11-13T23:25:45
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 5, SPADE -> MASPY 5, MASPY -> JADE 7, JADE -> MASPY 14
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.113 max 0.255
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 7}, 'field_team': {'sent to xmpp server': 5}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      3.7 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.2 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.8 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.7 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      1.7 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.2 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.2 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.8 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.7 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 medium Plan B medium                                    JADE      1.8 A truck tore down the power lines.
+
+Attempt 10 (run-10) - series run 10, 2026-11-13T23:35:57
+  code None, channel 81f6cee5, prompt 53e0441e
+  classification: concluded 
+  minimum criteria met: True
+  coverage 7/7: operator -> MASPY 14, MASPY -> JaCaMo 10, JaCaMo -> MASPY 11, MASPY -> SPADE 6, SPADE -> MASPY 6, MASPY -> JADE 6, JADE -> MASPY 12
+  received 50: refused 0 , delivered 50, discarded 0, without outcome 0 
+  link: met 50, not met 0 , not verifiable 0
+  queue ms: n=50 median 0.130 max 0.233
+  sends: {'work_order_system': {'HTTP 200': 10}, 'jade_provider': {'status 200 (remote ACC accepted; not proof the agent understood)': 6}, 'jade_award': {'status 200 (remote ACC accepted; not proof the agent understood)': 6}, 'field_team': {'sent to xmpp server': 6}}
+  boundary events: none
+  models: ['gemini-3.5-flash-lite'] (fixed: gemini-3.5-flash-lite); calls answered by another model: 0; Gemini failures: 0
+  plans exercised: ['Plan A', 'Plan B high without standby', 'Plan B low', 'Plan B medium', 'denial, held (D6)', 'not an incident', 'refusal + re-deliberation (D5)']
+  driver timeouts: none
+  error lines in outputs: coordinator 0, jacamo 0, jade 0, spade 0
+  incidents:
+    INC-0001 medium denial, held (D6) > Plan B medium                JADE      3.3 There is a branch touching the wiring in
+    -        low    not an incident                                  -           - good morning, what are your opening hour
+    INC-0003 high   Plan A                                           SPADE   120.2 There is a fallen pole blocking the main
+    INC-0004 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.9 The wiring near the school is throwing s
+    INC-0005 high   Plan B high without standby                      JADE      1.8 The city center has no power supply.
+    -        low    not an incident                                  -           - thank you for yesterday's service, you w
+    INC-0007 low    Plan B low                                       JADE      1.7 The street lights on the main avenue are
+    INC-0008 high   Plan A                                           SPADE   120.2 A car hit a pole and it fell onto the av
+    INC-0009 high   Plan A                                           SPADE   120.2 A transformer is on fire.
+    INC-0010 high   Plan A > refusal + re-deliberation (D5) > Plan B high without standby JADE      1.8 The city hospital has no power supply.
+    INC-0011 high   Plan B high without standby                      JADE      1.8 The whole city has no power supply.
+    -        low    not an incident                                  -           - my electricity bill came out very expens
+    -        low    not an incident                                  -           - I want to transfer the account to my nam
+    INC-0014 high   Plan A                                           SPADE   120.2 A truck tore down the power lines.

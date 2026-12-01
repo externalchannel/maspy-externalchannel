@@ -1,0 +1,70 @@
+# Python dependencies of experimento2.
+# Exact versions the validation ran with: Python 3.13.2, 2026-09-13.
+#
+#     pip install -r requirements.txt
+#
+# ------------------------------------------------------------------------------
+# MIND THE NAME OF THE MASPY PACKAGE — read before installing
+# ------------------------------------------------------------------------------
+# On PyPI, `maspy` is a PROTEOMICS library (mass spectrometry), with no relation
+# at all to agents. The BDI framework of this work is `maspy-ml`.
+#
+# The problem is that both install into the SAME folder, site-packages/maspy/, and
+# overwrite each other: if both are installed, the last `pip install` wins.
+# The symptom is an ImportError that makes no sense at all:
+#
+#     from maspy import Agent      ->  ImportError: cannot import name 'Agent'
+#
+# If that happens, this is why. The way out:
+#
+#     pip uninstall maspy                                # removes the proteomics one
+#     pip install --force-reinstall --no-deps maspy-ml   # puts back what it took
+#
+# The --force-reinstall is not optional: both distributions own
+# maspy/__init__.py, so uninstalling the proteomics one deletes it, and a plain
+# `pip install maspy-ml` then answers "already satisfied" and leaves the
+# framework without it (checked on 2026-09-29).
+#
+# To check which one is in effect:
+#
+#     python -c "import maspy, os; print(os.path.dirname(maspy.__file__))"
+#     # the folder must have admin.py and agent.py (BDI),
+#     # and NOT peptidemethods.py nor proteindb.py (proteomics)
+# ------------------------------------------------------------------------------
+maspy-ml==2026.5.13
+
+# The boundary: the ExternalChannel's inbound HTTP server and outbound POST.
+aiohttp==3.13.5
+
+# Field team in Spade/ (XMPP agent).
+spade==4.1.2
+# SPADE's XMPP pieces, pinned because the channel's XMPP transport depends on how they
+# behave (DevSecOps review O1, 2026-11-12): pyjabber is SPADE's embedded server, whose
+# fixed 60 s idle timeout is why the transport sends a keepalive every 30 s; slixmpp is the
+# client library the transport is built on.
+pyjabber==0.4.4
+slixmpp_multiplatform==1.12.0
+# Known conflict, left as validated: spade 4.1.2 declares jinja2==3.0.3, and this machine
+# runs jinja2 3.1.6 (`pip check` reports it). jinja2 only renders SPADE's optional web
+# interface, which the experiment does not start; every validation and pilot ran with 3.1.6.
+jinja2==3.1.6
+
+# HTTP calls to Gemini, in Maspy/gemini_adapter.py.
+# Google's official SDK is NOT used: the adapter speaks the REST API directly, so
+# that the experiment's external dependency is a POST, not a client.
+requests==2.34.2
+
+# ------------------------------------------------------------------------------
+# What is NOT here, and is not installed with pip
+# ------------------------------------------------------------------------------
+# JaCaMo (JacamoWeb/) and JADE (Jade/) are Java, and are only needed for the full
+# four-platform demonstration. The validation of the contribution and experimento3
+# run without them, without Java and without an API key.
+#
+# GEMINI_API_KEY is only needed for free-text input (P7 and live C1). Put it in
+# Maspy/.env, which .gitignore already protects:
+#
+#     GEMINI_API_KEY=your-key-here
+#
+# Before any demonstration, `python Maspy/check_environment.py` says what this
+# machine can run.

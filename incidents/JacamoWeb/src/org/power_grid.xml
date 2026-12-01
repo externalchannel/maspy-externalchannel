@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?xml-stylesheet href="http://moise.sourceforge.net/xml/os.xsl" type="text/xsl" ?>
+
+<!--
+  Moise organization for the domain of handling incidents on the urban power grid.
+
+  A transposition of src/org/house_building.xml (D13 of the experiment plan) — the same
+  structural shape (sequence + nested parallel block), with roles and goals renamed for the
+  domain (Section 5.3 of the plan). The qualified_electrician role is 1..1 by domain decision:
+  without a qualified electrician, isWellFormed stays false and the intervention cannot start
+  (de-energizing before intervening is a safety requirement, not a design convention).
+-->
+<organisational-specification
+    id="power_grid"
+    os-version="0.8"
+
+    xmlns='http://moise.sourceforge.net/os'
+    xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+    xsi:schemaLocation='http://moise.sourceforge.net/os
+                        http://moise.sourceforge.net/xml/os.xsd' >
+
+<structural-specification>
+
+<role-definitions>
+ <role id="incident_coordinator" />
+ <role id="provider" />
+   <role id="isolation_team" >        <extends role="provider"/>  </role>
+   <role id="assessment_team" >       <extends role="provider"/>  </role>
+   <role id="qualified_electrician" > <extends role="provider"/>  </role>
+   <role id="pruning_team" >          <extends role="provider"/>  </role>
+   <role id="maintenance_team" >      <extends role="provider"/>  </role>
+   <role id="signalling_team" >       <extends role="provider"/>  </role>
+   <role id="inspection_team" >       <extends role="provider"/>  </role>
+</role-definitions>
+
+<group-specification id="incident_group">
+ <roles>
+  <role id="incident_coordinator"     min="1" max="1"/>
+  <role id="isolation_team"           min="1" max="1"/>
+  <role id="assessment_team"          min="1" max="1"/>
+  <role id="qualified_electrician"    min="1" max="1"/>
+  <role id="pruning_team"             min="1" max="1"/>
+  <role id="maintenance_team"         min="1" max="1"/>
+  <role id="signalling_team"          min="1" max="1"/>
+  <role id="inspection_team"          min="1" max="1"/>
+ </roles>
+
+ <links>
+  <link from="incident_coordinator" type="authority"     to="provider"             scope="intra-group" />
+  <link from="provider"             type="communication" to="incident_coordinator" scope="intra-group" />
+ </links>
+
+ <formation-constraints>
+    <compatibility from="provider" to="provider"  scope="intra-group" />
+    <!--
+      house_building.xml only declares building_company<->building_company because, in the
+      original example, house_owner and the contractors are always different agents.
+      Phase 2's orchestrator.asl (2.5) uses ONE agent to adopt every role
+      (incident_coordinator + all the providers), so it also needs compatibility between the
+      two — without it, adoptRole(isolation_team) fails with
+      role_compatibility(incident_coordinator, isolation_team, group1) as soon as the same
+      agent already holds incident_coordinator. Found while running (see
+      docs/phase2-moise-organization.md).
+    -->
+    <compatibility from="incident_coordinator" to="provider"             scope="intra-group" />
+    <compatibility from="provider"             to="incident_coordinator" scope="intra-group" />
+ </formation-constraints>
+
+</group-specification>
+</structural-specification>
+
+<functional-specification>
+ <scheme id="incident_response_sch">
+   <goal id="incident_handled">
+     <plan operator="sequence">
+       <goal id="area_isolated"        ttf="10 minutes" ds="isolate the area before any intervention"/>
+       <goal id="assessment_done"      ttf="15 minutes" />
+       <goal id="grid_deenergized"     ttf="10 minutes" ds="de-energizing before intervening is a safety requirement of the domain"/>
+       <goal id="intervention_done">
+          <plan operator="parallel">
+             <goal id="pruning_done"             ttf="30 minutes" />
+             <goal id="component_replaced"       ttf="45 minutes" />
+             <goal id="signalling_installed"     ttf="15 minutes" />
+          </plan>
+       </goal>
+       <goal id="grid_reenergized"     ttf="10 minutes" />
+       <goal id="inspection_done"      ttf="15 minutes" />
+     </plan>
+   </goal>
+
+   <mission id="management_response" min="1" max="1">
+     <goal id="incident_handled"/>
+   </mission>
+   <mission id="isolate_area" min="1" max="1">
+     <goal id="area_isolated" />
+   </mission>
+   <mission id="assess_technically" min="1" max="1">
+     <goal id="assessment_done" />
+   </mission>
+   <mission id="deenergize_grid" min="1" max="1">
+     <goal id="grid_deenergized" />
+   </mission>
+   <mission id="prune" min="1" max="1">
+     <goal id="pruning_done" />
+   </mission>
+   <mission id="replace_component" min="1" max="1">
+     <goal id="component_replaced" />
+   </mission>
+   <mission id="signal_road" min="1" max="1">
+     <goal id="signalling_installed" />
+   </mission>
+   <mission id="reenergize_grid" min="1" max="1">
+     <goal id="grid_reenergized" />
+   </mission>
+   <mission id="final_inspection" min="1" max="1">
+     <goal id="inspection_done" />
+   </mission>
+ </scheme>
+</functional-specification>
+
+<normative-specification>
+<norm id="n1"     type="obligation"    role="incident_coordinator"     mission="management_response"   time-constraint="2 minutes" />
+<norm id="n2"     type="obligation"    role="isolation_team"           mission="isolate_area" />
+<norm id="n3"     type="obligation"    role="assessment_team"          mission="assess_technically" />
+<norm id="n4"     type="obligation"    role="qualified_electrician"    mission="deenergize_grid" />
+<norm id="n5"     type="obligation"    role="pruning_team"             mission="prune" />
+<norm id="n6"     type="obligation"    role="maintenance_team"         mission="replace_component" />
+<norm id="n7"     type="obligation"    role="signalling_team"          mission="signal_road" />
+<norm id="n8"     type="obligation"    role="qualified_electrician"    mission="reenergize_grid" />
+<norm id="n9"     type="obligation"    role="inspection_team"          mission="final_inspection" />
+</normative-specification>
+
+</organisational-specification>

@@ -1,0 +1,15 @@
+text,attempt P1,attempt P2,attempt P3,agreement
+There is a branch touching the wiring in the central square.,medium,medium,LLM failed,2/3 medium
+"good morning, what are your opening hours?",not incident,not incident,not incident,3/3 not incident
+There is a fallen pole blocking the main street of the city.,high,high,LLM failed,2/3 high
+"There is exposed wiring near the school, very dangerous.",high,high,LLM failed,2/3 high
+The city center has no power supply.,high,high,high,3/3 high
+"thank you for yesterday's service, you were very quick",not incident,not incident,not incident,3/3 not incident
+The street lights on the main avenue are flickering.,low,low,low,3/3 low
+A car hit a pole and it fell onto the avenue.,high,high,LLM failed,2/3 high
+A transformer is on fire.,high,high,high,3/3 high
+The city hospital has no power supply.,high,high,high,3/3 high
+The whole city has no power supply.,high,high,high,3/3 high
+"my electricity bill came out very expensive this month, I want to dispute it",not incident,not incident,not incident,3/3 not incident
+I want to transfer the account to my name,not incident,not incident,not incident,3/3 not incident
+A truck tore down the power lines.,medium,medium,medium,3/3 medium

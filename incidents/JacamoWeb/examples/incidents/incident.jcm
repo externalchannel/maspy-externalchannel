@@ -1,0 +1,33 @@
+/* Project: Coordination of Incidents on the Urban Power Grid
+
+   JaCaMo enters the scenario as a WORK ORDER SYSTEM, consumed by the MASPY coordinator: it
+   receives ticket openings, answers whether the intervention may start (from the Moise
+   organizational model) and instantiates one work order per authorized incident.
+
+   It replaces Phase 2's scripted orchestrator, which created the organization and satisfied
+   the goals in sequence only to validate the specification through curl. That agent is still
+   available in phase2_organization.jcm, to reproduce the Phase 2 validation.
+*/
+
+mas incident {
+
+    // exp2_nativo: the return address to MASPY is configuration, not agent code (D7).
+    // Replaces the maspy.callback property read by the removed confirm internal action.
+    agent work_order_agent : examples/incidents/work_order.asl {
+        beliefs: maspy_ticket_route("http://localhost:9200/jacamo/ticket")
+    }
+
+    // Fixed --restPort (D8/2.4) — the same port used in the curl checks and by the
+    // "work_order_system" destination configured in Maspy/incident_coordinator.py
+    //
+    // exp2_nativo: jacamo-rest's own platform (JCMRest, same arguments) instead of
+    // jacamo-web's JCMWeb. WebAgArch.sendMsg (jacamo-web 0.5) delivers an http receiver
+    // through RestAgArch and then looks the URL up as a local agent, which throws a
+    // NullPointerException: MASPY gets the message but Jason marks the .send as failed and
+    // the failure plan loops (live_run4). RestAgArch alone does not have that defect (T2).
+    //
+    // exp2_nativo (security gap S5): no "--main 2181". That option starts a ZooKeeper that
+    // jacamo-rest 0.5 opens on every interface, with no option for the address; the native
+    // scenario uses no directory (the reply goes to a URL, the roster posts to the inbox).
+    platform: jacamo.rest.JCMRest("--restPort 8080")
+}

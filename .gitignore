@@ -1,0 +1,10 @@
+# Secrets: never version
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Run outputs
+logs/

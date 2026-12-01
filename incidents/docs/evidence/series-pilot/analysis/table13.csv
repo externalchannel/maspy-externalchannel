@@ -1,0 +1,4 @@
+run,attempt,coverage,refused,delivered,discarded,without_outcome,link_met,link_not_met,link_not_verifiable,classification
+1,P1,7/7,0,89,0,0,89,0,0,concluded
+2,P2,7/7,0,52,0,0,52,0,0,concluded
+,P3,7/7,0,37,0,0,37,0,0,inconclusive
