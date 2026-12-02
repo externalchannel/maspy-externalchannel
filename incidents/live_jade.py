@@ -176,7 +176,7 @@ def main():
             (lambda: any(e.get("direction") == "outbound" and e.get("destination") == "jade_decline"
                          for e in read_log()))
         wait(done, 60, "end of the negotiation")
-        time.sleep(25)   # alem do prazo de 20 s do jade_provider / jade_award
+        time.sleep(25)   # past the 20 s deadline of jade_provider / jade_award
     finally:
         kill_tree(coord)
         kill_tree(jade)
