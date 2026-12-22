@@ -124,6 +124,28 @@ Regenerated from the archived logs, the line reads "29 handed over (HTTP 2xx, AC
 server), 0 failed or refused" (28 in runs 5 and 10). The author decided to keep the archived
 reports as they are and to record the correction here.
 
+## Complementary analysis (made on 2026-12-22, after the series)
+
+This analysis is not part of the registered protocol and changes none of its results. The
+registered rule (protocol §5.3) links each delivery to the start of a plan by agent, name, values
+and timestamps. `Maspy/series_complementary.py` reads the same archived records and checks two
+points the rule leaves open:
+
+- **One candidate**: 500 of the 500 deliveries have exactly one plan start that satisfies the rule.
+- **Source**: in 500 of the 500, the source the plan received equals the origin recorded at the
+  entry (JADE 136, JaCaMo 110, SPADE 114, operator 140; for the operator, the origin is the source
+  declared in the route).
+
+An equal source shows that the origin reached the plan unchanged, not that it is authentic: 136
+entries (JADE) are authenticated by the transport and 364 are self-declared.
+
+The program fails if a run is missing or added, if a total differs from `analysis/runs.json`, or
+if that file is missing. From the `incidents` folder:
+
+```
+python Maspy/series_complementary.py --self-test
+```
+
 ## Files in this folder
 
 - `run-01` to `run-10`: each holds `run.json`, the four platforms' outputs and stderr, `driver.*`,
